@@ -1,0 +1,45 @@
+{
+  "baselinePassed": true,
+  "rows": [
+    {
+      "name": "fourth reading",
+      "rejected": true,
+      "evidence": "[\"hidden count\",\"fourth hidden reading not cleared\",\"hidden word term bonus differs from 150%\",\"thaw rescan lost hidden readings\",\"dry spell never releases mature word\"]"
+    },
+    {
+      "name": "bonus",
+      "rejected": true,
+      "evidence": "[\"bonus\",\"hidden word term bonus differs from 150%\",\"several hidden tiles\"]"
+    },
+    {
+      "name": "rotation",
+      "rejected": true,
+      "evidence": "[\"turn loses hidden readings\"]"
+    },
+    {
+      "name": "drought release",
+      "rejected": true,
+      "evidence": "[\"dry spell never releases mature word\"]"
+    },
+    {
+      "name": "vowel repair",
+      "rejected": true,
+      "evidence": "[\"unbalanced stone\"]"
+    },
+    {
+      "name": "reveal expiry",
+      "rejected": true,
+      "evidence": "[\"reveal lifetime\"]"
+    },
+    {
+      "name": "ding pitch",
+      "rejected": true,
+      "evidence": "[\"ding pitch\",\"several hidden tiles\"]"
+    },
+    {
+      "name": "complete prefix search",
+      "rejected": true,
+      "evidence": "[\"deep alternatives truncated\",\"fourth hidden reading not cleared\",\"hidden word term bonus differs from 150%\",\"thaw rescan lost hidden readings\",\"dry spell never releases mature word\"]"
+    }
+  ]
+}

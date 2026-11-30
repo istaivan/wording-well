@@ -1,0 +1,30 @@
+{
+  "version": "1.79",
+  "verified": [
+    {
+      "file": "wording-well-v1_79-itch.zip",
+      "bytes": 3775160,
+      "sha256": "511bfaf213fafaed8d013c404c4fa0aaf3bf650626928bafcdf81194506c1fc1"
+    },
+    {
+      "file": "wording-well-v1_79_FULL.zip",
+      "bytes": 4613337,
+      "sha256": "dc8eeb8890b61921436d42a88a7a18256e83f29a71823af9ea9b5f155a6d1458"
+    },
+    {
+      "file": "wording-well-v1_79_ARCHIVE_FULL.zip",
+      "bytes": 22307025,
+      "sha256": "51e19b5940b24206325b59d623ebb5b0fa89abd5614f4a03402132880d6af7e5"
+    },
+    {
+      "file": "wording-well-v1_79-win-unpacked.zip",
+      "bytes": 155028760,
+      "sha256": "77bffe3eae230dfb256b70af4523f06ab03bf93cee53e16638794a34d08c41bd"
+    },
+    {
+      "file": "wording-well-v1_79-win64.exe",
+      "bytes": 95973200,
+      "sha256": "447951c59efa5f4c6c7e427b41193f887ca60066acc41409f50385b094824a4e"
+    }
+  ]
+}

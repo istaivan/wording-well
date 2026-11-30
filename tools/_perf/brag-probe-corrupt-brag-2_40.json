@@ -1,0 +1,180 @@
+{
+  "ok": true,
+  "data": {
+    "failed": [],
+    "cipher": "ok",
+    "faces": "NDD",
+    "art": {
+      "throne-flame": "QOI",
+      "stair-flashes": "QOI",
+      "stair-bindings": "QOI",
+      "range-stone": "TLD",
+      "stair-remnants": "QOI",
+      "fang-rise": "DOI",
+      "devil-menace": "DOI",
+      "stair-cast": "DOI",
+      "topic-seals": "DOI"
+    },
+    "voices": {
+      "warden": "WAV",
+      "blades": "DOA",
+      "ember": "GLD",
+      "cage": "DOA",
+      "fall": "DOA",
+      "stone": "DOA",
+      "thorn": "DOA",
+      "dive": "DOA",
+      "ward": "DOA",
+      "reserve": "DOA",
+      "salvage": "DOA",
+      "spike": "DOA",
+      "veteran": "DOA",
+      "keen": "DOA",
+      "task": "DOA",
+      "bell": "DOA",
+      "ash": "DOA",
+      "censer": "DOA",
+      "study": "DOA",
+      "treasure": "DOA",
+      "carve": "DOA"
+    },
+    "playback": {
+      "buffers": [
+        {
+          "frames": 3520,
+          "rate": 22050
+        },
+        {
+          "frames": 6615,
+          "rate": 22050
+        },
+        {
+          "frames": 4410,
+          "rate": 22050
+        },
+        {
+          "frames": 6615,
+          "rate": 22050
+        },
+        {
+          "frames": 5292,
+          "rate": 22050
+        }
+      ],
+      "wavs": []
+    },
+    "ladder": "Longest KITTEN · 4 of 6 had four letters or more (66%)",
+    "line": "Landing 2 · ghoul · aim ghoul 10/10 life · veteran I · 2 scars, II at 4 · holds 2",
+    "bindings": {
+      "graveplate": {
+        "hp": 14,
+        "edge": 2,
+        "binding": "graveplate"
+      },
+      "wickglass": {
+        "mana": 5,
+        "maxMana": 6,
+        "binding": "wickglass"
+      },
+      "emberedge": {
+        "damage": 5,
+        "embers": 2,
+        "discipline": "vigilant"
+      },
+      "saltglass": {
+        "mana": 1,
+        "reserve": 1
+      },
+      "ashcrown": {
+        "hp": 2,
+        "lives": 1
+      },
+      "studious": {
+        "mana": 1
+      },
+      "badgeCells": [
+        96,
+        0,
+        60,
+        144,
+        12,
+        72,
+        156,
+        24,
+        108,
+        84,
+        36,
+        120,
+        48,
+        132,
+        168,
+        96,
+        0,
+        60,
+        144,
+        12,
+        72,
+        156,
+        24,
+        108,
+        84,
+        36,
+        120,
+        48,
+        132,
+        168,
+        96,
+        0,
+        60,
+        144,
+        12,
+        72,
+        156,
+        24,
+        108,
+        84,
+        36,
+        120,
+        48,
+        132,
+        168,
+        96,
+        0,
+        60,
+        144,
+        12,
+        72,
+        156,
+        24,
+        108,
+        84,
+        36,
+        120,
+        48,
+        132,
+        168
+      ]
+    },
+    "flashRows": [
+      80,
+      0,
+      32,
+      16,
+      64,
+      48,
+      96
+    ],
+    "flashFrames": [
+      0,
+      16,
+      32,
+      48
+    ],
+    "torchFrames": [
+      0,
+      32,
+      48,
+      16
+    ]
+  }
+}

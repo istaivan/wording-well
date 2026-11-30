@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "cap_files": 1000,
+  "cap_bytes": 524288000,
+  "tools": {
+    "polyasset": {
+      "files": 10,
+      "bytes": 122714,
+      "note": "0 loose house files"
+    }
+  }
+}

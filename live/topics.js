@@ -1,0 +1,37 @@
+// Curated headwords, filtered against the shipped lexicon before play.
+const rows = [
+ ['birds','Birds','night','ROBIN RAVEN EAGLE HERON FINCH SWIFT CRANE SWAN GOOSE FEATHER NEST WING'],
+ ['forest','The forest','well','FOREST GROVE CEDAR MAPLE BIRCH WILLOW ACORN MOSS FERN LEAF ROOT BARK'],
+ ['garden','The garden','well','GARDEN SEED STEM PETAL ROSE TULIP IRIS LILY BLOOM VINE RAKE SOIL'],
+ ['weather','Weather','sea','RAIN STORM CLOUD FROST SNOW HAIL WIND THUNDER SLEET MIST BREEZE'],
+ ['stars','The stars','night','STAR PLANET COMET ORBIT SOLAR LUNAR NOVA COSMOS GALAXY METEOR'],
+ ['kitchen','The kitchen','well','BREAD FLOUR YEAST CRUST SALT SUGAR BUTTER SPOON KNIFE OVEN BOWL'],
+ ['fruit','Fruit','well','APPLE PEAR PLUM PEACH GRAPE MELON LEMON LIME BERRY FIG DATE'],
+ ['music','Music','mesopotamia','MUSIC NOTE CHORD SCALE RHYTHM TEMPO MELODY HARP FLUTE DRUM VIOLIN'],
+ ['books','Books','mesopotamia','BOOK PAGE SPINE COVER VERSE PROSE STORY NOVEL POEM FABLE TALE'],
+ ['forge','The forge','well','FORGE IRON STEEL ANVIL HAMMER TONGS SPARK COAL EMBER BLADE ORE'],
+ ['gems','Gems','mesopotamia','QUARTZ RUBY OPAL TOPAZ JADE AMBER PEARL AGATE ONYX GARNET'],
+ ['cloth','Cloth','well','WOOL LINEN SILK COTTON THREAD CLOTH LOOM WEAVE SEAM HEM NEEDLE'],
+ ['mountains','Mountains','sea','PEAK RIDGE CLIFF CRAG SLOPE SUMMIT VALLEY STONE ROCK SNOW'],
+ ['rivers','Rivers','sea','RIVER STREAM BROOK DELTA BANK FLOOD RAPID REED FORD BRIDGE'],
+ ['desert','The desert','mesopotamia','DESERT DUNE SAND OASIS CAMEL CACTUS HEAT DUST MIRAGE ARID'],
+ ['winter','Winter','night','WINTER SNOW FROST SLEET ICE CHILL SLED SCARF MITTEN THAW'],
+ ['insects','Insects','well','BEETLE MOTH WASP BEE ANT FLY LARVA WING HIVE SWARM CRICKET'],
+ ['horses','Horses','cats','HORSE MARE FOAL COLT PONY MANE HOOF REIN SADDLE TROT GALLOP'],
+ ['dogs','Dogs','cats','HOUND PUPPY DOG WOLF BARK PAW TAIL COLLIE TERRIER BEAGLE'],
+ ['ships','Ships','sea','SHIP BOAT SAIL MAST KEEL HULL DECK RUDDER ANCHOR OAR RIGGING'],
+ ['castle','The castle','mesopotamia','CASTLE TOWER KEEP WALL MOAT GATE HALL THRONE GUARD BANNER'],
+ ['market','The market','well','MARKET COIN TRADE PRICE STALL WARES SCALE SILVER GOLD COPPER'],
+ ['healing','Healing','well','HERB SALVE BALM TONIC MEND HEAL REST CURE BANDAGE SAGE'],
+ ['maps','Maps','mesopotamia','MAP CHART NORTH SOUTH EAST WEST COAST ISLAND BORDER ROUTE'],
+ ['numbers','Numbers','mesopotamia','ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN SUM TOTAL'],
+ ['colors','Colors','night','RED BLUE GREEN WHITE BLACK GOLD SILVER VIOLET INDIGO OCHRE'],
+ ['tools','Tools','well','TOOL SAW DRILL FILE PLANE CHISEL MALLET WEDGE LEVEL SCREW'],
+ ['dance','Dance','mesopotamia','DANCE STEP TURN LEAP WALTZ REEL JIG TANGO POLKA BALLET'],
+ ['time','Time','night','TIME HOUR MINUTE SECOND CLOCK WATCH DAWN DUSK NOON YEAR'],
+ ['fungi','Fungi','well','MUSHROOM SPORE MOLD YEAST MOREL TRUFFLE FUNGUS CAP GILL'],
+ ['journey','The journey','sea','ROAD PATH TRAIL TRACK WALK ROAM WANDER VOYAGE TRAVEL QUEST'],
+];
+const visitors = { cats:'cat', well:'lantern', mesopotamia:'tablet', sea:'fish', night:'owl' };
+export const EXTRA_TOPICS = rows.map(([id,name,family,words]) => ({ id,name,family,mascot:visitors[family],words:words.split(' ') }));
+export function topicFamily(id) { return EXTRA_TOPICS.find(t => t.id === id)?.family || id; }

@@ -1,0 +1,34 @@
+{
+  "version": "1.04",
+  "packageVersion": "1.04.0",
+  "verified": [
+    {
+      "file": "wording-well-v1_04-itch.zip",
+      "bytes": 3322359,
+      "sha256": "8b90391fb38fc466e06e18489ce6ef09bbce9f8d4f9e3983bdfe0db685b13006"
+    },
+    {
+      "file": "wording-well-v1_04_FULL.zip",
+      "bytes": 4019331,
+      "sha256": "d478bac60bfb1316b0c3add9e017fd046de8e2cea71c23fed0f985d7f5d13d0c"
+    },
+    {
+      "file": "wording-well-v1_04_ARCHIVE_FULL.zip",
+      "bytes": 21457675,
+      "sha256": "fe5eccce4ecad9e48df5539ba34a70d874202a960e8ebad4be88d14441eaad42"
+    },
+    {
+      "file": "wording-well-v1_04-win-unpacked.zip",
+      "bytes": 154574853,
+      "sha256": "2bfdd2f1649171c4d3c535edd75f33cc3ccdccd775a4cff29ff74e43d84e19d5"
+    },
+    {
+      "file": "wording-well-v1_04-win64.exe",
+      "bytes": 95696718,
+      "sha256": "41185c3833adc8b29c702cf718c6a828bbb84f423e661ab10518ca16d8889c7f"
+    }
+  ],
+  "zipVerification": "All four ZIP CRC and layout checks completed in ship.py before its missing-portable assertion.",
+  "portable": "Builder completed v1.4.0; copied to DPS v1_04 name. Executable not launched.",
+  "recovery": "Electron Builder normalizes leading zeroes in artifact filenames."
+}

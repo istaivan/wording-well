@@ -1,0 +1,9 @@
+FATAL: asar version 2.0.0 does not match 2.00.0
+Traceback (most recent call last):
+  File "D:\Dps Phaser Projects\Wording Well AI Jam October 2026\tools\ship.py", line 34, in <module>
+    run('DEPOT ZIP',[sys.executable,'tools/package_steam_depot.py'])
+  File "D:\Dps Phaser Projects\Wording Well AI Jam October 2026\tools\ship.py", line 16, in run
+    subprocess.run(args,cwd=ROOT,check=True,timeout=timeout,env=env)
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\exede\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe', 'tools/package_steam_depot.py']' returned non-zero exit status 1.

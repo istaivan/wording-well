@@ -1,0 +1,237 @@
+[
+  {
+    "mode": "normal",
+    "ok": true,
+    "art": {
+      "throne-flame": "TLD",
+      "stair-flashes": "SLD",
+      "stair-bindings": "SLD",
+      "range-stone": "TLD",
+      "fang-rise": "DOI",
+      "stair-cast": "DOI",
+      "topic-seals": "DOI",
+      "stair-remnants": "QOI",
+      "devil-menace": "DOI"
+    },
+    "voices": {
+      "warden": "WAV",
+      "task": "DOA",
+      "bell": "DOA",
+      "salvage": "DOA",
+      "censer": "DOA",
+      "reserve": "DOA",
+      "ash": "DOA",
+      "cage": "DOA",
+      "spike": "DOA",
+      "veteran": "DOA",
+      "fall": "DOA",
+      "stone": "DOA",
+      "keen": "DOA",
+      "blades": "DOA",
+      "ward": "DOA",
+      "thorn": "DOA",
+      "carve": "DOA",
+      "dive": "DOA",
+      "treasure": "DOA",
+      "ember": "GLD",
+      "study": "GLD"
+    },
+    "playback": {
+      "buffers": [
+        {
+          "frames": 3520,
+          "rate": 22050
+        },
+        {
+          "frames": 6615,
+          "rate": 22050
+        },
+        {
+          "frames": 4410,
+          "rate": 22050
+        },
+        {
+          "frames": 6615,
+          "rate": 22050
+        },
+        {
+          "frames": 5292,
+          "rate": 22050
+        }
+      ],
+      "wavs": []
+    }
+  },
+  {
+    "mode": "missing",
+    "ok": true,
+    "art": {
+      "stair-bindings": "PNG",
+      "stair-flashes": "PNG",
+      "throne-flame": "PNG",
+      "stair-remnants": "PNG",
+      "range-stone": "PNG",
+      "devil-menace": "PNG",
+      "fang-rise": "PNG",
+      "stair-cast": "PNG",
+      "topic-seals": "PNG"
+    },
+    "voices": {
+      "warden": "WAV",
+      "ember": "WAV/tone",
+      "cage": "WAV/tone",
+      "censer": "WAV/tone",
+      "spike": "WAV/tone",
+      "task": "WAV/tone",
+      "fall": "WAV/tone",
+      "carve": "WAV/tone",
+      "ward": "WAV/tone",
+      "keen": "WAV/tone",
+      "bell": "WAV/tone",
+      "ash": "WAV/tone",
+      "reserve": "WAV/tone",
+      "treasure": "WAV/tone",
+      "salvage": "WAV/tone",
+      "stone": "WAV/tone",
+      "blades": "WAV/tone",
+      "dive": "WAV/tone",
+      "veteran": "WAV/tone",
+      "thorn": "WAV/tone",
+      "study": "WAV/tone"
+    },
+    "playback": {
+      "buffers": [],
+      "wavs": [
+        "http://127.0.0.1:53903/assets/audio/ember.wav",
+        "http://127.0.0.1:53903/assets/audio/reserve.wav",
+        "http://127.0.0.1:53903/assets/audio/ward.wav",
+        "http://127.0.0.1:53903/assets/audio/ash.wav",
+        "http://127.0.0.1:53903/assets/audio/study.wav"
+      ]
+    }
+  },
+  {
+    "mode": "corrupt-brag",
+    "ok": true,
+    "art": {
+      "throne-flame": "QOI",
+      "stair-flashes": "QOI",
+      "stair-bindings": "QOI",
+      "range-stone": "TLD",
+      "stair-remnants": "QOI",
+      "fang-rise": "DOI",
+      "devil-menace": "DOI",
+      "stair-cast": "DOI",
+      "topic-seals": "DOI"
+    },
+    "voices": {
+      "warden": "WAV",
+      "blades": "DOA",
+      "ember": "GLD",
+      "cage": "DOA",
+      "fall": "DOA",
+      "stone": "DOA",
+      "thorn": "DOA",
+      "dive": "DOA",
+      "ward": "DOA",
+      "reserve": "DOA",
+      "salvage": "DOA",
+      "spike": "DOA",
+      "veteran": "DOA",
+      "keen": "DOA",
+      "task": "DOA",
+      "bell": "DOA",
+      "ash": "DOA",
+      "censer": "DOA",
+      "study": "DOA",
+      "treasure": "DOA",
+      "carve": "DOA"
+    },
+    "playback": {
+      "buffers": [
+        {
+          "frames": 3520,
+          "rate": 22050
+        },
+        {
+          "frames": 6615,
+          "rate": 22050
+        },
+        {
+          "frames": 4410,
+          "rate": 22050
+        },
+        {
+          "frames": 6615,
+          "rate": 22050
+        },
+        {
+          "frames": 5292,
+          "rate": 22050
+        }
+      ],
+      "wavs": []
+    }
+  },
+  {
+    "mode": "all-codecs-fail",
+    "ok": true,
+    "art": {
+      "throne-flame": "PNG",
+      "stair-flashes": "PNG",
+      "stair-bindings": "PNG",
+      "stair-remnants": "QOI",
+      "range-stone": "TLD",
+      "stair-cast": "DOI",
+      "fang-rise": "DOI",
+      "devil-menace": "DOI",
+      "topic-seals": "DOI"
+    },
+    "voices": {
+      "warden": "WAV",
+      "keen": "DOA",
+      "blades": "DOA",
+      "ash": "DOA",
+      "treasure": "DOA",
+      "bell": "DOA",
+      "dive": "DOA",
+      "censer": "DOA",
+      "ward": "DOA",
+      "task": "DOA",
+      "stone": "DOA",
+      "fall": "DOA",
+      "cage": "DOA",
+      "thorn": "DOA",
+      "spike": "DOA",
+      "reserve": "DOA",
+      "veteran": "DOA",
+      "carve": "DOA",
+      "ember": "GLD",
+      "salvage": "DOA",
+      "study": "WAV/tone"
+    },
+    "playback": {
+      "buffers": [
+        {
+          "frames": 3520,
+          "rate": 22050
+        },
+        {
+          "frames": 6615,
+          "rate": 22050
+        },
+        {
+          "frames": 4410,
+          "rate": 22050
+        },
+        {
+          "frames": 6615,
+          "rate": 22050
+        }
+      ],
+      "wavs": [
+        "http://127.0.0.1:58697/assets/audio/study.wav"
+      ]
+    }
+  }
+]

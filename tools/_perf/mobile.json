@@ -1,0 +1,444 @@
+{
+ "ok": true,
+ "result": {
+  "summary": {
+   "cases": 36,
+   "failing": 0,
+   "first": []
+  },
+  "rows": [
+   {
+    "name": "iPhone SE 3 portrait",
+    "w": 375,
+    "h": 667,
+    "dpr": 2,
+    "failed": [],
+    "stage": [
+     375,
+     454
+    ],
+    "pad": 13
+   },
+   {
+    "name": "iPhone SE 3 landscape",
+    "w": 667,
+    "h": 375,
+    "dpr": 2,
+    "failed": [],
+    "stage": [
+     387,
+     375
+    ],
+    "pad": 13
+   },
+   {
+    "name": "iPhone 13 mini portrait",
+    "w": 375,
+    "h": 812,
+    "dpr": 3,
+    "failed": [],
+    "stage": [
+     375,
+     552
+    ],
+    "pad": 13
+   },
+   {
+    "name": "iPhone 13 mini landscape",
+    "w": 812,
+    "h": 375,
+    "dpr": 3,
+    "failed": [],
+    "stage": [
+     512,
+     375
+    ],
+    "pad": 13
+   },
+   {
+    "name": "iPhone 16 portrait",
+    "w": 393,
+    "h": 852,
+    "dpr": 3,
+    "failed": [],
+    "stage": [
+     393,
+     579
+    ],
+    "pad": 13
+   },
+   {
+    "name": "iPhone 16 landscape",
+    "w": 852,
+    "h": 393,
+    "dpr": 3,
+    "failed": [],
+    "stage": [
+     552,
+     393
+    ],
+    "pad": 13
+   },
+   {
+    "name": "iPhone 17 Pro Max portrait",
+    "w": 440,
+    "h": 956,
+    "dpr": 3,
+    "failed": [],
+    "stage": [
+     440,
+     650
+    ],
+    "pad": 13
+   },
+   {
+    "name": "iPhone 17 Pro Max landscape",
+    "w": 956,
+    "h": 440,
+    "dpr": 3,
+    "failed": [],
+    "stage": [
+     656,
+     440
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Pixel 9a portrait",
+    "w": 412,
+    "h": 915,
+    "dpr": 2.625,
+    "failed": [],
+    "stage": [
+     412,
+     622
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Pixel 9a landscape",
+    "w": 915,
+    "h": 412,
+    "dpr": 2.625,
+    "failed": [],
+    "stage": [
+     615,
+     412
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Pixel 10 Pro portrait",
+    "w": 412,
+    "h": 915,
+    "dpr": 3,
+    "failed": [],
+    "stage": [
+     412,
+     622
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Pixel 10 Pro landscape",
+    "w": 915,
+    "h": 412,
+    "dpr": 3,
+    "failed": [],
+    "stage": [
+     615,
+     412
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy S25 portrait",
+    "w": 360,
+    "h": 780,
+    "dpr": 3,
+    "failed": [],
+    "stage": [
+     360,
+     530
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy S25 landscape",
+    "w": 780,
+    "h": 360,
+    "dpr": 3,
+    "failed": [],
+    "stage": [
+     480,
+     360
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy S25 Ultra portrait",
+    "w": 412,
+    "h": 891,
+    "dpr": 3.5,
+    "failed": [],
+    "stage": [
+     412,
+     606
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy S25 Ultra landscape",
+    "w": 891,
+    "h": 412,
+    "dpr": 3.5,
+    "failed": [],
+    "stage": [
+     591,
+     412
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy A16 portrait",
+    "w": 360,
+    "h": 800,
+    "dpr": 2,
+    "failed": [],
+    "stage": [
+     360,
+     544
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy A16 landscape",
+    "w": 800,
+    "h": 360,
+    "dpr": 2,
+    "failed": [],
+    "stage": [
+     500,
+     360
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy Z Flip 7 portrait",
+    "w": 412,
+    "h": 990,
+    "dpr": 2.625,
+    "failed": [],
+    "stage": [
+     412,
+     673
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy Z Flip 7 landscape",
+    "w": 990,
+    "h": 412,
+    "dpr": 2.625,
+    "failed": [],
+    "stage": [
+     690,
+     412
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy Z Fold 7 cover portrait",
+    "w": 360,
+    "h": 872,
+    "dpr": 3,
+    "failed": [],
+    "stage": [
+     360,
+     593
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy Z Fold 7 cover landscape",
+    "w": 872,
+    "h": 360,
+    "dpr": 3,
+    "failed": [],
+    "stage": [
+     572,
+     360
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy Z Fold 7 open portrait",
+    "w": 904,
+    "h": 1080,
+    "dpr": 2.4,
+    "failed": [],
+    "stage": [
+     904,
+     734
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy Z Fold 7 open landscape",
+    "w": 1080,
+    "h": 904,
+    "dpr": 2.4,
+    "failed": [],
+    "stage": [
+     760,
+     904
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Pixel 10 Pro Fold open portrait",
+    "w": 832,
+    "h": 1000,
+    "dpr": 2.6,
+    "failed": [],
+    "stage": [
+     832,
+     680
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Pixel 10 Pro Fold open landscape",
+    "w": 1000,
+    "h": 832,
+    "dpr": 2.6,
+    "failed": [],
+    "stage": [
+     680,
+     832
+    ],
+    "pad": 13
+   },
+   {
+    "name": "iPad mini portrait",
+    "w": 744,
+    "h": 1133,
+    "dpr": 2,
+    "failed": [],
+    "stage": [
+     744,
+     770
+    ],
+    "pad": 13
+   },
+   {
+    "name": "iPad mini landscape",
+    "w": 1133,
+    "h": 744,
+    "dpr": 2,
+    "failed": [],
+    "stage": [
+     813,
+     744
+    ],
+    "pad": 13
+   },
+   {
+    "name": "iPad Air 11 portrait",
+    "w": 820,
+    "h": 1180,
+    "dpr": 2,
+    "failed": [],
+    "stage": [
+     820,
+     802
+    ],
+    "pad": 13
+   },
+   {
+    "name": "iPad Air 11 landscape",
+    "w": 1180,
+    "h": 820,
+    "dpr": 2,
+    "failed": [],
+    "stage": [
+     860,
+     820
+    ],
+    "pad": 13
+   },
+   {
+    "name": "iPad Pro 13 portrait",
+    "w": 1032,
+    "h": 1376,
+    "dpr": 2,
+    "failed": [],
+    "stage": [
+     1032,
+     936
+    ],
+    "pad": 13
+   },
+   {
+    "name": "iPad Pro 13 landscape",
+    "w": 1376,
+    "h": 1032,
+    "dpr": 2,
+    "failed": [],
+    "stage": [
+     1056,
+     1032
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy Tab S10 portrait",
+    "w": 800,
+    "h": 1280,
+    "dpr": 2,
+    "failed": [],
+    "stage": [
+     800,
+     870
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Galaxy Tab S10 landscape",
+    "w": 1280,
+    "h": 800,
+    "dpr": 2,
+    "failed": [],
+    "stage": [
+     960,
+     800
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Kindle Fire HD 10 portrait",
+    "w": 800,
+    "h": 1280,
+    "dpr": 1.5,
+    "failed": [],
+    "stage": [
+     800,
+     870
+    ],
+    "pad": 13
+   },
+   {
+    "name": "Kindle Fire HD 10 landscape",
+    "w": 1280,
+    "h": 800,
+    "dpr": 1.5,
+    "failed": [],
+    "stage": [
+     960,
+     800
+    ],
+    "pad": 13
+   }
+  ]
+ }
+}

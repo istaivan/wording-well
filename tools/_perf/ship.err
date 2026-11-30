@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\Dps Phaser Projects\Wording Well AI Jam October 2026\tools\ship.py", line 26, in <module>
+    p=ROOT/(stem+suffix); assert p.is_file() and p.stat().st_size>0,p
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: D:\DPS Phaser Projects\Wording Well AI Jam October 2026\wording-well-v1_04-win64.exe

@@ -1,0 +1,57 @@
+[
+  {
+    "language": "Rust",
+    "source": "tools/_stage/sweep-1_60/live/polyitch/pkg-rust/admission.wasm",
+    "adopted": "live/polyitch/enrichment/rust.wasm",
+    "bytes": 414,
+    "sha256": "3d94c43f4015d593650183dc4610e5e6291f5bacb3b8d8b14442149f7c9833f8",
+    "exports": [
+      "admit",
+      "patience",
+      "carve_pay",
+      "bind_gain"
+    ],
+    "cases": 645,
+    "freshCompiler": true
+  },
+  {
+    "language": "D",
+    "source": "tools/_stage/sweep-1_60/live/polyitch/pkg-d/d_module.wasm",
+    "adopted": "live/polyitch/enrichment/d.wasm",
+    "bytes": 478,
+    "sha256": "104b567c021c3185cee81fe48b5ab5a2c9985eafac40451b9db7d54f580cdc04",
+    "exports": [
+      "need",
+      "ladder"
+    ],
+    "cases": 56,
+    "freshCompiler": true
+  },
+  {
+    "language": "Odin",
+    "source": "tools/_stage/sweep-1_60/live/polyitch/pkg-odin/odin_module.wasm",
+    "adopted": "live/polyitch/enrichment/odin.wasm",
+    "bytes": 453,
+    "sha256": "ea9d668254c63bdcc4bbe2544d50ef78b35070a710b6152666ee3fde461ebdb0",
+    "exports": [
+      "countdown",
+      "remnant_left",
+      "salvage"
+    ],
+    "cases": 34,
+    "freshCompiler": true
+  },
+  {
+    "language": "Grain",
+    "source": "tools/_stage/sweep-1_60/live/polyitch/pkg-grain/grain_module.wasm",
+    "adopted": "live/polyitch/enrichment/grain.wasm",
+    "bytes": 20774,
+    "sha256": "0f4970ebb18f6c16621104aac02232c25a2468d2d222282b7d165ecf77f20bad",
+    "exports": [
+      "reward",
+      "rank"
+    ],
+    "cases": 9,
+    "freshCompiler": true
+  }
+]

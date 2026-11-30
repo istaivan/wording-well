@@ -1,0 +1,256 @@
+[
+  {
+    "name": "fang-rise",
+    "format": "doi",
+    "width": 512,
+    "height": 128,
+    "decoded_sha256": "4344eec2376fc2c5c7827b5302af21c300cdfc355ec5b13622f959f7a3a8e8e8",
+    "house_bytes": 76442,
+    "twin_bytes": 71004,
+    "comparison": "pixel-identical"
+  },
+  {
+    "name": "stair-cast",
+    "format": "doi",
+    "width": 72,
+    "height": 240,
+    "decoded_sha256": "de0ba08eafb06d5fdf735c57263c95439f073d8545ebc64a93bb1d0ad58a0839",
+    "house_bytes": 9164,
+    "twin_bytes": 2197,
+    "comparison": "pixel-identical"
+  },
+  {
+    "name": "range-stone",
+    "format": "tld",
+    "width": 320,
+    "height": 64,
+    "decoded_sha256": "d8c265fbe3eae7f652cbf4af77efe4c51723375a22de34c73cea3a57635496c7",
+    "house_bytes": 14224,
+    "twin_bytes": 3004,
+    "comparison": "pixel-identical"
+  },
+  {
+    "name": "topic-seals",
+    "format": "doi",
+    "width": 576,
+    "height": 64,
+    "decoded_sha256": "7ed3d23e52947293edf21c568feed758f8ece5066896259ac7beda0efc83c518",
+    "house_bytes": 18440,
+    "twin_bytes": 10780,
+    "comparison": "pixel-identical"
+  },
+  {
+    "name": "devil-menace",
+    "format": "doi",
+    "width": 256,
+    "height": 64,
+    "decoded_sha256": "40c9fcf6f655cc364fb5f186e400c3c913066142ecfb6fee29ae8ce2416b23f7",
+    "house_bytes": 25720,
+    "twin_bytes": 19661,
+    "comparison": "pixel-identical"
+  },
+  {
+    "name": "stair-remnants",
+    "format": "qoi",
+    "width": 96,
+    "height": 8,
+    "decoded_sha256": "88f4a7743b07179fe94b742e2ea0df89354a256ee57eb2c20b77bb405ed5f1c1",
+    "house_bytes": 285,
+    "twin_bytes": 424,
+    "comparison": "pixel-identical"
+  },
+  {
+    "name": "stair-bindings",
+    "format": "qoi",
+    "width": 156,
+    "height": 12,
+    "decoded_sha256": "7f29182aa953b065e4cb7e7e8ecbae11f8321135eae8d896b19442215536a92d",
+    "house_bytes": 838,
+    "twin_bytes": 890,
+    "comparison": "pixel-identical"
+  },
+  {
+    "name": "stair-flashes",
+    "format": "qoi",
+    "width": 64,
+    "height": 80,
+    "decoded_sha256": "eac0a2b1499a8e606c2a00545bfb03d591b9b1d30a3f1af82b27b4cebb188d6c",
+    "house_bytes": 1341,
+    "twin_bytes": 1368,
+    "comparison": "pixel-identical"
+  },
+  {
+    "name": "throne-flame",
+    "format": "qoi",
+    "width": 64,
+    "height": 16,
+    "decoded_sha256": "3e6e00fd18926a873e16574501ca3730a55c2798f435c779df5549d6a36a13ce",
+    "house_bytes": 400,
+    "twin_bytes": 389,
+    "comparison": "pixel-identical"
+  },
+  {
+    "name": "spike",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "be25267c18203d2879d2328fa5de88a506db18eb37ebd826780e2fdae24c840a",
+    "house_bytes": 1347,
+    "twin_bytes": 5336,
+    "snr_db": 13.64,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "censer",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "66db6c6888d92e042a864a866241670fd12e51b5efcbba6f1ec125fa5ef7fcf9",
+    "house_bytes": 3111,
+    "twin_bytes": 12392,
+    "snr_db": 18.01,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "bell",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "d805a39a64f753f040a6ddee939292bcd879902d4360927dfcacf2f4b84be8df",
+    "house_bytes": 4655,
+    "twin_bytes": 18566,
+    "snr_db": 26.7,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "treasure",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "63b6f242362b87f440a5b01e49f14889ed04595b519e2e70bd064da9399783b8",
+    "house_bytes": 4655,
+    "twin_bytes": 18566,
+    "snr_db": 20.42,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "task",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "95774d71d2fd9f761a15e40a6542dfabd1735e52c8d5dc954445db3123136aa2",
+    "house_bytes": 6860,
+    "twin_bytes": 27386,
+    "snr_db": 15.68,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "dive",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "b767597d1d4e348e7ebec444c767f2d052d8ca9980643727a4429ce090e47b03",
+    "house_bytes": 7741,
+    "twin_bytes": 30912,
+    "snr_db": 17.77,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "fall",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "c7ca457708225ac3a0f1336790c4369848c7ee1e077571a47e33f3f75bd50c9b",
+    "house_bytes": 6639,
+    "twin_bytes": 26504,
+    "snr_db": 26.16,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "salvage",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "537133091a604e65a7878fd0b4986200d5ab201ba63cc228525f332ff28a63d1",
+    "house_bytes": 4985,
+    "twin_bytes": 19888,
+    "snr_db": 18.15,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "veteran",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "1a0cce5fc4e6c8ae3da1ac43fb46d9b795046c9ddbaa6414619d4f68ebfb4751",
+    "house_bytes": 6639,
+    "twin_bytes": 26504,
+    "snr_db": 19.28,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "carve",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "c3b59ae0b968172fb95866c5552974242d292fa5ccacb0d55fb3162b79327729",
+    "house_bytes": 6088,
+    "twin_bytes": 24298,
+    "snr_db": 19.35,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "reserve",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "13df13ed7821b8cecc36e1ddc9675d0fae90b9c11b2bb5e58e3749cf22e83b28",
+    "house_bytes": 3332,
+    "twin_bytes": 13274,
+    "snr_db": 20.97,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "ward",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "e0bb74a0203623a97efec484c2d7e60174272b02049a19c07d3e2c0d76fdd5a9",
+    "house_bytes": 2229,
+    "twin_bytes": 8864,
+    "snr_db": 16.99,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "ash",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "de58cd37f56c1f9be9093d9f1f0344a96bfbca4ec58fd2e59b75df5e8ce685a0",
+    "house_bytes": 3332,
+    "twin_bytes": 13274,
+    "snr_db": 17.21,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "study",
+    "format": "doa",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "22ac378e2b21dd11e53166fc23ed9fa3cbf2fd98594e9f7d02a5f310e2d38de9",
+    "house_bytes": 2670,
+    "twin_bytes": 10628,
+    "snr_db": 19.7,
+    "comparison": "lossy IMA ADPCM"
+  },
+  {
+    "name": "ember",
+    "format": "gld",
+    "rate": 22050,
+    "channels": 1,
+    "decoded_sha256": "a3c230f8fdf231f5769d2658daab561927cf3caf759cf4d3ce51c56150790f8b",
+    "house_bytes": 933,
+    "twin_bytes": 7084,
+    "comparison": "PCM-identical repeated grains"
+  }
+]

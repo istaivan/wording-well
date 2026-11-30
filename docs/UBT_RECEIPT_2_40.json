@@ -1,0 +1,12 @@
+{
+  "version": "2.40",
+  "target": "WordingWellEditor Win64 Development",
+  "flags": "-NoUBA -MaxParallelActions=1",
+  "seconds": 86.4,
+  "dll": "ue5/Binaries/Win64/UnrealEditor-WordingWell.dll",
+  "bytes": 49664,
+  "sha256": "e4761d93db4b2d163a7ae9df35b9fdf819e4bc070d553602abb00c833ac5a73a",
+  "built": "2026-10-06 21:26:26Z",
+  "kernel": "c/ww_kernel.c included unchanged by ue5/Source/WordingWell/Private/WwKernel.cpp",
+  "note": "Built during the 2.40 sitting before VERSION was bumped (it then read 2.28); ue5/Source and c/ww_kernel.c are unchanged since the build. Build.bat log: tools/_perf/ubt_build.log, 8 actions, Result: Succeeded."
+}

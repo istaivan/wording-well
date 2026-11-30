@@ -1,0 +1,15 @@
+{
+  "language": "Rust",
+  "source": "tools/_stage/sweep-1_75/live/polyitch/pkg-rust/admission.wasm",
+  "bytes": 523,
+  "cases": 705,
+  "exports": [
+    "admit",
+    "patience",
+    "carve_pay",
+    "bind_gain",
+    "ward_blow",
+    "patient_tick"
+  ],
+  "sha256": "b28119d94d88366cc671980cf21c9c8c6274698d3f8d30fb6ec0759af4b55b86"
+}

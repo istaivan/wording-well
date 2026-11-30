@@ -1,0 +1,17 @@
+{
+  "game": "Wording Well",
+  "slug": "WordingWell",
+  "version": "2.46",
+  "recorder": "tools/record_take.mjs",
+  "utility": "D:/DPS Playthrough Utility",
+  "fps": 30,
+  "durationSec": 300,
+  "viewport": { "width": 1280, "height": 720 },
+  "pilotMode": "3d_square_well_word_speller_and_stair_steward",
+  "audioSource": "Original Wording Well live/assets/audio/well.wav drone + 13 waypoint-synchronized in-game SFX cues normalized to -16 LUFS.",
+  "storeArt": {
+    "cattyY8ItchGameJolt": "promo/v2.46/ (39+ images + contact_sheet_v2.46.jpg, PACK PASS)",
+    "steam": "promo/v2.46/steam/ (9 official Steam capsules/hero/bg + 6x 1920x1080 screenshots)"
+  },
+  "replayCmd": "python \"D:/dps phaser projects/tools/gentle.py\" run --preset test --release --deadline 1800 -- node tools/record_take.mjs"
+}

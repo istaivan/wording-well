@@ -1,0 +1,12 @@
+{
+  "project": "D:\\DPS Phaser Projects\\Wording Well AI Jam October 2026",
+  "kernel_sources": ["D:\\DPS Phaser Projects\\Wording Well AI Jam October 2026\\c\\detail_kernel.c", "D:\\DPS Phaser Projects\\Wording Well AI Jam October 2026\\c\\ww_kernel.c"],
+  "ue5_includes_kernel": true,
+  "uproject": "D:\\DPS Phaser Projects\\Wording Well AI Jam October 2026\\ue5\\WordingWell.uproject",
+  "desktop_main": "D:\\DPS Phaser Projects\\Wording Well AI Jam October 2026\\desktop\\main.cjs",
+  "electron_loads_live": true,
+  "ubt_present": true,
+  "clang_present": true,
+  "npm_present": true,
+  "notes": []
+}

@@ -1,0 +1,48 @@
+{
+  "bank_bytes": 1107,
+  "png_total": 2258,
+  "rows": [
+    {
+      "name": "stair-bindings",
+      "format": "sld",
+      "file": "stair-ledger.sld",
+      "width": 156,
+      "height": 12,
+      "decoded_sha256": "7f29182aa953b065e4cb7e7e8ecbae11f8321135eae8d896b19442215536a92d",
+      "house_bytes": 1107,
+      "twin_bytes": 890,
+      "comparison": "pixel-identical shared sprite bank"
+    },
+    {
+      "name": "stair-flashes",
+      "format": "sld",
+      "file": "stair-ledger.sld",
+      "width": 64,
+      "height": 80,
+      "decoded_sha256": "eac0a2b1499a8e606c2a00545bfb03d591b9b1d30a3f1af82b27b4cebb188d6c",
+      "house_bytes": 1107,
+      "twin_bytes": 1368,
+      "comparison": "pixel-identical shared sprite bank"
+    },
+    {
+      "name": "throne-flame",
+      "format": "tld",
+      "width": 64,
+      "height": 16,
+      "decoded_sha256": "3e6e00fd18926a873e16574501ca3730a55c2798f435c779df5549d6a36a13ce",
+      "house_bytes": 1424,
+      "twin_bytes": 389,
+      "comparison": "pixel-identical; larger brag file"
+    },
+    {
+      "name": "study",
+      "format": "gld",
+      "rate": 22050,
+      "channels": 1,
+      "decoded_sha256": "d24bdb131d51b465176833896165a4ab61a78acc70d652df9b6bb4fd71fcb6a5",
+      "house_bytes": 10653,
+      "twin_bytes": 10628,
+      "comparison": "PCM-identical; larger brag file"
+    }
+  ]
+}

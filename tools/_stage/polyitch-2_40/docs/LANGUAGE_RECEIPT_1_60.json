@@ -1,0 +1,100 @@
+{
+  "failed": [],
+  "rows": [
+    {
+      "language": "Rust",
+      "bytes": 414,
+      "exports": [
+        "admit",
+        "patience",
+        "carve_pay",
+        "bind_gain"
+      ],
+      "cases": 645
+    },
+    {
+      "language": "C++",
+      "bytes": 413,
+      "exports": [
+        "contains",
+        "held",
+        "crowded"
+      ],
+      "cases": 1899
+    },
+    {
+      "language": "Go",
+      "bytes": 810,
+      "exports": [
+        "topic",
+        "epitaph"
+      ],
+      "cases": 4820
+    },
+    {
+      "language": "D",
+      "bytes": 478,
+      "exports": [
+        "need",
+        "ladder"
+      ],
+      "cases": 56
+    },
+    {
+      "language": "Odin",
+      "bytes": 453,
+      "exports": [
+        "countdown",
+        "remnant_left",
+        "salvage"
+      ],
+      "cases": 34
+    },
+    {
+      "language": "AssemblyScript",
+      "bytes": 580,
+      "exports": [
+        "delay",
+        "share"
+      ],
+      "cases": 480
+    },
+    {
+      "language": "Grain",
+      "bytes": 20774,
+      "exports": [
+        "reward",
+        "rank"
+      ],
+      "cases": 9
+    },
+    {
+      "language": "WAT ladder",
+      "bytes": 75,
+      "exports": [
+        "level_of"
+      ],
+      "cases": 202
+    },
+    {
+      "language": "Zig carve",
+      "bytes": 94,
+      "exports": [
+        "stem"
+      ],
+      "cases": 96
+    },
+    {
+      "language": "Malbolge",
+      "instructions": 295,
+      "output": "WORDS GROW"
+    },
+    {
+      "language": "Malbolge cipher",
+      "programs": 26,
+      "letters": "ARDCNZOQJGTMEYWUFIXBVHPKLS",
+      "steps": 1660
+    }
+  ],
+  "topics": 36
+}

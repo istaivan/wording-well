@@ -1,0 +1,9 @@
+module Reward
+// TECHNIQUE: pure reward algebra shares the existing iron-pay multiplier.
+// TECHNIQUE: an exhaustive match on scars; the compiler refuses a rank with a hole in it.
+provide let reward = (pay: Number) => 250 * (if (pay < 1) 1 else pay)
+provide let rank = (scars: Number) => match (scars) {
+  0 => 0,
+  1 => 0,
+  _ => if (scars < 0) 0 else 1,
+}

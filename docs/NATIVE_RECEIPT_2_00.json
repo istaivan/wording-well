@@ -1,0 +1,21 @@
+{
+  "language": "Rust",
+  "compiler": "polyitch 0.1.24 freestanding rustc + wasm-opt",
+  "candidate": "tools/_stage/polyitch-2_00/live/polyitch/pkg-rust/admission.wasm",
+  "bytes": 763,
+  "sha256": "a4f62ef2d05da800defdc940152d318c4966bd97dc2ee7b9131f44bb73b15eb2",
+  "exports": [
+    "admit",
+    "patience",
+    "carve_pay",
+    "bind_gain",
+    "ward_blow",
+    "patient_tick",
+    "ember_hit",
+    "reserve_mana",
+    "last_stand",
+    "study_mana",
+    "flash_frame"
+  ],
+  "cases": 1216
+}

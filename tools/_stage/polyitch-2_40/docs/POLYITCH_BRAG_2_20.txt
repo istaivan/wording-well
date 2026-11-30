@@ -1,0 +1,20 @@
+
+polyitch --brag  D:\DPS Phaser Projects\Wording Well AI Jam October 2026\brag220-source
+language          files  lines   code  verdict   techniques
+--------------------------------------------------------------------------
+AssemblyScript        1     10     10  minimal   2
+C                     4    571    476  minimal   0
+C#                    4     53     46  minimal   1
+C++                   1     16     16  minimal   2
+D                     1     16     16  minimal   2
+Go                    1     14     14  minimal   2
+Grain                 1      9      9  minimal   2
+Malbolge             27     27     27  minimal   0
+Odin                  1     23     23  minimal   2
+Rust                  1     56     56  minimal   15
+WAT                   4     78     78  minimal   1
+Zig                   3     44     43  minimal   1
+--------------------------------------------------------------------------
+extra languages                   917
+
+  Every language over 1000 lines carries citations for its volume.

@@ -1,0 +1,15 @@
+{
+  "version": "1.07",
+  "failed": [],
+  "wasm": {
+    "C": "ok",
+    "WAT": "ok",
+    "hum": "ok",
+    "detail": "ok",
+    "stair": "ok",
+    "threat": "ok",
+    "bell": "ok",
+    "Zig": "ok"
+  },
+  "words": 406684
+}

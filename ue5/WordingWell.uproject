@@ -1,0 +1,13 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "Wording Well native kernel: the same c/ww_kernel.c the page compiles to wasm.",
+	"Modules": [
+		{
+			"Name": "WordingWell",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

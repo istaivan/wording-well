@@ -1,0 +1,8 @@
+# Old English and early oath words, authored for Wording Well 1.52 (user: "allow long old-english words,
+# it's hard to accidentally make them anyway"). Common nouns, verbs and interjections from Old English verse
+# and early-modern oaths, spelled without diacritics (ae for ash, th for thorn and eth). No proper names.
+# The archive lexicon already holds most archaisms (FORSOOTH, YCLEPT, WERGILD, WYRD, SCOP, THANE...);
+# this file supplies the ones it lacks. Generated into live/assets/lexicon/old-english.js.
+HWAET MIDDANGEARD DRYHTEN EORL WYRM BEORN FRITH DUGUTH GEOGUTH HAELETH ELLEN WEORTHMYND
+ODSBODIKINS HLAFORD HLAEFDIGE BEADU HILDE GUTHE SCEAPEN WUNDOR GAERSECG HRONRAD SWANRAD
+BANHUS HWAELWEG WORDHORD EARENDEL GALDOR LEODA ATHELU

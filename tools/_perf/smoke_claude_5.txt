@@ -1,0 +1,11 @@
+checks {"detail":{"failed":[],"cases":4155,"assets":7},"economy":{"failed":[],"earned":{"bones":20,"ichor":3,"relics":2,"shards":2},"purchased":["knight","banshee","hexer"],"acceptedThreeLetter":461},"languages":{"failed":[],"rows":[{"language":"Rust","bytes":423,"exports":["admit","patience"],"cases":608},{"language":"C++","bytes":413,"exports":["contains","held","crowded"],"cases":1899},{"language":"Go","bytes":810,"exports":["topic","epitaph"],"cases":4820},{"language":"D","bytes":471,"exports":["need","ladder"],"cases":56},{"language":"Odin","bytes":446,"exports":["countdown","remnant_left","salvage"],"cases":34},{"language":"AssemblyScript","bytes":580,"exports":["delay","share"],"cases":480},{"language":"Grain","bytes":20774,"exports":["reward","rank"],"cases":9},{"language":"WAT","bytes":75,"exports":["level_of"],"cases":202},{"language":"Zig","bytes":94,"exports":["stem"],"cases":96},{"language":"Malbolge","instructions":295,"output":"WORDS GROW"}],"topics":36},"enrichment":{"failed":[]},"balance":{"failed":[],"meanLength":4.01,"fourPlusShare":0.637,"drops":160}}
+lexicon 422195 playable 189145 slang 10512
+C ok
+WAT ok
+Zig ok
+stair ok
+bell ok
+threat ok
+hum ok
+stair sheet ok
+SMOKE-OK

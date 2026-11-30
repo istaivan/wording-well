@@ -1,0 +1,8 @@
+﻿L3
+module=WordingWell
+dll=D:\Dps Phaser Projects\Wording Well AI Jam October 2026\ue5\Binaries\Win64\UnrealEditor-WordingWell.dll
+built=2026-10-06 21:26:26Z
+engine=C:\Program Files\Epic Games\UE_5.8
+config=Development
+platform=Win64
+kernel=c/ww_kernel.c (included in place)

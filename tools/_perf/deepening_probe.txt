@@ -1,0 +1,2 @@
+
+PROBE-OK {"failed":[],"art":{"devil-menace":"DOI","fang-rise":"DOI","topic-seals":"DOI","range-stone":"TLD","stair-cast":"DOI","stair-remnants":"QOI"},"voices":{"warden":"WAV","spike":"DOA","treasure":"DOA","task":"DOA","censer":"DOA","dive":"DOA","bell":"DOA","fall":"DOA","salvage":"DOA","veteran":"DOA"},"ladder":"Longest KITTEN · 4 of 6 had four letters or more","line":"Landing 2 · ghoul · aim ghoul 10/10 life · veteran · holds 2"}

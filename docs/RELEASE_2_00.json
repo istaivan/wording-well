@@ -1,0 +1,31 @@
+{
+  "version": "2.00",
+  "verified": [
+    {
+      "file": "wording-well-v2_00-itch.zip",
+      "bytes": 3837023,
+      "sha256": "e3876e68770a2a4e44744dc9f0bc0a95390edff8464beec328c855502be39ed5"
+    },
+    {
+      "file": "wording-well-v2_00_FULL.zip",
+      "bytes": 4710156,
+      "sha256": "66d5dc4b0785d56d9f6fc54984483b8bfc28357646b11611a88388a76f560454"
+    },
+    {
+      "file": "wording-well-v2_00_ARCHIVE_FULL.zip",
+      "bytes": 22403844,
+      "sha256": "158b154ab20f9a8b005166e441a893d3915dea1bb5c81186de0fbf308c7d32e4"
+    },
+    {
+      "file": "wording-well-v2_00-win-unpacked.zip",
+      "bytes": 155090709,
+      "sha256": "2d112be9bcf35d1da849ae96bcec23a92b21159a14f4ac288eb7a023184a3448"
+    },
+    {
+      "file": "wording-well-v2_00-win64.exe",
+      "bytes": 95986635,
+      "sha256": "a67cb8d482e5cd084c2b411cc8d6c2e4ce80214ca6af976eab56b0bb13a5e9ff"
+    }
+  ],
+  "recovery": "depot semver comparison; all prior runtime gates passed"
+}

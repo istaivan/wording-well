@@ -1,0 +1,150 @@
+{
+  "ok": true,
+  "data": {
+    "failed": [],
+    "cipher": "absent",
+    "faces": "TKM",
+    "art": {
+      "stair-bindings": "PNG",
+      "stair-flashes": "PNG",
+      "throne-flame": "PNG",
+      "range-stone": "PNG",
+      "stair-remnants": "PNG",
+      "stair-cast": "PNG",
+      "fang-rise": "PNG",
+      "devil-menace": "PNG",
+      "topic-seals": "PNG"
+    },
+    "voices": {
+      "warden": "WAV",
+      "ash": "WAV/tone",
+      "veteran": "WAV/tone",
+      "dive": "WAV/tone",
+      "bell": "WAV/tone",
+      "ward": "WAV/tone",
+      "treasure": "WAV/tone",
+      "censer": "WAV/tone",
+      "salvage": "WAV/tone",
+      "carve": "WAV/tone",
+      "reserve": "WAV/tone",
+      "task": "WAV/tone",
+      "spike": "WAV/tone",
+      "fall": "WAV/tone",
+      "ember": "WAV/tone",
+      "study": "WAV/tone"
+    },
+    "playback": {
+      "buffers": [],
+      "wavs": [
+        "http://127.0.0.1:61913/assets/audio/ember.wav",
+        "http://127.0.0.1:61913/assets/audio/reserve.wav",
+        "http://127.0.0.1:61913/assets/audio/ward.wav",
+        "http://127.0.0.1:61913/assets/audio/ash.wav",
+        "http://127.0.0.1:61913/assets/audio/study.wav"
+      ]
+    },
+    "ladder": "Longest KITTEN · 4 of 6 had four letters or more (66%)",
+    "line": "Landing 2 · ghoul · aim ghoul 10/10 life · veteran · holds 2",
+    "bindings": {
+      "graveplate": {
+        "hp": 13,
+        "edge": 2,
+        "binding": "graveplate"
+      },
+      "wickglass": {
+        "mana": 5,
+        "maxMana": 6,
+        "binding": "wickglass"
+      },
+      "emberedge": {
+        "damage": 5,
+        "embers": 2,
+        "discipline": "vigilant"
+      },
+      "saltglass": {
+        "mana": 1,
+        "reserve": 1
+      },
+      "ashcrown": {
+        "hp": 2,
+        "lives": 1
+      },
+      "studious": {
+        "mana": 1
+      },
+      "badgeCells": [
+        0,
+        60,
+        132,
+        12,
+        72,
+        144,
+        24,
+        96,
+        84,
+        36,
+        108,
+        48,
+        120,
+        0,
+        60,
+        132,
+        12,
+        72,
+        144,
+        24,
+        96,
+        84,
+        36,
+        108,
+        48,
+        120,
+        0,
+        60,
+        132,
+        12,
+        72,
+        144,
+        24,
+        96,
+        84,
+        36,
+        108,
+        48,
+        120,
+        0,
+        60,
+        132,
+        12,
+        72,
+        144,
+        24,
+        96,
+        84,
+        36,
+        108,
+        48,
+        120
+      ]
+    },
+    "flashRows": [
+      0,
+      32,
+      16,
+      64,
+      48
+    ],
+    "flashFrames": [
+      0,
+      16,
+      32,
+      48
+    ],
+    "torchFrames": [
+      0,
+      32,
+      48,
+      16
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "cap_files": 1000,
+  "cap_bytes": 524288000,
+  "tools": {
+    "polyitch": { "files": 2, "bytes": 8513, "note": "languages + glue" }
+  }
+}

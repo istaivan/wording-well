@@ -1,0 +1,15 @@
+{
+ "compiler": "MSVC cl (VS 18) /O2 /W4 /WX, C mode",
+ "source": "c/ww_kernel.c via tools/native/ww_native_probe.c",
+ "exeBytes": 141312,
+ "cases": 5614,
+ "counts": {
+  "version": 1,
+  "letter": 128,
+  "score": 5040,
+  "scale": 232,
+  "high": 60,
+  "peel": 153
+ },
+ "failed": []
+}

@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "result": {
+    "failed": [],
+    "clockFrozen": true,
+    "bonus": 10,
+    "coins": 3,
+    "kept": "stake",
+    "timeoutMs": 4153,
+    "active": 160,
+    "page": "2 / 7"
+  }
+}

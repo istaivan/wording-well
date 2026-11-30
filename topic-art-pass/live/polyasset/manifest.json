@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "project": "D:\\DPS Phaser Projects\\Wording Well AI Jam October 2026\\topic-art-pass",
+  "entries": [
+    {
+      "kind": "still",
+      "source": "D:\\DPS Phaser Projects\\Wording Well AI Jam October 2026\\topic-art-pass\\live\\assets\\ranges\\topic-seals.png",
+      "source_sha": "37054fd5b4598e2130b4e3ae089708add856477621843441aa370de24203d702",
+      "house": "D:\\DPS Phaser Projects\\Wording Well AI Jam October 2026\\topic-art-pass\\live\\polyasset\\stills\\topic-seals.doi",
+      "tld": "D:\\DPS Phaser Projects\\Wording Well AI Jam October 2026\\topic-art-pass\\live\\polyasset\\stills\\topic-seals.tld",
+      "qoi": "D:\\DPS Phaser Projects\\Wording Well AI Jam October 2026\\topic-art-pass\\live\\polyasset\\stills\\topic-seals.qoi",
+      "twin": "D:\\DPS Phaser Projects\\Wording Well AI Jam October 2026\\topic-art-pass\\live\\polyasset\\stills\\topic-seals.png",
+      "w": 576,
+      "h": 64,
+      "src_bytes": 10780,
+      "doi_bytes": 18440,
+      "tld_bytes": 78224,
+      "qoi_bytes": 18438,
+      "png_bytes": 10780,
+      "tld_stats": {
+        "tile": 8,
+        "raw_rgba": 147456,
+        "tld_bytes": 78224,
+        "ratio": 0.5304904513888888,
+        "unique_tiles": 301
+      },
+      "why": "brag",
+      "verdicts": {
+        "doi": "brag",
+        "tld": "brag",
+        "qoi": "brag"
+      }
+    }
+  ],
+  "errors": [],
+  "packed": false
+}

@@ -1,0 +1,290 @@
+{
+ "method": "8 matched seeds, 200-drop cap, production speller, same mechanics; only the completion ranking differs",
+ "failed": [],
+ "arms": {
+  "rank-2_28": {
+   "summary": {
+    "runs": 8,
+    "words": 1306,
+    "meanLength": 2.89,
+    "share": {
+     "2": 0.492,
+     "3": 0.255,
+     "4": 0.133,
+     "5": 0.111,
+     "6": 0.009
+    },
+    "twoShare": 0.492,
+    "threeShare": 0.255,
+    "fourPlusShare": 0.253,
+    "longTheme": 2.6,
+    "salvaged": 23,
+    "veterans": 1.8,
+    "drops": 200,
+    "level": 17.4,
+    "score": 62147.9,
+    "lines": 0,
+    "ended": {
+     "cap": 8
+    },
+    "meanMaxDry": 7,
+    "worstDry": 9,
+    "fivePlus": 157
+   },
+   "runs": [
+    {
+     "seed": 1009,
+     "drops": 200,
+     "words": 159,
+     "lengths": {
+      "2": 82,
+      "3": 38,
+      "4": 22,
+      "5": 14,
+      "6": 3
+     },
+     "maxDry": 9,
+     "over": "cap"
+    },
+    {
+     "seed": 8928,
+     "drops": 200,
+     "words": 153,
+     "lengths": {
+      "2": 76,
+      "3": 48,
+      "4": 14,
+      "5": 12,
+      "6": 3
+     },
+     "maxDry": 6,
+     "over": "cap"
+    },
+    {
+     "seed": 16847,
+     "drops": 200,
+     "words": 144,
+     "lengths": {
+      "2": 77,
+      "3": 38,
+      "4": 13,
+      "5": 16
+     },
+     "maxDry": 8,
+     "over": "cap"
+    },
+    {
+     "seed": 24766,
+     "drops": 200,
+     "words": 177,
+     "lengths": {
+      "2": 84,
+      "3": 34,
+      "4": 28,
+      "5": 28,
+      "6": 3
+     },
+     "maxDry": 6,
+     "over": "cap"
+    },
+    {
+     "seed": 32685,
+     "drops": 200,
+     "words": 153,
+     "lengths": {
+      "2": 73,
+      "3": 45,
+      "4": 16,
+      "5": 18,
+      "6": 1
+     },
+     "maxDry": 9,
+     "over": "cap"
+    },
+    {
+     "seed": 40604,
+     "drops": 200,
+     "words": 177,
+     "lengths": {
+      "2": 91,
+      "3": 42,
+      "4": 27,
+      "5": 16,
+      "6": 1
+     },
+     "maxDry": 5,
+     "over": "cap"
+    },
+    {
+     "seed": 48523,
+     "drops": 200,
+     "words": 176,
+     "lengths": {
+      "2": 79,
+      "3": 45,
+      "4": 26,
+      "5": 25,
+      "6": 1
+     },
+     "maxDry": 5,
+     "over": "cap"
+    },
+    {
+     "seed": 56442,
+     "drops": 200,
+     "words": 167,
+     "lengths": {
+      "2": 80,
+      "3": 43,
+      "4": 28,
+      "5": 16
+     },
+     "maxDry": 8,
+     "over": "cap"
+    }
+   ]
+  },
+  "reach-2_40": {
+   "summary": {
+    "runs": 8,
+    "words": 1303,
+    "meanLength": 2.89,
+    "share": {
+     "2": 0.488,
+     "3": 0.259,
+     "4": 0.134,
+     "5": 0.11,
+     "6": 0.009
+    },
+    "twoShare": 0.488,
+    "threeShare": 0.259,
+    "fourPlusShare": 0.252,
+    "longTheme": 2.6,
+    "salvaged": 23,
+    "veterans": 1.8,
+    "drops": 200,
+    "level": 17.4,
+    "score": 61908.6,
+    "lines": 0,
+    "ended": {
+     "cap": 8
+    },
+    "meanMaxDry": 6.88,
+    "worstDry": 9,
+    "fivePlus": 155
+   },
+   "runs": [
+    {
+     "seed": 1009,
+     "drops": 200,
+     "words": 148,
+     "lengths": {
+      "2": 72,
+      "3": 40,
+      "4": 19,
+      "5": 14,
+      "6": 3
+     },
+     "maxDry": 9,
+     "over": "cap"
+    },
+    {
+     "seed": 8928,
+     "drops": 200,
+     "words": 153,
+     "lengths": {
+      "2": 76,
+      "3": 48,
+      "4": 14,
+      "5": 12,
+      "6": 3
+     },
+     "maxDry": 6,
+     "over": "cap"
+    },
+    {
+     "seed": 16847,
+     "drops": 200,
+     "words": 148,
+     "lengths": {
+      "2": 77,
+      "3": 42,
+      "4": 15,
+      "5": 14
+     },
+     "maxDry": 7,
+     "over": "cap"
+    },
+    {
+     "seed": 24766,
+     "drops": 200,
+     "words": 177,
+     "lengths": {
+      "2": 84,
+      "3": 34,
+      "4": 28,
+      "5": 28,
+      "6": 3
+     },
+     "maxDry": 6,
+     "over": "cap"
+    },
+    {
+     "seed": 32685,
+     "drops": 200,
+     "words": 158,
+     "lengths": {
+      "2": 78,
+      "3": 44,
+      "4": 17,
+      "5": 18,
+      "6": 1
+     },
+     "maxDry": 9,
+     "over": "cap"
+    },
+    {
+     "seed": 40604,
+     "drops": 200,
+     "words": 177,
+     "lengths": {
+      "2": 91,
+      "3": 42,
+      "4": 27,
+      "5": 16,
+      "6": 1
+     },
+     "maxDry": 5,
+     "over": "cap"
+    },
+    {
+     "seed": 48523,
+     "drops": 200,
+     "words": 176,
+     "lengths": {
+      "2": 79,
+      "3": 45,
+      "4": 26,
+      "5": 25,
+      "6": 1
+     },
+     "maxDry": 5,
+     "over": "cap"
+    },
+    {
+     "seed": 56442,
+     "drops": 200,
+     "words": 166,
+     "lengths": {
+      "2": 79,
+      "3": 43,
+      "4": 28,
+      "5": 16
+     },
+     "maxDry": 8,
+     "over": "cap"
+    }
+   ]
+  }
+ }
+}

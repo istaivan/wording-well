@@ -1,0 +1,26 @@
+{
+  "version": "1.49",
+  "failed": [],
+  "wasm": {
+    "Zig": "ok",
+    "WAT": "ok",
+    "bell": "ok",
+    "hum": "ok",
+    "threat": "ok",
+    "detail": "ok",
+    "C": "ok",
+    "stair": "ok",
+    "C++": "ok",
+    "AssemblyScript": "ok",
+    "Rust": "ok",
+    "D": "ok",
+    "Go": "ok",
+    "Odin": "ok",
+    "Grain": "ok",
+    "WAT ladder": "ok",
+    "Zig carve": "ok",
+    "Malbolge": "ok",
+    "Malbolge cipher": "ok"
+  },
+  "words": 397104
+}

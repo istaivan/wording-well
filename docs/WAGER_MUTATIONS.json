@@ -1,0 +1,30 @@
+{
+  "baselinePassed": true,
+  "rows": [
+    {
+      "name": "deadline",
+      "rejected": true,
+      "evidence": "[\"bounded wager\",\"stake expiry\",\"late extension paid expired wager\"]"
+    },
+    {
+      "name": "reward",
+      "rejected": true,
+      "evidence": "[\"growth reward\",\"stake payoff\",\"five-plus wager bypassed settlement\"]"
+    },
+    {
+      "name": "concurrency",
+      "rejected": true,
+      "evidence": "[\"artificial concurrent cap\"]"
+    },
+    {
+      "name": "late payment",
+      "rejected": true,
+      "evidence": "[\"late extension paid expired wager\"]"
+    },
+    {
+      "name": "foundations",
+      "rejected": true,
+      "evidence": "[\"not collected AM\",\"not collected AN\",\"not collected AS\",\"not collected AT\",\"not collected BE\",\"not collected BY\",\"not collected DO\",\"not collected GO\",\"not collected HE\",\"not collected IF\",\"not collected IN\",\"not collected IS\",\"not collected IT\",\"not collected ME\",\"not collected MY\",\"not collected NO\",\"not collected OF\",\"not collected ON\",\"not collected OR\",\"not collected SO\",\"not collected TO\",\"not collected UP\",\"not collected US\",\"not collected WE\"]"
+    }
+  ]
+}

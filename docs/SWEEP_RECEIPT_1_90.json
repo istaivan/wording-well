@@ -1,0 +1,43 @@
+{
+  "motive": "brag",
+  "passes": {
+    "before": {
+      "polyitch": "tools/_perf/polyitch-brag-before.txt",
+      "polyasset": "tools/_perf/polyasset-brag-before.txt"
+    },
+    "middle": {
+      "polyitch": "tools/_perf/polyitch-brag-middle.txt",
+      "polyasset": "tools/_perf/polyasset-brag-middle.txt"
+    },
+    "final": {
+      "polyitch": "tools/_perf/polyitch-brag-final.txt",
+      "polyasset": "tools/_perf/polyasset-brag-final.txt"
+    }
+  },
+  "snapshots": [
+    {
+      "version": "0.1.23",
+      "file": "D:\\DPS Polyglot UE5 Tool\\prior versions\\polyitch v0.1.23 2026-10-06 wording-well-1_90-citation-gate.zip",
+      "bytes": 720135,
+      "sha256": "fa9b9348be343d4d1748160ae4f7eef2c7f9068e296c9914aa55df84e886a7f5",
+      "source": "polyitch/src/brag.rs",
+      "sourceMatches": true
+    },
+    {
+      "version": "1.26.7",
+      "file": "D:\\DPS Polyasset UE5 Tool\\prior versions\\polyasset v1.26.7 2026-10-06 wording-well-1_90-gld-validation.zip",
+      "bytes": 18956133,
+      "sha256": "14174d7140ee8362198e1cef18c77031453aec30743cc2638d6bf7fd8d7b3a8e",
+      "source": "polyasset/js/gld.js",
+      "sourceMatches": true
+    }
+  ],
+  "tests": {
+    "polyitch": {
+      "unit": 62,
+      "compiler": 3,
+      "pipeline": 1
+    },
+    "polyasset": 12
+  }
+}

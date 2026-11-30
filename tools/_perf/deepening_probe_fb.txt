@@ -1,0 +1,2 @@
+
+PROBE-OK {"failed":[],"art":{"stair-remnants":"PNG","devil-menace":"PNG","range-stone":"PNG","stair-cast":"PNG","topic-seals":"PNG","fang-rise":"PNG"},"voices":{"spike":"WAV/tone","warden":"WAV/tone","censer":"WAV/tone","bell":"WAV/tone","treasure":"WAV/tone","task":"WAV/tone","dive":"WAV/tone","fall":"WAV/tone","salvage":"WAV/tone","veteran":"WAV/tone"},"ladder":"Longest KITTEN · 4 of 6 had four letters or more","line":"Landing 2 · ghoul · aim ghoul 10/10 life · veteran · holds 2"}

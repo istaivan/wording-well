@@ -1,0 +1,48 @@
+// A veteran chooses one discipline for this run. The choice is separate from its binding.
+import { pay, canAfford, createTomb, scarLanding, stepTomb } from './tomb.js';
+export const DISCIPLINES = {
+  steadfast: { name:'Steadfast', cost:{relics:1}, hint:'A veteran gains two current and maximum life.' },
+  fervent: { name:'Fervent', cost:{relics:1}, hint:'A veteran gains one edge, one mana capacity if a hexer, or one sanity drain if a banshee.' },
+};
+export function trainingQuote(tomb,floor,id,aim) {
+  const choice=DISCIPLINES[id];
+  const d=Number.isInteger(floor)&&floor>0&&Number.isInteger(aim)&&tomb.floors[floor]?.defenders[aim];
+  if(!choice||!d||d.hp<=0)return {ok:false,why:'Aim a living defender above the throne.'};
+  if(!d.vet)return {ok:false,why:'That defender has not become a veteran.'};
+  if(d.discipline)return {ok:false,why:'That veteran has already chosen its discipline.'};
+  if(!canAfford(tomb.bank,choice.cost))return {ok:false,why:'The purse will not cover the discipline.'};
+  return {ok:true,choice,defender:d};
+}
+export function train(tomb,floor,id,aim) {
+  const q=trainingQuote(tomb,floor,id,aim);
+  if(!q.ok||!pay(tomb.bank,q.choice.cost))return false;
+  const d=q.defender;
+  if(id==='steadfast'){d.max+=2;d.hp+=2;}
+  else if(d.type==='hexer'){d.maxMana+=1;d.mana=Math.min(d.maxMana,(d.mana|0)+1);}
+  else if(d.type==='banshee')d.zeal=1;
+  else d.edge=(d.edge|0)+1;
+  d.discipline=id;return true;
+}
+export function paintDiscipline(ctx,id,x,y,size=12){
+  ctx.save();ctx.translate(x,y);ctx.scale(size/12,size/12);
+  ctx.fillStyle=id==='steadfast'?'#a5d5ce':'#e8b84a';
+  if(id==='steadfast'){ctx.fillRect(2,2,8,7);ctx.fillRect(4,9,4,2);ctx.fillStyle='#342820';ctx.fillRect(5,3,2,5);}
+  else {ctx.fillRect(5,1,2,10);ctx.fillRect(2,5,8,2);ctx.fillRect(4,2,4,2);}
+  ctx.restore();
+}
+export function selfCheck(){
+  const failed=[],t=createTomb();t.bank.relics=6;
+  t.floors[2].defenders=[{type:'skeleton',hp:6,max:6},{type:'banshee',hp:4,max:4},{type:'hexer',hp:7,max:7,mana:2,maxMana:4}];
+  const before=JSON.stringify(t);if(train(t,2,'fervent',0)||JSON.stringify(t)!==before)failed.push('unearned discipline');
+  scarLanding(t.floors[2]);scarLanding(t.floors[2]);
+  const d=t.floors[2].defenders[0],hp=d.hp;
+  if(!train(t,2,'steadfast',0)||d.hp!==hp+2)failed.push('steadfast life');
+  const once=JSON.stringify(t);if(train(t,2,'fervent',0)||train(t,0,'steadfast',0)||JSON.stringify(t)!==once)failed.push('choice not exclusive');
+  train(t,2,'fervent',1);train(t,2,'fervent',2);
+  if(t.floors[2].defenders[2].maxMana!==5||t.floors[2].defenders[2].mana!==3)failed.push('hexer discipline');
+  t.heroes=[{archetype:'squire',hp:30,maxHp:30,sanity:10,floor:2,progress:0,step:1}];stepTomb(t);
+  if(t.heroes[0]?.sanity!==6)failed.push('fervent banshee production drain');
+  t.floors[3].defenders=[{type:'skeleton',hp:8,max:8,vet:1}];t.bank.relics=0;
+  const poor=JSON.stringify(t);if(train(t,3,'steadfast',0)||JSON.stringify(t)!==poor)failed.push('unaffordable discipline');
+  return failed;
+}

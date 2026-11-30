@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "result": {
+    "failed": [],
+    "rasterPixels": 58,
+    "word": "CAT",
+    "points": 165,
+    "first": [
+      {
+        "letter": "A",
+        "y": 1.274999999999998,
+        "scale": 1.2499999999999978,
+        "opacity": 0.8333333333333349
+      }
+    ],
+    "second": [
+      {
+        "y": 1.724999999999999,
+        "scale": 1.5,
+        "opacity": 0.5000000000000008
+      }
+    ],
+    "cue": [
+      {
+        "rate": 1.122462048309373,
+        "pitch": false,
+        "src": "http://127.0.0.1:58904/assets/audio/chime.wav"
+      },
+      {
+        "rate": 1.4142135623730951,
+        "pitch": false,
+        "src": "http://127.0.0.1:58904/assets/audio/chime.wav"
+      }
+    ],
+    "tutorial": {
+      "faceWords": 0,
+      "hiddenWords": 1,
+      "word": "CAT",
+      "score": 105,
+      "used": 1,
+      "rate": 1.122462048309373,
+      "reveals": [
+        {
+          "x": 6,
+          "z": 7,
+          "letter": "A",
+          "face": "X",
+          "wall": null,
+          "at": 0,
+          "serial": 1
+        }
+      ]
+    }
+  }
+}

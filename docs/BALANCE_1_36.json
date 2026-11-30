@@ -1,0 +1,61 @@
+{
+  "generated": "tools/balance_sampler.mjs (speller bot, shopkeeper, 8 seeds x 500 drops, same seeds both rows)",
+  "note": "The bot is a floor for a player who aims, not a ceiling. 1.23 row replays the 1.23 word policy (tools/word-policy-1_23.js) with every 1.36 word rule off; stair salvage is on in both rows.",
+  "rows": {
+    "1.23": {
+      "flags": "--policy tools/word-policy-1_23.js --grace 2 --no-growth --no-carves --no-hold --no-ladder --level-words",
+      "runs": 8,
+      "words": 999,
+      "meanLength": 3.68,
+      "share": {
+        "3": 0.379,
+        "4": 0.559,
+        "5": 0.061,
+        "6": 0.001
+      },
+      "threeShare": 0.379,
+      "fourPlusShare": 0.621,
+      "longTheme": 0,
+      "salvaged": 24.1,
+      "veterans": 0,
+      "drops": 236,
+      "level": 16,
+      "score": 38283.8,
+      "lines": 0,
+      "ended": {
+        "throne": 8
+      },
+      "shortNotEveryday": 0.647,
+      "fivePlusShare": 0.062,
+      "fivePlusPerRun": 7.8
+    },
+    "1.36": {
+      "flags": "(defaults)",
+      "runs": 8,
+      "words": 744,
+      "meanLength": 3.7,
+      "share": {
+        "3": 0.546,
+        "4": 0.23,
+        "5": 0.199,
+        "6": 0.026
+      },
+      "threeShare": 0.546,
+      "fourPlusShare": 0.454,
+      "longTheme": 2.4,
+      "salvaged": 24.6,
+      "veterans": 0.3,
+      "drops": 244.4,
+      "level": 12.9,
+      "score": 21741,
+      "lines": 0.3,
+      "ended": {
+        "throne": 7,
+        "well": 1
+      },
+      "shortNotEveryday": 0,
+      "fivePlusShare": 0.224,
+      "fivePlusPerRun": 20.9
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "language": "Rust",
+  "source": "tools/_stage/sweep-1_68/live/polyitch/pkg-rust/admission.wasm",
+  "bytes": 495,
+  "cases": 695,
+  "exports": [
+    "admit",
+    "patience",
+    "carve_pay",
+    "bind_gain",
+    "ward_blow"
+  ],
+  "sha256": "6e49b8aa4ea475d8dd141103a77227387f6814928897be8de9fe9eaee6cc17bf"
+}

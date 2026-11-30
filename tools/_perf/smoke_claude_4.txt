@@ -1,0 +1,11 @@
+checks {"detail":{"failed":[],"cases":4155,"assets":7},"economy":{"failed":[],"earned":{"bones":20,"ichor":3,"relics":2,"shards":2},"purchased":["knight","banshee","hexer"],"acceptedThreeLetter":461},"languages":{"failed":[],"rows":[{"language":"Rust","bytes":344,"cases":1600},{"language":"C++","bytes":351,"cases":1600},{"language":"Go","bytes":739,"cases":1600},{"language":"D","bytes":372,"cases":1600},{"language":"Odin","bytes":350,"cases":1600},{"language":"AssemblyScript","bytes":540,"cases":1600},{"language":"Grain","bytes":208105,"cases":1600},{"language":"Malbolge","instructions":295,"output":"WORDS GROW"}],"topics":36},"enrichment":{"failed":[]},"balance":{"failed":[],"meanLength":4.01,"fourPlusShare":0.637,"drops":160}}
+lexicon 422195 playable 189145 slang 10512
+C ok
+WAT ok
+Zig ok
+stair ok
+bell ok
+threat ok
+hum ok
+stair sheet ok
+SMOKE-OK

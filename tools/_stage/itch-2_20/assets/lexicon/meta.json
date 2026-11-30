@@ -1,0 +1,16 @@
+{
+  "total": 422195,
+  "playable_3_to_8": 189145,
+  "slang_headwords_in_lexicon": 10512,
+  "general_alpha": 419655,
+  "sources": {
+    "moby-zip": 419655,
+    "grose-1811": 3024,
+    "hotten-1859": 2922,
+    "hotten-1874": 1783,
+    "farmer-henley-v1": 3154,
+    "contemporary-authored": 2912
+  },
+  "urban_dictionary": "not included \u2014 compilation and definitions are copyrighted",
+  "size_bar": "1966 Random House Unabridged is cited around 260,000 to 315,000 entries"
+}

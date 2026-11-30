@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1218" />
+  <title>Wording Well</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231a1218'/%3E%3Crect x='14' y='10' width='36' height='44' fill='none' stroke='%23c4b49a' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="stage">
+      <canvas id="well"></canvas>
+      <canvas id="rises"></canvas>
+      <p id="toast"></p>
+    </div>
+    <aside id="side">
+      <div id="crown">
+        <header>
+          <h1>Wording Well</h1>
+          <p id="ver"></p>
+          <button id="mute" type="button" aria-label="sound">sound</button>
+        </header>
+        <dl id="stats">
+          <div><dt>score</dt><dd id="score">0</dd></div>
+          <div><dt>best</dt><dd id="best">0</dd></div>
+          <div><dt>level</dt><dd id="level">1</dd></div>
+          <div><dt>tip</dt><dd id="tip">south</dd></div>
+        </dl>
+        <p id="round"></p>
+        <p id="mission"></p>
+        <p id="rimstat">Open rim</p>
+        <p id="hazardstat" hidden></p>
+        <p id="parcelstat">Fresh parcels in 8 clears</p>
+        <p id="topicwords"></p>
+        <canvas id="topicseal" width="32" height="32" style="width:32px;height:32px;image-rendering:pixelated" aria-label="Current topic seal"></canvas>
+        <p id="ladder"></p>
+        <p id="shortnote">Short words stay to grow. Five letters or more leave at once.</p>
+        <details id="wager-tracker"><summary id="wager-summary">Wagers</summary><label>Short words <select id="wager-policy"><option value="ask">Ask</option><option value="collect">Collect</option><option value="stake">Stake</option></select></label><select id="wager-view" aria-label="Wager view"><option value="active">Active</option><option value="history">History</option><option value="all">All</option></select><div id="wager-rows"></div><button id="wager-prev" type="button">Previous</button><span id="wager-page"></span><button id="wager-next" type="button">Next</button></details>
+      </div>
+      <p id="words"></p>
+      <div id="next-slot"><canvas id="next" width="120" height="72"></canvas></div>
+      <div id="shaft-slot"><canvas id="shaft" width="280" height="360"></canvas></div>
+      <div id="side-low">
+        <dl id="bank">
+          <div><dt>bones</dt><dd id="bones">0</dd></div>
+          <div><dt>ichor</dt><dd id="ichor">0</dd></div>
+          <div><dt>relics</dt><dd id="relics">0</dd></div>
+          <div><dt>shards</dt><dd id="shards">0</dd></div>
+        </dl>
+        <div id="build">
+          <p>The stair. Pick a landing, then what paces it.</p>
+          <div id="landings"></div>
+          <p id="landingline"></p>
+          <div class="buys">
+            <button type="button" data-buy="floor">Raise a landing</button>
+            <button type="button" data-buy="trap">Spikes</button>
+            <button type="button" data-buy="cage">Cage · 1 bone, 1 relic</button>
+            <button type="button" data-buy="stone">Stonefall · 3 bones, 1 ichor</button>
+            <button type="button" data-buy="blades">Blade wheel · 2 bones, 1 shard</button>
+            <button type="button" data-buy="skeleton">Skeleton · 3 bones</button>
+            <button type="button" data-buy="ghoul">Ghoul · 2 bones, 1 ichor</button>
+            <button type="button" data-buy="banshee">Banshee · 1 ichor, 1 shard</button>
+            <button type="button" data-buy="knight">Dark knight · 1 relic</button>
+            <button type="button" data-buy="warden">Warden · 4 bones, 1 ichor</button>
+            <button type="button" data-buy="censer">Censer · 1 ichor</button>
+            <button type="button" data-buy="bell">Bell · 1 shard</button>
+            <button type="button" data-buy="hound">Hound · 2 bones</button>
+            <button type="button" data-buy="hexer">Hexer · 1 ichor, 1 shard</button>
+            <button type="button" data-buy="wight">Wight · 2 bones, 1 ichor</button>
+            <button type="button" data-buy="rat">Rat · 1 bone</button>
+            <button type="button" data-buy="mail">Mail · 2 bones</button>
+            <button type="button" data-buy="whet">Whetstone · 1 ichor</button>
+            <button type="button" data-buy="can">Canned mend · 1 ichor</button>
+            <button type="button" data-buy="phial">Mana phial · 1 shard</button>
+            <button type="button" data-buy="oil">Oil · 1 bone</button>
+            <button type="button" data-buy="banner">Banner · 1 relic</button>
+            <button type="button" data-buy="brand">Brand · 1 shard</button>
+            <button type="button" data-buy="nail">Nail · 1 bone, 1 shard</button>
+            <button type="button" data-buy="lamp">Lamp · 1 ichor</button>
+            <button type="button" data-buy="salt">Salt · 1 bone, 1 ichor</button>
+            <button type="button" data-buy="crown">Crown · 1 relic</button>
+            <button type="button" data-buy="aim">Aim the next one</button>
+            <button type="button" data-buy="graveplate">Bind graveplate · 2 bones, 1 relic</button>
+            <button type="button" data-buy="wickglass">Bind wickglass · 1 ichor, 1 shard</button>
+            <button type="button" data-buy="saltplate">Bind saltplate · 2 bones, 1 shard</button>
+            <button type="button" data-buy="mournglass">Bind mournglass · 1 ichor, 1 relic</button>
+            <button type="button" data-buy="steadfast">Steadfast veteran · 1 relic</button>
+            <button type="button" data-buy="fervent">Fervent veteran · 1 relic</button>
+            <button type="button" data-buy="lampmail">Bind lampmail · 1 bone, 1 ichor</button>
+            <button type="button" data-buy="patient">Patient veteran · 1 relic</button>
+            <button type="button" data-buy="emberedge">Bind emberedge · 1 bone, 1 relic</button>
+            <button type="button" data-buy="saltglass">Bind saltglass · 1 ichor, 1 shard</button>
+            <button type="button" data-buy="vigilant">Vigilant veteran · 1 relic</button>
+            <button type="button" data-buy="ashcrown">Bind ashcrown · 2 bones, 1 relic</button>
+            <button type="button" data-buy="studious">Studious hexer · 1 relic</button>
+            <button type="button" data-buy="thornsalt">Bind thornsalt · 1 bone, 1 shard</button>
+            <button type="button" data-buy="keening">Keening banshee · 1 relic</button>
+          </div>
+          <p id="shopnote"></p>
+        </div>
+        <p id="help">A D circle the walls · Up or Q turns clockwise · E turns back · Right-drag looks around · Z hop a wall · S soft · Space hurry · F V tip · Click a wall, then R turns that wall while a red square sits on it · Otherwise R turns the floor while a red square sits on the floor · Tab view · B holds the stones · Esc pause · Before play: ← → pages, ↑ ↓ read, X X on The twenty wipes it</p>
+      </div>
+    </aside>
+  </div>
+  <div id="word-choice" class="hidden" role="dialog" aria-modal="true" aria-labelledby="word-choice-title">
+    <div><h2 id="word-choice-title">Take the word, or let it grow?</h2><p>Y stakes the first word for three drops. N collects it. Unanswered words collect when the clock ends. A staked stone wears a gold coin.</p><p id="word-choice-clock"></p><div id="word-choice-list"></div><button id="word-stake-all" type="button">Stake all</button><button id="word-collect-all" type="button">Collect all</button></div>
+  </div>
+  <div id="deck">
+    <section class="card on" data-card="0">
+      <h2>Wording Well</h2>
+      <p id="mark" aria-label="(c) 2026 Douglas P. Stoothoff"></p>
+      <p class="lead">You are the tyrant at the bottom of a square well. Lettered stones fall. Spell, and the dead hold the stair.</p>
+      <p id="lexline">public-domain word list</p>
+      <p class="credit">Made for Super Free AI Game jam #1 · © 2026 Douglas P. Stoothoff</p>
+      <p class="credit">Original code, art &amp; music · Three.js (MIT)</p>
+      <p class="credit" id="ver2"></p>
+      <div id="rimchoice">
+        <button type="button" id="mode-open" aria-pressed="true">Open rim</button>
+        <button type="button" id="mode-iron" aria-pressed="false">Iron rim</button>
+      </div>
+      <p id="rimnote">Stones may rest on the walls. The run ends the first time one sticks out the top. The open rim pays the ordinary score.</p>
+      <div id="title-actions">
+        <button type="button" id="play">Enter the well</button>
+        <button type="button" id="watch">Watch the well</button>
+        <button type="button" id="names">The twenty</button>
+      </div>
+    </section>
+    <section class="card hall" id="hall-card">
+      <h2>The twenty</h2>
+      <p class="lead">A score that stands among these twenty is carved into the stone.</p>
+      <div class="hall-window" id="hall-window" tabindex="0">
+        <div id="hall-track">
+          <ol id="hall-roll"></ol>
+          <ol id="hall-clone" class="hall-clone" aria-hidden="true"></ol>
+        </div>
+      </div>
+      <p id="hall-note">X wipes the stone. Press it twice.</p>
+      <button type="button" id="hall-wipe">Wipe the stone</button>
+    </section>
+    <section class="card" data-card="1">
+      <h2>How to play</h2>
+      <p>Move a stone along the walls. It can hang across a corner and keep circling. A stone may rest partway up a wall. The run ends the first time one sticks out the top of any wall. Once it reaches the floor, each part slides in from its own wall, and the stone stops when any part is stopped. A word or a full line on a wall pays a fifth of the floor score, rounded down. While a red square sits on the floor, R turns that floor a quarter. The stones slide with the turn. A word or a full line made that way pays on its own, and those squares rise toward you. Click a wall first, and R turns that wall instead, but only while a red square sits on it. The squares that leave fly toward the far wall, grow, and fade as they pass through it.</p>
+      <p>A spelled word leaves, and the well shows a short meaning. A full line that spells nothing leaves too, and the well says it cleared only on shape. Stones farther from the middle than that gap slide toward the middle, and the slide can clear again. A word that also fills a line counts each letter twice before the square weighs it. Go too long without a word or a full line and more red squares fall. Those already in the well stir.</p>
+      <p>A range of levels keeps a theme. Most stones carry letters from it, and a few do not. A word of the theme pays a separate bonus. On the cat range, the cat comes out. Each range also sets a task, shown under the round: a theme word, a long word, a full line, parcels, rare letters or different words. A finished task pays once.</p>
+      <p>The well favors letters with company: a vowel among consonants, familiar pairs, beginnings and endings. Its range keeps its voice, with ordinary letters woven through it. After a dry stretch, watch for a letter that fits something already waiting.</p>
+      <p>Some feats are carved into the well's own record: a seven-letter word, a carved word spelled whole, a veteran, the stair keeping its dead, and more.</p>
+      <p>Older wells let a stone only turn once it reached the floor. This one is looser: until you send it with Space, a stone can still be moved and turned, on the walls or on the floor. Space sends the stone on its own. It slides five times as fast, you watch it go, and it takes no more steering.</p>
+      <p>Words of two to fifteen letters clear. Two-letter words are familiar foundations such as in, on, at, be and we. A blank stone stands in for one letter. A word of three or four letters clears only when it is an everyday word, or an old one with a place in verse. A longer word may be any word in the list.</p>
+      <p>An ordinary meaning counts even when the same letters also name an abbreviation. Look along both directions: one letter may help two spellings. A small word can become a larger one at either end.</p>
+      <p>A three- or four-letter spelling with a real open extension can ask: take it, or let it grow? The game waits four seconds for Y or N, and names the longer words one stone away. Y stakes its stones for three drops. N, or the end of the clock, collects the word. A two-letter word does not stop the well: if it can grow it waits one quiet drop, then leaves. The tracker can Ask, Collect or Stake for you, and the well remembers that choice for the next run. Several wagers may wait together; each keeps its own stones and deadline, and a staked stone wears a gold coin with the drops it has left.</p>
+      <p>A wager fulfilled by a longer spelling pays a quarter more of that word's term for each drop waited, up to three. A wager that runs out collects its ordinary short word. A crossing clear can spend its stones first; the tracker records that disruption. A complete longer word takes priority over the small words inside it.</p>
+      <p>A stone with a notch in its corner is carved. It carries the start of a long word of the range, and the next stone carries the rest. Lay the rest at the open end and the long word spells.</p>
+      <p>F and V tip the floor. Loose letters slide to the low edge. Sealed stones, bone plugs and coffin pins do not.</p>
+      <p>Hold the right button and drag to look around the well. A left click plays the stone. Up turns the stone clockwise, once a press.</p>
+      <p>Enter starts. Esc pauses. Before the well opens, the arrows left and right turn these pages, and up and down read a long one. On The twenty, X twice wipes the stone.</p>
+    </section>
+    <section class="card" data-card="2">
+      <h2>The well</h2>
+      <p>Rime hides a letter. A spelling beside it peels layers, and a longer word peels more. When the last layer goes, the letter can spell, and the spelling can continue.</p>
+      <p>A pale frame with violet speckles marks a stone with other readings. Its face has one letter; behind it wait one to four more. They answer on landing and when the well reads again. A winning hidden letter blooms into view. Its word pays two and a half times its ordinary word term, up to four times when several hidden letters answer. Each square still leaves only once.</p>
+      <p>A violet stone is a cipher. Its letter is sealed inside a small program in a language built to be unreadable. Each layer you peel beside it runs that program further, and the face shows the program rewriting itself. When the last layer goes, the program prints the letter.</p>
+      <p>A bone plug has no letter. It cracks only beside a spelling.</p>
+      <p>A coffin pin holds a stone still until the pin burns down. While it holds, the stone will not spell, peel or slide.</p>
+      <p>Some squares weigh a letter. Some weigh the whole word. A hush pays nothing. A keepsake leaves a relic when the word is long. The keystone, once, counts twice and frees a wall.</p>
+      <p>Clear a word or full line over a parcel to collect one resource immediately: +B bone, +I ichor, +R relic, +S shard. Each parcel pays once. Every eight clear waves, on floor or walls, the blessings move and eight fresh parcels appear. Crossing words and lines in one wave count once. Shop unlock marks and the center keystone stay put.</p>
+      <p>The level rises with every twenty-eight letters cleared, so a long word lifts it as far as its letters. The side of the glass shows your longest word and how many words reached four letters.</p>
+      <p>Clearing the floor makes the next spelling count twice. A word that spends itself on deep rime pays the stair less. When a clear leaves no lettered stone on the floor, every wall steps one row down. What lands is read again, as a word, a full line, or both together.</p>
+    </section>
+    <section class="card" data-card="3">
+      <h2>The tomb</h2>
+      <p>Mail and a lit lamp can take lampmail, for one bone and an ichor. The lamp takes two extra blows before it goes dark. A banshee does not take lampmail.</p>
+      <p>Patient is a third veteran discipline, for one relic: every four stair steps it mends one life, up to the defender's maximum. It never revives the dead. The landing names the steps until the next mend. Time spent paused does not count.</p>
+      <p>Emberedge binds a whetstone and lit lamp on a striking defender, for one bone and one relic. Its next three strikes burn one point harder. Saltglass binds a hexer's phial and unused salt, for one ichor and one shard: when a bolt empties the phial, one of its two reserve mana answers. The landing names the charges left, even when spent.</p>
+      <p>Vigilant is another veteran choice, for one relic. It starts with one ward and banks a ward every four stair steps, up to one. The next incoming blow loses one point. Waiting can ready the ward; it cannot stack wards or change the chosen discipline.</p>
+      <p>Ashcrown binds crown and unused salt on a striking defender or hexer, for two bones and one relic. Twice, a lethal blow leaves it at two life. Then ordinary salt may answer once. Studious is a veteran hexer's choice, for one relic: every four stair steps it recovers one mana, up to its phial's capacity.</p>
+      <p>Little pips beside each defender show its embers, reserve mana, shadow lives and ready ward. A flash marks the moment a charge answers. The book's pips count the steps until a Studious hexer draws mana. Pausing holds the flames and flashes too.</p>
+      <p>Mail and unused salt can take saltplate, for two bones and a shard: the next three incoming blows lose one point each. A crowned banshee with a lit lamp can take mournglass, for an ichor and a relic: its next three cries drink one more sanity. The landing names the charges left. Spent bindings stay spent.</p>
+      <p>A veteran may also choose one discipline, for one relic. Steadfast adds two life. Fervent adds one harder blow, or room for one more mana to a hexer, or one more sanity drained by a banshee. The choice stays for that run and cannot be changed. It may be chosen beside a binding.</p>
+      <p>Two parts can be bound into one lasting work. A striking defender wearing mail and a whetstone can take graveplate: two more life and one harder blow, for two bones and a relic. A hexer with a lit lamp can bind its phial into wickglass: room for six mana, filled once, for an ichor and a shard. Score both parts' floor marks first. Pick the landing and aim the defender, then bind. Each defender bears one binding; the parts keep their old powers. A later mana phial fills the larger glass.</p>
+      <p>Short words give bones. A four-letter word gives two, and each letter past four gives one more. Words of five or more also give ichor. A relic comes from a word of seven or a full line. A rare letter leaves a shard.</p>
+      <p>Seven floors stand over the throne. Each ladder is at the other end from the one above. Raise a landing, set spikes, and set a skeleton, a ghoul, a banshee, a dark knight or a warden. A spike holds three crossings, then it is spent. A warden stands in the middle, holds every hero on that landing, and shrugs one point of a blow. A censer burns for four steps, mending whoever stands there and softening a banshee, then it goes out. A bell pulls the heroes on that landing and the one above back toward the ladder. Each other defender holds one hero. A hero with no partner keeps descending. The stair hums lower as a hero comes closer to the throne. A blue square that stays too long freezes one wall. A frozen wall holds a pale light. The stone stays, and the light falls on the floor and the other walls. Turning a wall opens every frozen wall. If any wall was frozen, that opening pays ten thousand times the round. B holds the stones.</p>
+      <p>The fallen leave remnants on their landing for a few steps. A hero's bones pay one bone as they fade. A defender standing where two heroes have fallen becomes a veteran: more life, a harder blow, and a chevron over its head. A fallen veteran leaves a banner that pays a relic.</p>
+      <p>A banshee drinks sanity instead of holding the landing. If a hero reaches the throne, the well is lost. If every wall locks, the well is lost.</p>
+    </section>
+    <section class="card" data-card="4">
+      <h2>How this was made</h2>
+      <p>C scores a clear, applies a square's weight, and peels rime. A text format places a stone on the floor. Zig draws the next letter. The page plays the same if those files are missing.</p>
+      <p>Rust times how long a short word waits to grow. C++ holds short words and reads when the floor is crowded. D pays the length ladder. Odin ages the remnants on the stair. Grain ranks veterans. Hand-written WAT turns letters into levels. Zig cuts carved stems. AssemblyScript reckons the ladder share. Go chooses the line a fallen hero gets. Malbolge holds each cipher stone's letter: one of twenty-six generated programs runs a step for every layer peeled, and what it prints is the letter. Each answers only after it agrees with its JavaScript twin.</p>
+      <p id="jobs"></p>
+      <div id="lines"></div>
+    </section>
+    <nav>
+      <button type="button" id="prev" aria-label="previous">‹</button>
+      <button type="button" id="nextc" aria-label="next">›</button>
+    </nav>
+  </div>
+  <div id="pause" class="hidden">
+    <div>
+      <h2>Paused</h2>
+      <p>Esc returns to the well.</p>
+      <p id="pauseScore"></p>
+      <div id="pause-actions">
+        <button type="button" id="pause-again">Again</button>
+        <button type="button" id="pause-leave">Leave the well</button>
+      </div>
+    </div>
+  </div>
+  <div id="end" class="hidden">
+    <div>
+      <h2 id="endTitle"></h2>
+      <p id="endScore"></p>
+      <div id="carve" class="hidden">
+        <p id="carveNote">This score stands among the twenty. Carve three letters.</p>
+        <input id="initials" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Three letters">
+      </div>
+      <div id="end-actions">
+        <button type="button" id="again">Again</button>
+        <button type="button" id="leave">Leave the well</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

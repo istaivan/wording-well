@@ -1,0 +1,36 @@
+{
+ "method": "two matched seeds, 100-drop cap; full-floor scan versus rows and columns of the new stones only",
+ "failed": [],
+ "arms": {
+  "speller": {
+   "identical": true,
+   "fullSeconds": 2.094,
+   "scopedSeconds": 0.576,
+   "speedup": 3.64,
+   "words": [
+    99,
+    88
+   ]
+  },
+  "planner": {
+   "identical": true,
+   "fullSeconds": 25.814,
+   "scopedSeconds": 10.615,
+   "speedup": 2.43,
+   "words": [
+    97,
+    113
+   ]
+  },
+  "planner-carve": {
+   "identical": true,
+   "fullSeconds": 30.812,
+   "scopedSeconds": 12.244,
+   "speedup": 2.52,
+   "words": [
+    102,
+    99
+   ]
+  }
+ }
+}

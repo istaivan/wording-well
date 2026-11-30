@@ -1,0 +1,63 @@
+{
+  "version": "1.60",
+  "rulesChanged": false,
+  "seeds": [
+    1009,
+    8928,
+    16847,
+    24766,
+    32685,
+    40604
+  ],
+  "speller": {
+    "runs": 6,
+    "words": 593,
+    "meanLength": 3.64,
+    "share": {
+      "3": 0.585,
+      "4": 0.211,
+      "5": 0.179,
+      "6": 0.025
+    },
+    "threeShare": 0.585,
+    "fourPlusShare": 0.415,
+    "longTheme": 2.2,
+    "salvaged": 29.3,
+    "veterans": 0.3,
+    "drops": 261.7,
+    "level": 13.3,
+    "score": 22883.5,
+    "lines": 0.2,
+    "ended": {
+      "well": 6
+    }
+  },
+  "planner": {
+    "runs": 6,
+    "words": 652,
+    "meanLength": 3.9,
+    "share": {
+      "3": 0.406,
+      "4": 0.33,
+      "5": 0.227,
+      "6": 0.035,
+      "7": 0.002
+    },
+    "threeShare": 0.406,
+    "fourPlusShare": 0.594,
+    "longTheme": 2,
+    "salvaged": 31.5,
+    "veterans": 1,
+    "drops": 272.3,
+    "level": 15.8,
+    "score": 29357.8,
+    "lines": 0,
+    "ended": {
+      "well": 6
+    }
+  },
+  "seconds": {
+    "speller": 12.617,
+    "planner": 194.672
+  }
+}

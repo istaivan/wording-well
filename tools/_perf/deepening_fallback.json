@@ -1,0 +1,165 @@
+{
+  "ok": true,
+  "data": {
+    "failed": [],
+    "cipher": "absent",
+    "faces": "TKM",
+    "art": {
+      "stair-bindings": "PNG",
+      "stair-flashes": "PNG",
+      "throne-flame": "PNG",
+      "stair-remnants": "PNG",
+      "range-stone": "PNG",
+      "devil-menace": "PNG",
+      "fang-rise": "PNG",
+      "stair-cast": "PNG",
+      "topic-seals": "PNG"
+    },
+    "voices": {
+      "warden": "WAV",
+      "ember": "WAV/tone",
+      "cage": "WAV/tone",
+      "censer": "WAV/tone",
+      "spike": "WAV/tone",
+      "task": "WAV/tone",
+      "fall": "WAV/tone",
+      "carve": "WAV/tone",
+      "ward": "WAV/tone",
+      "keen": "WAV/tone",
+      "bell": "WAV/tone",
+      "ash": "WAV/tone",
+      "reserve": "WAV/tone",
+      "treasure": "WAV/tone",
+      "salvage": "WAV/tone",
+      "stone": "WAV/tone",
+      "blades": "WAV/tone",
+      "dive": "WAV/tone",
+      "veteran": "WAV/tone",
+      "thorn": "WAV/tone",
+      "study": "WAV/tone"
+    },
+    "playback": {
+      "buffers": [],
+      "wavs": [
+        "http://127.0.0.1:53903/assets/audio/ember.wav",
+        "http://127.0.0.1:53903/assets/audio/reserve.wav",
+        "http://127.0.0.1:53903/assets/audio/ward.wav",
+        "http://127.0.0.1:53903/assets/audio/ash.wav",
+        "http://127.0.0.1:53903/assets/audio/study.wav"
+      ]
+    },
+    "ladder": "Longest KITTEN · 4 of 6 had four letters or more (66%)",
+    "line": "Landing 2 · ghoul · aim ghoul 10/10 life · veteran I · 2 scars, II at 4 · holds 2",
+    "bindings": {
+      "graveplate": {
+        "hp": 14,
+        "edge": 2,
+        "binding": "graveplate"
+      },
+      "wickglass": {
+        "mana": 5,
+        "maxMana": 6,
+        "binding": "wickglass"
+      },
+      "emberedge": {
+        "damage": 5,
+        "embers": 2,
+        "discipline": "vigilant"
+      },
+      "saltglass": {
+        "mana": 1,
+        "reserve": 1
+      },
+      "ashcrown": {
+        "hp": 2,
+        "lives": 1
+      },
+      "studious": {
+        "mana": 1
+      },
+      "badgeCells": [
+        96,
+        0,
+        60,
+        144,
+        12,
+        72,
+        156,
+        24,
+        108,
+        84,
+        36,
+        120,
+        48,
+        132,
+        168,
+        96,
+        0,
+        60,
+        144,
+        12,
+        72,
+        156,
+        24,
+        108,
+        84,
+        36,
+        120,
+        48,
+        132,
+        168,
+        96,
+        0,
+        60,
+        144,
+        12,
+        72,
+        156,
+        24,
+        108,
+        84,
+        36,
+        120,
+        48,
+        132,
+        168,
+        96,
+        0,
+        60,
+        144,
+        12,
+        72,
+        156,
+        24,
+        108,
+        84,
+        36,
+        120,
+        48,
+        132,
+        168
+      ]
+    },
+    "flashRows": [
+      80,
+      0,
+      32,
+      16,
+      64,
+      48,
+      96
+    ],
+    "flashFrames": [
+      0,
+      16,
+      32,
+      48
+    ],
+    "torchFrames": [
+      0,
+      32,
+      48,
+      16
+    ]
+  }
+}

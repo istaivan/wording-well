@@ -1,0 +1,41 @@
+{
+  "schema": "dps-playthrough-history/v1",
+  "game": "Wording Well",
+  "takes": [
+    {
+      "recordedAt": "2026-11-27T00:32:12.369Z",
+      "version": "2.46",
+      "takeN": 2,
+      "durationSec": 300,
+      "mb16": 27.73,
+      "mb43": 27.1,
+      "storeArtCount": 95,
+      "packStatus": "PACK PASS",
+      "takeSeed": "#5C3E4189",
+      "runSeed": "#C2093838",
+      "tracks": [
+        "live/assets/audio/well.wav (looped) + 13 milestone voice SFX cues"
+      ],
+      "branches": [
+        "title_screen",
+        "opening_words",
+        "wager_camera",
+        "cat_mascot",
+        "stair_traps",
+        "tomb_combat",
+        "themes_cipher",
+        "iron_rim",
+        "combo_surge",
+        "carve_twenty",
+        "deck_briefing",
+        "deck_hall"
+      ],
+      "mp4_16x9": "WordingWell_Gameplay v2.46 take 2 - Y8 Itch GameJolt 1280 x 720.mp4",
+      "mp4_4x3": "WordingWell_Gameplay v2.46 take 2 - Y8 960 x 720.mp4",
+      "contactSheet": "D:\\Dps phaser projects\\Wording Well AI Jam October 2026\\promo\\v2.46\\contact_sheet_v2.46_take2.jpg",
+      "musicHud": "Original Wording Well procedural drone + 22 voices (Super Free AI Jam #1); #mute toggle visible",
+      "visualInspection": "PASS — Visually inspected contact_sheet_v2.46_take2.jpg (14 frames across 300s), WordingWell_Title v2.46 take 2, Steam_Screenshot04_StairTraps_1920x1080, Steam_Screenshot06_IronRim_1920x1080, Steam_MainCapsule_1232x706, and Steam_HeaderCapsule_920x430. Zero freeze frames, zero premature throne-taken modal blocking; live progression verified from Title -> overhead 3D Square Well -> Stair traps/combat (score 2523 -> 19236 Round 11 The forge -> 42624 -> 52000+ Iron Rim, 16+ settled wagers, live -3 stair combat) -> Short-Word Growth Wager modal -> DPS carved into The Twenty -> Briefing Deck (14 tabs) -> Closing Title.",
+      "notes": "v2.46 First Full Promo Directory & 5-Min Playthrough Suite (Take 2 keep-forever; Take 1 preserved): 12-language polyglot WASM + 3D Square Well lookahead speller (score 52000+, Round 11 The forge, 35+ words, 16+ settled wagers), short-word growth wagers, Cat range & stair traps/defenders (live Dwarf-Fortress tomb combat), Iron Rim double-score mode, DPS carved into The Twenty, Briefing Deck, Catty Y8/Itch/GJ pack (PACK PASS, 78 keep-forever store images across Take 1 + Take 2 + 2 contact sheets) + Steam capsule & 1080p suite (15 exact-pixel images)."
+    }
+  ]
+}

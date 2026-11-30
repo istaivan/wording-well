@@ -1,0 +1,7 @@
+# Complete topic reshuffling, v1.79
+
+1.79 = 1.78 + (0.01 x 1): advance the entire topic-permutation rank for every saved identity. The actual v1.78 portable receipt showed distinct orders with many positions retained between adjacent starts; this correction spreads each new rank across the full 35-topic tail rather than advancing it once every 36 tickets. The separately selected first group still differs between consecutive tickets and covers all 36 groups before cycling.
+
+All floor and persistent-history behavior is as documented in VARIETY_1_78.md. Saved journals carry forward without resetting their salt/counter; the new rank cannot reuse a prior release's rank for a matching first group. Deleting all saved history still resets its guarantees. No enrichment, equipment, assets, word admission or shared tool changes are included.
+
+The 128-ticket constant-entropy self-check now rejects a progression that changes fewer than half its positions between adjacent fixture runs. A mutation back to v1.78's grouped rank fails 124 checks. The separate-process browser probe records changed topic positions for each transition across its 28 real starts/replays: all openings are distinct and each transition changes at least 33 of 36 topic positions. The release owner repeats this on the extracted itch ZIP and performs two cold launches of the actual portable EXE. docs/RELEASE_1_79.json records the five verified artifacts; v1.78 remains preserved.

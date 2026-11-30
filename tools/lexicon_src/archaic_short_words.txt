@@ -1,0 +1,9 @@
+# Archaic and literary short words with currency in verse, scripture, ballad and romance.
+# Authored for Wording Well 1.51 at the user's request ("fie for shame" is medieval; it should clear).
+# They clear alone even though everyday lists omit them. Acronyms and modern abbreviations never go here.
+# Words already everyday (THY, NAY, AYE, EKE, THEE, THOU, ANON, WILT, WIST, BADE, ALAS, WOE...) are
+# listed too, so this file is the whole literary set in one place.
+FIE ERE YEA OFT YON HIE ELD WOT FRO THY NAY AYE EKE WOE
+HATH DOTH DOST YORE SITH WERT WAST LIEF FAIN KITH WEND MOTE TROW ERST LEAL GYVE HOLP SMIT MEED LOTH REDE
+THEE THOU ANON WILT WIST BADE ALAS BALE
+EORL WYRM BEORN

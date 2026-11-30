@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "data": {
+    "failed": [],
+    "palettes": [
+      6904139,
+      5398616,
+      7626827,
+      4612459,
+      5459563
+    ],
+    "version": "v2.00",
+    "pg": {
+      "stair": "ok",
+      "C": "ok",
+      "Zig": "ok",
+      "bell": "ok",
+      "WAT": "ok",
+      "threat": "ok",
+      "hum": "ok",
+      "detail": "ok",
+      "Go": "ok",
+      "C++": "ok",
+      "D": "ok",
+      "Odin": "ok",
+      "AssemblyScript": "ok",
+      "Zig carve": "ok",
+      "WAT ladder": "ok",
+      "Grain": "ok",
+      "Rust": "ok",
+      "Malbolge": "ok",
+      "Malbolge cipher": "ok"
+    },
+    "sound": {
+      "warden": "WAV",
+      "ash": "DOA",
+      "veteran": "DOA",
+      "spike": "DOA",
+      "dive": "DOA",
+      "treasure": "DOA",
+      "task": "DOA",
+      "fall": "DOA",
+      "ward": "DOA",
+      "censer": "DOA",
+      "reserve": "DOA",
+      "study": "DOA",
+      "carve": "DOA",
+      "salvage": "DOA",
+      "ember": "GLD",
+      "bell": "DOA"
+    },
+    "art": {
+      "stair-bindings": "QOI",
+      "throne-flame": "QOI",
+      "stair-flashes": "QOI",
+      "stair-remnants": "QOI",
+      "range-stone": "TLD",
+      "topic-seals": "DOI",
+      "stair-cast": "DOI",
+      "fang-rise": "DOI",
+      "devil-menace": "DOI"
+    },
+    "faults": []
+  }
+}

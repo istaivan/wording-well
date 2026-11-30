@@ -1,0 +1,19 @@
+{
+  "version": "2.46",
+  "titleAtSec": 4,
+  "phaseMarks": {
+    "title_screen": 0,
+    "title": 1.5,
+    "opening_words": 20,
+    "wager_camera": 48,
+    "cat_mascot": 76,
+    "stair_traps": 102,
+    "tomb_combat": 130,
+    "themes_cipher": 158,
+    "iron_rim": 184,
+    "combo_surge": 210,
+    "carve_twenty": 236,
+    "deck_briefing": 258,
+    "deck_hall": 280
+  }
+}

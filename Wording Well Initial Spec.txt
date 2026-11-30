@@ -1,0 +1,3076 @@
+Wording Well
+
+PREMISE: MERGE WELLTRIS WITH WORDTRIS
+
+can we conceptually be inspired by TOMB of TYRANTS
+
+Super Free AI Game jam #1
+Hosted by Morei309 · #SuperFreeAIGame1
+
+WellWordtris — Initial Specification (Three.js)A browser game that fuses Welltris’s wall-to-floor well with Wordtris’s letter-to-word clearing. Polyominoes of lettered cells fall down the inner faces of a square well, slide onto an 8×8 floor, and are removed only when they participate in valid English words (horizontal or vertical, crossword-style). The dictionary target is a large, curated open lexicon on the order of 150–250k headwords—approaching the practical coverage of the 1966 Random House Unabridged (~315k entries) without relying on that copyrighted work.1. Concept and win/losePlayers keep the well playable by forming words of length ≥3 (tunable) on the floor. Complete floor rows or columns that also contain at least one valid word clear with a bonus and cause gravity/compaction. A wall locks for several drops if any cell of a piece remains on it after the piece settles; locking all four walls, or filling the floor so a new piece cannot enter, ends the run. Optional endless mode with rising speed; optional score attack.2. PlayfieldFloor: 8×8 cells.
+Four walls: each 8 wide × 12 high (configurable).
+Pieces spawn at the top of a randomly chosen wall (or player-selected in practice mode) and descend one row per tick.
+Camera: default top-down isometric (classic Welltris feel) with optional orbit, side, and “inside-the-well” views. All driven by Three.js PerspectiveCamera + OrbitControls (limited) or custom quaternion slerp.
+Coordinate system: floor is the XZ plane at Y=0; walls occupy the four vertical faces. Cell size = 1 world unit.
+
+3. PiecesPolyominoes of 1–5 cells (start with classic tetrominoes + a few trominoes and the straight pentomino; monomino “?” wildcards appear rarely).Each cell carries one letter.
+Letters drawn from a frequency bag biased toward common English (Scrabble-like distribution, with rarer letters appearing at higher levels).
+Rotation: 90° steps around the piece’s pivot while on a wall or during the brief floor-slide window.
+Wall transfer: while the piece is fully on one wall, a “shift” input moves it onto an adjacent wall (corner-crossing splits the piece into independent fragments on the floor, matching Welltris).
+Once any cell reaches the floor, horizontal control ends; the piece slides in its last direction until blocked by an edge or occupied cell, then locks after a short delay (with limited rotate).
+Specials (low rate): eraser cell, bomb (clears 3×3), vowel wild, consonant wild.
+
+4. Word clearingAfter each lock (and after any gravity), scan the floor for horizontal and vertical sequences of length ≥ minWord.Validate against the dictionary (exact match, case-insensitive).
+Overlapping words all score and clear (crossword rule from Wordtris).
+Cleared cells disappear; blocks above them in the same column fall; blocks on walls that were “holding” over a cleared line can slide inward (simplified Welltris compaction).
+Optional: words may also be formed on the lower two rows of walls before they lock, at reduced score.
+Repeat-word penalty or diminishing returns optional (Wordtris style).
+Magic word (displayed in UI): forming it clears the entire floor and awards a large bonus.
+
+Dictionary rules (to stay “dictionary-grade” without proper-noun spam):Accept common nouns, verbs (including inflections), adjectives, adverbs, and established compounds present in the list.
+Reject pure proper nouns, abbreviations, hyphenated forms, and single-letter words unless explicitly whitelisted.
+Minimum length 3 (Easy/Normal) or 4 (Hard).
+
+5. Dictionary (“almost 1966 Random House”)Target ~180–250k surface forms. Recommended sources (all usable for games; combine and dedupe):SCOWL (Kevin Atkinson) size 70–80 American + British, then filter to alphabetic tokens of length 3–15. Size 60 is already ~100k+ clean words; higher sizes approach the desired coverage.
+ENABLE2K (~173k, public domain) as the core game list.
+Optional Wordnik open wordlist or 12Dicts game subsets for frequency ranking.
+Load as a compressed trie or Bloom filter + exact set (e.g., dawg/trie in a Web Worker). Prefix the worker with a small common-word set for instant feedback; full set resolves in <5 ms. Ship the list as a brotli-compressed binary or JSON lines fetched once and cached in IndexedDB. Frequency ranks (from SCOWL size bands or a separate unigram list) drive both letter-bag weighting and “obscure word” score multipliers so rare but valid words feel rewarding without requiring the player to know every entry.
+
+6. Scoring (sketch)Base = (sum of letter values) × word length × level.
+Letter values follow a Scrabble-like table (A/E/I/O/U/L/N/S/T/R = 1 … Q/Z = 10).
+Multipliers: multi-word clear, full row/column that contains a word, wall-to-floor hard drop, magic word, no-lock streak.
+Level advances every N lines or every T seconds; drop speed and rare-letter rate increase.7. ControlsKeyboard: arrows / WASD move along current wall, Q/E or Up rotate, Space hard-drop, Shift transfer wall, Tab cycle camera.
+Gamepad and touch (virtual d-pad + rotate) required.
+Ghost projection shows final floor landing.8. Three.js technical outlineRenderer: WebGLRenderer, antialias, ACES tone mapping, output color space SRGB.
+Scene graph: WellGroup (four WallMeshes + FloorMesh), PieceGroup (instanced or merged letter cubes), ParticleGroup for clears.
+Cells: InstancedMesh of rounded boxes or beveled cubes; letter atlas (CanvasTexture or MSDF) on the top face, subtle emissive when part of a pending word.
+Lighting: hemisphere + one directional; optional bloom on clears via EffectComposer.
+Loop: fixed-timestep simulation (drop, slide, lock) decoupled from render. Dictionary checks off main thread.
+UI: HTML/CSS overlay (or troika-three-text) for next piece, score, magic word, dictionary status.
+Persistence: local high scores + optional daily seed.
+Build: Vite + three. Modules for well, piece, dictionary, scoring, input.
+
+9. AI-facing implementation notes (for a coding agent)Scaffold Vite + Three.js scene with an 8×8 floor and four walls; prove orbit camera and cell highlighting.
+Implement polyomino definition, wall attachment, rotation, and adjacent-wall transfer before any letters.
+Add floor slide and lock; then line detection.
+Swap line clear for dictionary-backed word clear; start with a 20k common list, then swap in the full trie.
+Layer letter bags, scoring, wall-lock, and juice (particles, screen shake, sound hooks).
+Expose a debug overlay: current trie hit rate, pending words, wall-lock timers.
+
+10. Out of scope for v1Network multiplayer, full proper-noun mode, user dictionary editor, and procedural “story” levels. These can be added once the well + word loop feels as tight as the 1989/1991 originals.This specification is sufficient for an implementation agent to produce a playable Three.js prototype that is recognizably both Welltris and Wordtris and that validates against a lexicon large enough to feel close to an unabridged desk dictionary.
+
+I need a quick check on the two Steam games so the supplemental premise stays faithful to their actual loops rather than generic tower-defense flavor.Supplemental Specification: Tomb-Layer Macro Game for WellWordtrisPaste this after the WellWordtris Three.js spec. It adds a second lose condition and a resource/defense layer inspired by Tomb of Tyrants (tile clears fund a descending dungeon that heroes invade) and Iratus: Lord of the Dead (minions crafted from parts, sanity as a second health bar, lair upgrades). The puzzle remains the real-time engine; the tomb is the reason the puzzle matters.Dual lose conditions
+
+Micro lose (unchanged): the Welltris well locks all four walls, or a new lettered polyomino cannot enter.
+Macro lose (new): one or more hero tokens reach the Tyrant’s throne at the bottom of the tomb shaft. Reaching the throne is fatal even if the well is still playable.
+Either condition ends the run. A run that survives both for a target number of waves is a clear.
+
+Presentation split
+
+Primary view: the existing Three.js well (lettered polyominoes, walls, floor, word clears). This is the player’s hands.
+Secondary view: a 2D orthographic “shaft” rendered either as an HTML canvas overlay or as a second Three.js orthographic scene composited beside or beneath the well. Read it like Elevator Action: vertical floors, ladders or elevator doors, heroes descending, defenders pacing a floor like Spartan X patrols.
+The shaft is not a second puzzle. It is a simulation clocked to the same tick as the well. Player attention stays on words; the shaft is the consequence.
+
+Resource conversion (Tomb of Tyrants hook)
+Word clears and special combos emit resources instead of only score.
+
+Bones: any cleared word of length 3–4.
+Ichor: words of length 5+.
+Relics: multi-word overlaps, magic-word clears, or full floor rows that contain a valid word.
+Sanity shards (Iratus hook): words that use a rare letter (J, Q, X, Z) or a wildcard.
+Resources bank immediately. They are spent in a pause-or-slow build menu, not by placing tiles on the well. The well never becomes a construction grid; construction is a separate purchase.
+
+Tomb structure
+
+The tomb is a vertical stack of floors above the throne. Floor 0 is the throne. New floors are bought upward, increasing the distance heroes must travel (Tomb of Tyrants expansion, inverted so the threat comes down toward you).
+Each floor has a width of N patrol slots (start at 3). A floor may hold traps, one room upgrade, and up to its slot count of defenders.
+Elevator doors or ladder mouths connect floors. Heroes that are not engaged step toward the lower door. This is the Elevator Action read: vertical traffic, brief fights on landings, then continued descent.
+
+Defenders (tower-defense purchase, Spartan X motion)
+Defenders are bought with resources and assigned to a floor. They do not sit in towers. They pace left-right on that floor’s patrol line and intercept heroes who enter the floor.
+
+Skeleton (bones): cheap, low damage, blocks one hero.
+Ghoul (bones + ichor): lunges, bonus vs wounded heroes.
+Banshee (ichor + sanity shards): does not block; drains hero sanity, then they flee or arrive weakened.
+Dark knight (relics): high block, aura that slows heroes on the same floor.
+Bride / stitched (Iratus craft): assembled from parts dropped by slain heroes (skull, rib, heart). Stats depend on part quality. Parts persist in a crypt inventory between waves.
+Engagement rule, borrowed from Tomb of Tyrants: defenders and heroes pair 1:1. Unpaired heroes walk through to the elevator and continue down. A defender who kills fast can pick up a trailing hero still on the floor; heroes who have already entered the elevator do not return.
+Defenders who “die” collapse and resurrect at the start of the next wave at a rising cost (Tomb of Tyrants resurrection curve), unless the floor itself is destroyed.
+
+Heroes (the goody-two-shoes)
+Waves spawn at the top of the current shaft.
+
+Squire: fast, low HP, ignores traps.
+Cleric: heals adjacent heroes, high sanity, weak to banshees.
+Knight: slow, high HP, breaks one defender before moving on.
+Thief: skips a floor that has no defender.
+Paladin (late): aura that restores sanity and punishes banshees.
+Each hero has HP and sanity (Iratus). Reducing either to zero removes them. Sanity break makes them flee upward or drop better parts. Slain heroes drop parts and a small resource refund.
+
+Combos as the buy button
+The well’s special clears are the only way to afford the macro layer quickly.
+
+2 overlapping words: bonus bones.
+Word of length ≥7: free trap on the highest occupied floor.
+Magic word: instant floor purchase or a full resurrect of every collapsed defender.
+No-lock streak of N drops: temporary “ire” buff (Iratus talent flavor) that doubles defender damage until the next wave.
+The build menu can be opened between waves or at a cost of slowing the well’s drop timer. Spending during a live wave is allowed but the well does not pause.
+
+Traps and floor upgrades
+
+Spikes, portcullis, curse glyph: passive, damage or slow heroes who cross the floor even if unpaired.
+Fortify: placing defenders in every slot of a floor grants that floor’s room bonus (regen, part quality, extra bones per word). Direct Tomb of Tyrants fortify rule.
+Lair talents (Iratus trees, thin for v1): Alchemy (better part crafts), Ire (defender damage), Destruction (traps), Magic (sanity drain). One point per wave survived.
+
+Clock and coupling
+
+Well tick and shaft tick share one accumulator.
+A hero steps down one floor every T well-drops, modified by slows.
+Word clear VFX can optionally fire a “hex bolt” into the shaft at the highest hero, so the player sees the puzzle punch the invasion.
+If the well locks, the run ends even if heroes are still high in the shaft. If a hero reaches the throne, the run ends even if the well is empty.
+
+JavaScript module sketch (for the LLM that melds this)
+
+tomb/shaft.js: floors[], doors, hero spawn, step simulation.
+tomb/defender.js: patrol position (0..1 ping-pong), engage(hero), resurrect cost.
+tomb/hero.js: hp, sanity, archetype, part loot table.
+tomb/economy.js: bank {bones, ichor, relics, shards, parts[]}, spend().
+tomb/wave.js: schedule, difficulty curve.
+bridge/wellEvents.js: onWordClear, onCombo, onMagicWord, onWellLock emit resources or endRun.
+render/shaftView.js: 2D canvas or ortho scene; defenders drawn as pacing sprites, heroes as descending sprites, elevator doors as the vertical read.
+Keep the dictionary, polyomino, and Three.js well modules untouched. The tomb only subscribes to clear events and can request a drop-timer scale.
+
+v1 cut line
+Ship four defender types, four hero types, floor purchase, 1:1 engage, sanity on heroes only, and three combo rewards. Defer part-crafting UI depth, talent trees beyond a single point track, and multi-squad Iratus management. The fantasy to hit: you are the thing at the bottom of the well, spelling words so your dead can pace the landings and stop the righteous from riding the elevator down.
+
+what follows are JS snippets from Grok that are nonblinding
+
+/**
+ * NON-BINDING SKETCH — WellWordtris + tomb macro
+ * Illustrative only. Do not preserve names, structure, or math.
+ * Dictionary, Three.js scene graph, and combat resolution are stubs.
+ */
+
+// --- shared tick -----------------------------------------------------------
+
+export function createRunClock() {
+  let acc = 0;
+  const listeners = new Set();
+  return {
+    onTick(fn) { listeners.add(fn); return () => listeners.delete(fn); },
+    step(dt, scale = 1) {
+      acc += dt * scale;
+      const step = 1 / 8; // well drop quantum, not a rule
+      let n = 0;
+      while (acc >= step && n < 4) {
+        acc -= step;
+        n++;
+        for (const fn of listeners) fn(step);
+      }
+    }
+  };
+}
+
+// --- letters and pieces (well microgame) -----------------------------------
+
+export const LETTER_VALUE = {
+  A:1,E:1,I:1,O:1,U:1,L:1,N:1,S:1,T:1,R:1,
+  D:2,G:2, B:3,C:3,M:3,P:3, F:4,H:4,V:4,W:4,Y:4,
+  K:5, J:8,X:8, Q:10,Z:10, "?":0
+};
+
+export function drawLetter(rng, level = 1) {
+  // frequency bag, not a fixed table — replace with real weights
+  const common = "EEEEEEEEAAAAAAAIIIIIOOOONNNNRRRRSSSSTTTTLLLL";
+  const rare = level > 4 ? "JQXZ" : "FYW";
+  const bag = common + "BCDGHKMPUV" + rare;
+  return bag[Math.floor(rng() * bag.length)];
+}
+
+/** Polyomino as cell offsets. Rotation is illustrative, not robust. */
+export function rotateOffsets(cells, turns = 1) {
+  let out = cells.map(c => ({ ...c }));
+  for (let t = 0; t < ((turns % 4) + 4) % 4; t++) {
+    out = out.map(c => ({ x: -c.y, y: c.x }));
+  }
+  const minX = Math.min(...out.map(c => c.x));
+  const minY = Math.min(...out.map(c => c.y));
+  return out.map(c => ({ x: c.x - minX, y: c.y - minY }));
+}
+
+export function createPiece(shape, rng, level) {
+  return {
+    id: crypto.randomUUID(),
+    cells: shape.map(c => ({ ...c, letter: drawLetter(rng, level) })),
+    wall: 0,          // 0..3
+    row: 0,
+    col: 3,
+    phase: "wall"     // "wall" | "slide" | "lock"
+  };
+}
+
+// Floor is 8x8 of null | { letter, pieceId, locked }
+export function createFloor(size = 8) {
+  return Array.from({ length: size }, () => Array(size).fill(null));
+}
+
+/** Scan rows and cols for dictionary hits. Overlaps all count. */
+export function findWords(floor, dict, minLen = 3) {
+  const hits = [];
+  const size = floor.length;
+  const scan = (letters, coords) => {
+    let start = 0;
+    while (start < letters.length) {
+      if (!letters[start]) { start++; continue; }
+      let end = start;
+      while (end < letters.length && letters[end]) end++;
+      for (let i = start; i < end; i++) {
+        for (let j = i + minLen; j <= end; j++) {
+          const word = letters.slice(i, j).join("");
+          if (dict.has(word)) {
+            hits.push({ word, cells: coords.slice(i, j) });
+          }
+        }
+      }
+      start = end;
+    }
+  };
+  for (let y = 0; y < size; y++) {
+    scan(
+      floor[y].map(c => c && c.letter),
+      floor[y].map((_, x) => ({ x, y }))
+    );
+  }
+  for (let x = 0; x < size; x++) {
+    scan(
+      floor.map(row => row[x] && row[x].letter),
+      floor.map((_, y) => ({ x, y }))
+    );
+  }
+  return hits;
+}
+
+export function clearCells(floor, cells) {
+  for (const { x, y } of cells) floor[y][x] = null;
+  // gravity sketch: compact each column downward
+  const size = floor.length;
+  for (let x = 0; x < size; x++) {
+    const stack = [];
+    for (let y = size - 1; y >= 0; y--) if (floor[y][x]) stack.push(floor[y][x]);
+    for (let y = size - 1; y >= 0; y--) floor[y][x] = stack[size - 1 - y] || null;
+  }
+}
+
+// --- dictionary stub (swap for trie / worker) ------------------------------
+
+export function createDict(words) {
+  const set = new Set(words.map(w => w.toUpperCase()));
+  return {
+    has(w) { return set.has(String(w).toUpperCase()); },
+    size: set.size
+  };
+}
+
+// Worker-shaped lookup, not a real worker.
+export function createDictBridge(dict) {
+  return {
+    async check(word) {
+      return dict.has(word);
+    }
+  };
+}
+
+// --- economy (puzzle -> tomb) ----------------------------------------------
+
+export function createBank() {
+  return {
+    bones: 0,
+    ichor: 0,
+    relics: 0,
+    shards: 0,
+    parts: [] // { kind: "skull"|"rib"|"heart", quality: 1..3 }
+  };
+}
+
+export function rewardForWords(words) {
+  const bank = createBank();
+  for (const w of words) {
+    const n = w.word.length;
+    if (n >= 5) bank.ichor += 1;
+    else bank.bones += 1;
+    if (/[JQXZ?]/.test(w.word)) bank.shards += 1;
+  }
+  if (words.length >= 2) bank.bones += words.length;
+  if (words.some(w => w.word.length >= 7)) bank.relics += 1;
+  return bank;
+}
+
+export function mergeBank(into, add) {
+  into.bones += add.bones;
+  into.ichor += add.ichor;
+  into.relics += add.relics;
+  into.shards += add.shards;
+  into.parts.push(...add.parts);
+  return into;
+}
+
+// --- tomb shaft (macro) ----------------------------------------------------
+
+export function createHero(archetype, wave) {
+  const table = {
+    squire:  { hp: 6,  sanity: 4,  step: 1.0 },
+    cleric:  { hp: 8,  sanity: 10, step: 0.8 },
+    knight:  { hp: 16, sanity: 6,  step: 0.55 },
+    thief:   { hp: 7,  sanity: 5,  step: 1.25 },
+    paladin: { hp: 18, sanity: 12, step: 0.5 }
+  };
+  const b = table[archetype] || table.squire;
+  return {
+    id: crypto.randomUUID(),
+    archetype,
+    hp: b.hp + wave,
+    sanity: b.sanity,
+    floor: null,
+    progress: 0,     // 0..1 across the landing, then elevator
+    engaged: false,
+    step: b.step
+  };
+}
+
+export function createDefender(kind) {
+  const table = {
+    skeleton:   { hp: 8,  dmg: 2, pace: 0.8, blocks: true,  sanityDmg: 0 },
+    ghoul:      { hp: 10, dmg: 3, pace: 1.1, blocks: true,  sanityDmg: 0 },
+    banshee:    { hp: 6,  dmg: 1, pace: 0.7, blocks: false, sanityDmg: 3 },
+    darkKnight: { hp: 18, dmg: 4, pace: 0.5, blocks: true,  sanityDmg: 1 }
+  };
+  const b = table[kind];
+  return {
+    id: crypto.randomUUID(),
+    kind,
+    ...b,
+    maxHp: b.hp,
+    pos: Math.random(),   // 0..1 patrol
+    dir: Math.random() < 0.5 ? 1 : -1,
+    targetId: null,
+    down: false
+  };
+}
+
+export function createShaft(floorCount = 3, slots = 3) {
+  return {
+    floors: Array.from({ length: floorCount }, (_, i) => ({
+      index: i,              // 0 = just above throne, higher = nearer surface
+      slots,
+      defenders: [],
+      trap: null,            // "spikes" | "glyph" | null
+      fortified: false
+    })),
+    heroes: [],
+    throneBreach: false
+  };
+}
+
+export function paceDefenders(floor, dt) {
+  for (const d of floor.defenders) {
+    if (d.down || d.targetId) continue;
+    d.pos += d.dir * d.pace * dt * 0.25;
+    if (d.pos >= 1) { d.pos = 1; d.dir = -1; }
+    if (d.pos <= 0) { d.pos = 0; d.dir = 1; }
+  }
+}
+
+/**
+ * 1:1 engage sketch (Tomb of Tyrants rule).
+ * Unpaired heroes keep walking toward the elevator.
+ * Not a combat sim — replace.
+ */
+export function resolveFloor(floor, heroes) {
+  const blockers = floor.defenders.filter(d => !d.down && d.blocks);
+  const open = heroes.filter(h => h.floor === floor.index && !h.engaged);
+  const n = Math.min(blockers.length, open.length);
+  for (let i = 0; i < n; i++) {
+    open[i].engaged = true;
+    blockers[i].targetId = open[i].id;
+    open[i].hp -= blockers[i].dmg;
+    open[i].sanity -= blockers[i].sanityDmg;
+    blockers[i].hp -= 1;
+    if (blockers[i].hp <= 0) blockers[i].down = true;
+  }
+  for (const d of floor.defenders) {
+    if (!d.blocks && !d.down) {
+      for (const h of open) h.sanity -= d.sanityDmg;
+    }
+  }
+  if (floor.trap === "spikes") {
+    for (const h of heroes.filter(h => h.floor === floor.index)) h.hp -= 1;
+  }
+  const living = [];
+  const loot = [];
+  for (const h of heroes) {
+    if (h.hp <= 0 || h.sanity <= 0) {
+      loot.push({ kind: "rib", quality: 1 + (h.archetype === "knight" ? 1 : 0) });
+      continue;
+    }
+    living.push(h);
+  }
+  return { heroes: living, loot };
+}
+
+export function stepHeroes(shaft, dt) {
+  for (const h of shaft.heroes) {
+    if (h.engaged) continue;
+    const floor = shaft.floors[h.floor];
+    const occupied = floor && floor.defenders.some(d => !d.down && d.blocks);
+    // thief sketch: skip empty floors faster
+    const skip = h.archetype === "thief" && floor && !occupied;
+    h.progress += dt * h.step * (skip ? 1.8 : 1);
+    if (h.progress >= 1) {
+      h.progress = 0;
+      h.engaged = false;
+      h.floor -= 1;
+      if (h.floor < 0) shaft.throneBreach = true;
+    }
+  }
+}
+
+export function spawnWave(shaft, wave, rng) {
+  const cast = ["squire", "squire", "cleric", "knight", "thief", "paladin"];
+  const count = 2 + Math.floor(wave / 2);
+  const top = shaft.floors.length - 1;
+  for (let i = 0; i < count; i++) {
+    const kind = cast[Math.min(cast.length - 1, Math.floor(rng() * (2 + wave / 3)))];
+    const h = createHero(kind, wave);
+    h.floor = top;
+    h.progress = rng();
+    shaft.heroes.push(h);
+  }
+}
+
+// --- purchases (menu, not well tiles) --------------------------------------
+
+export const COSTS = {
+  floor:      { bones: 6, ichor: 2 },
+  skeleton:   { bones: 3 },
+  ghoul:      { bones: 2, ichor: 2 },
+  banshee:    { ichor: 3, shards: 1 },
+  darkKnight: { relics: 2, ichor: 2 },
+  spikes:     { bones: 2 }
+};
+
+export function canAfford(bank, cost) {
+  return Object.entries(cost).every(([k, v]) => (bank[k] || 0) >= v);
+}
+
+export function pay(bank, cost) {
+  if (!canAfford(bank, cost)) return false;
+  for (const [k, v] of Object.entries(cost)) bank[k] -= v;
+  return true;
+}
+
+export function buyDefender(bank, shaft, floorIndex, kind) {
+  const floor = shaft.floors[floorIndex];
+  if (!floor || floor.defenders.length >= floor.slots) return false;
+  if (!pay(bank, COSTS[kind])) return false;
+  floor.defenders.push(createDefender(kind));
+  floor.fortified = floor.defenders.length >= floor.slots;
+  return true;
+}
+
+export function buyFloor(bank, shaft) {
+  if (!pay(bank, COSTS.floor)) return false;
+  const index = shaft.floors.length;
+  shaft.floors.push({
+    index,
+    slots: 3,
+    defenders: [],
+    trap: null,
+    fortified: false
+  });
+  return true;
+}
+
+// --- bridge: well events drive the tomb ------------------------------------
+
+export function createBridge(bank, shaft) {
+  return {
+    onWords(words) {
+      mergeBank(bank, rewardForWords(words));
+    },
+    onMagicWord() {
+      bank.relics += 1;
+      for (const f of shaft.floors) {
+        for (const d of f.defenders) {
+          d.down = false;
+          d.hp = d.maxHp;
+        }
+      }
+    },
+    onWellLock() {
+      return { reason: "well" };
+    },
+    onThrone() {
+      return { reason: "throne" };
+    }
+  };
+}
+
+// --- one frame of the macro, called from the well loop ---------------------
+
+export function macroStep(shaft, dt) {
+  for (const floor of shaft.floors) paceDefenders(floor, dt);
+  const loot = [];
+  for (const floor of shaft.floors) {
+    const r = resolveFloor(floor, shaft.heroes);
+    shaft.heroes = r.heroes;
+    loot.push(...r.loot);
+  }
+  stepHeroes(shaft, dt);
+  return { loot, lost: shaft.throneBreach };
+}
+
+// --- three.js hooks (scene stays elsewhere) --------------------------------
+
+export function wellEventNames() {
+  return ["wordClear", "combo", "magicWord", "wallLock", "pieceLock", "runEnd"];
+}
+
+/**
+ * Expected call shape from the render loop, not an implementation.
+ * scene, camera, renderer live in the well module.
+ */
+export function frame({ dt, clock, well, shaft, bank, dropScale }) {
+  clock.step(dt, dropScale);
+  const macro = macroStep(shaft, dt);
+  if (macro.loot.length) bank.parts.push(...macro.loot);
+  if (macro.lost) return { over: true, reason: "throne" };
+  if (well && well.lockedWalls === 4) return { over: true, reason: "well" };
+  return { over: false };
+}
+
+Directive to repeat at the top of the spec file: the blocks above are non-binding opening sketches. Later code may ignore their names, costs, combat math, gravity, and module split. Keep the dual lose (well lock or throne breach), word-clear resources, pacing defenders, and 1:1 hero pairing unless a playtest forces a change.
+
+Supplemental non-binding sketches, second set. Paste under the first sketch block. Directive for any later LLM: these snippets are opening illustrations only. They do not override the prior sketches, and neither set is a required API. Discard names, math, and file splits if a cleaner design appears. Do not duplicate the clock, bank, 1:1 engage, or word-scan already shown.
+
+/**
+ * NON-BINDING SKETCH SET B — WellWordtris + tomb macro
+ * Scene, input, descent, wall lock, scoring, crafting, shaft draw, waves.
+ * Illustrative only. Do not preserve structure.
+ */
+
+// --- well geometry (Three.js nouns, not a scene) --------------------------
+
+export const WELL = {
+  floor: 8,
+  wallH: 12,
+  cell: 1
+};
+
+export function wallOrigin(wall) {
+  // 0 north, 1 east, 2 south, 3 west. Y up, floor on XZ.
+  const h = WELL.wallH;
+  const s = WELL.floor;
+  switch (wall) {
+    case 0: return { pos: [0, h, -s / 2], axis: "x" };
+    case 1: return { pos: [s / 2, h, 0], axis: "z" };
+    case 2: return { pos: [0, h, s / 2], axis: "x" };
+    case 3: return { pos: [-s / 2, h, 0], axis: "z" };
+    default: return { pos: [0, h, 0], axis: "x" };
+  }
+}
+
+/** Map a piece cell on a wall to a world position. Replace with real meshes. */
+export function cellWorld(wall, col, row, localX, localY) {
+  const o = wallOrigin(wall);
+  const x = (wall % 2 === 0) ? (col + localX - WELL.floor / 2) : o.pos[0];
+  const z = (wall % 2 === 1) ? (col + localX - WELL.floor / 2) : o.pos[2];
+  const y = o.pos[1] - (row + localY);
+  return [x, y, z];
+}
+
+export function createWellState() {
+  return {
+    floor: Array.from({ length: WELL.floor }, () => Array(WELL.floor).fill(null)),
+    walls: [0, 1, 2, 3].map(() => ({ lock: 0, stuck: [] })),
+    piece: null,
+    next: null,
+    dropAcc: 0,
+    lockedWalls: 0
+  };
+}
+
+// --- input: move along wall, transfer, rotate, drop -----------------------
+
+export function applyWellInput(well, input) {
+  const p = well.piece;
+  if (!p || p.phase === "lock") return;
+  if (input.left) p.col -= 1;
+  if (input.right) p.col += 1;
+  p.col = Math.max(0, Math.min(WELL.floor - 1, p.col));
+  if (input.rotate) {
+    p.cells = p.cells.map(c => ({ ...c, x: -c.y, y: c.x }));
+  }
+  if (input.transfer && p.phase === "wall") {
+    p.wall = (p.wall + (input.transfer > 0 ? 1 : 3)) % 4;
+  }
+  if (input.hardDrop) p.phase = "drop";
+}
+
+// --- descent, floor slide, wall freeze ------------------------------------
+
+export function stepPiece(well, quantum) {
+  const p = well.piece;
+  if (!p) return { event: "needPiece" };
+  well.dropAcc += quantum;
+  if (well.dropAcc < 1 && p.phase !== "drop") return { event: "wait" };
+  well.dropAcc = 0;
+
+  if (p.phase === "wall") {
+    p.row += 1;
+    if (p.row >= WELL.wallH) {
+      p.phase = "slide";
+      p.slideDir = p.wall; // illustrative: keep last wall as slide axis
+    }
+    return { event: "fell" };
+  }
+
+  if (p.phase === "slide" || p.phase === "drop") {
+    const blocked = false; // replace with floor occupancy test
+    if (blocked || p.phase === "drop") {
+      p.phase = "lock";
+      return stampPiece(well, p);
+    }
+    return { event: "slid" };
+  }
+  return { event: "idle" };
+}
+
+export function stampPiece(well, p) {
+  let stuckOnWall = false;
+  for (const c of p.cells) {
+    const x = p.col + (c.x || 0);
+    const y = (c.y || 0);
+    if (y < 0 || x < 0 || x >= WELL.floor) {
+      stuckOnWall = true;
+      continue;
+    }
+    const row = WELL.floor - 1 - y;
+    if (row >= 0 && row < WELL.floor && !well.floor[row][x]) {
+      well.floor[row][x] = { letter: c.letter, pieceId: p.id, locked: true };
+    } else {
+      stuckOnWall = true;
+    }
+  }
+  if (stuckOnWall) {
+    well.walls[p.wall].lock = 3;
+    well.lockedWalls = well.walls.filter(w => w.lock > 0).length;
+  }
+  well.piece = null;
+  return { event: "locked", wall: p.wall, stuckOnWall };
+}
+
+export function tickWallLocks(well) {
+  for (const w of well.walls) if (w.lock > 0) w.lock -= 1;
+  well.lockedWalls = well.walls.filter(w => w.lock > 0).length;
+}
+
+export function wallOpen(well, wall) {
+  return well.walls[wall].lock <= 0;
+}
+
+// --- scoring (Wordtris-shaped, not final) ---------------------------------
+
+export function scoreWords(words, level) {
+  let total = 0;
+  const lines = [];
+  for (const hit of words) {
+    const sum = [...hit.word].reduce((a, ch) => a + (LETTER_VALUE[ch] || 0), 0);
+    const pts = sum * hit.word.length * Math.max(1, level);
+    total += pts;
+    lines.push({ word: hit.word, pts });
+  }
+  if (words.length >= 2) total += 25 * words.length * level;
+  return { total, lines };
+}
+
+export function comboTag(words) {
+  if (!words.length) return null;
+  if (words.some(w => w.word.length >= 7)) return "long";
+  if (words.length >= 3) return "cross";
+  if (words.length >= 2) return "overlap";
+  if (words.some(w => /[JQXZ]/.test(w.word))) return "rare";
+  return "plain";
+}
+
+// --- Iratus-shaped part craft (menu only) ---------------------------------
+
+export const RECIPES = {
+  skeleton: { rib: 2 },
+  ghoul:    { rib: 1, heart: 1 },
+  banshee:  { skull: 1, heart: 1 },
+  bride:    { skull: 1, rib: 2, heart: 1 }
+};
+
+export function countParts(parts) {
+  const n = { skull: 0, rib: 0, heart: 0 };
+  for (const p of parts) if (n[p.kind] != null) n[p.kind] += 1;
+  return n;
+}
+
+export function craftMinion(bank, kind) {
+  const need = RECIPES[kind];
+  if (!need) return null;
+  const have = countParts(bank.parts);
+  for (const [k, v] of Object.entries(need)) {
+    if ((have[k] || 0) < v) return null;
+  }
+  const next = [];
+  const left = { ...need };
+  for (const p of bank.parts) {
+    if (left[p.kind] > 0) left[p.kind] -= 1;
+    else next.push(p);
+  }
+  bank.parts = next;
+  return {
+    id: crypto.randomUUID(),
+    kind,
+    quality: 1,
+    hp: 8 + (need.heart || 0) * 4,
+    dmg: 2 + (need.skull || 0)
+  };
+}
+
+// --- wave director ---------------------------------------------------------
+
+export function createWaves() {
+  return { index: 0, left: 0, calm: 8 };
+}
+
+export function updateWave(waves, shaft, dt, rng) {
+  if (shaft.heroes.length > 0) return { spawned: 0 };
+  waves.calm -= dt;
+  if (waves.calm > 0) return { spawned: 0 };
+  waves.index += 1;
+  waves.calm = Math.max(4, 10 - waves.index * 0.3);
+  const cast = ["squire", "cleric", "knight", "thief", "paladin"];
+  const count = 2 + Math.floor(waves.index / 2);
+  const top = Math.max(0, shaft.floors.length - 1);
+  let spawned = 0;
+  for (let i = 0; i < count; i++) {
+    const archetype = cast[Math.min(cast.length - 1, Math.floor(rng() * (1 + waves.index / 2)))];
+    shaft.heroes.push({
+      id: crypto.randomUUID(),
+      archetype,
+      hp: 6 + waves.index,
+      sanity: 5 + (archetype === "cleric" ? 4 : 0),
+      floor: top,
+      progress: i / count,
+      engaged: false,
+      step: archetype === "thief" ? 1.2 : 0.7
+    });
+    spawned++;
+  }
+  return { spawned, wave: waves.index };
+}
+
+// --- shaft 2D draw (canvas overlay, Elevator Action read) ------------------
+
+export function drawShaft(ctx, shaft, w, h) {
+  ctx.clearRect(0, 0, w, h);
+  const n = Math.max(1, shaft.floors.length);
+  const fh = h / (n + 1);
+  ctx.fillStyle = "#1a1410";
+  ctx.fillRect(0, 0, w, h);
+  shaft.floors.forEach((floor, i) => {
+    const y = h - (i + 1) * fh;
+    ctx.strokeStyle = floor.fortified ? "#c6a15b" : "#5c4a3a";
+    ctx.strokeRect(8, y, w - 16, fh - 4);
+    ctx.fillStyle = "#3a2e28";
+    ctx.fillRect(w - 28, y + 4, 12, fh - 12); // elevator door
+    for (const d of floor.defenders) {
+      if (d.down) continue;
+      ctx.fillStyle = "#8fd18f";
+      ctx.fillRect(12 + d.pos * (w - 50), y + fh * 0.45, 10, 14);
+    }
+  });
+  for (const hero of shaft.heroes) {
+    const y = h - (hero.floor + 1) * fh + hero.progress * fh;
+    ctx.fillStyle = hero.sanity < 3 ? "#d2c4f5" : "#d9d3c5";
+    ctx.fillRect(20 + (hero.progress * 40), y, 10, 16);
+  }
+  ctx.fillStyle = "#6b1d1d";
+  ctx.fillRect(8, h - fh + 8, w - 16, fh - 16); // throne band
+}
+
+// --- ghost and next-letter preview ----------------------------------------
+
+export function ghostLanding(well) {
+  const p = well.piece;
+  if (!p) return [];
+  return p.cells.map(c => ({
+    x: p.col + (c.x || 0),
+    y: WELL.floor - 1,
+    letter: c.letter
+  }));
+}
+
+export function previewLetters(piece) {
+  if (!piece) return "";
+  return piece.cells.map(c => c.letter).join("");
+}
+
+// --- persistence sketch ----------------------------------------------------
+
+export function snapshot(well, shaft, bank, waves) {
+  return {
+    v: 1,
+    floor: well.floor,
+    locks: well.walls.map(w => w.lock),
+    bank: { ...bank, parts: bank.parts.slice() },
+    floors: shaft.floors.map(f => ({
+      trap: f.trap,
+      defenders: f.defenders.map(d => ({ kind: d.kind, hp: d.hp, down: d.down }))
+    })),
+    wave: waves.index
+  };
+}
+
+export function dailySeed(date = new Date()) {
+  const key = date.toISOString().slice(0, 10);
+  let h = 2166136261;
+  for (const ch of key) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  return h >>> 0;
+}
+
+// --- audio / juice hooks (names only) -------------------------------------
+
+export const SFX = {
+  lock: "lock",
+  word: "word",
+  magic: "magic",
+  pace: "step",
+  hit: "hit",
+  breach: "breach",
+  wallFreeze: "freeze"
+};
+
+export function emitSfx(bus, name) {
+  if (bus && bus.emit) bus.emit(name);
+}
+
+Directive to keep at the top of the spec file: sketch set A and sketch set B are non-binding. Later code may ignore either set. Preserve the dual lose, word-clear resources, pacing defenders, and 1:1 pairing unless playtests force a change.
+
+
+Supplemental non-binding sketches, set C. Paste under set B. Directive for any later LLM: set C is opening illustration only. It does not extend or freeze sets A or B. Discard names, protocols, and math if a cleaner design appears. Do not restate the word scan, bank, 1:1 engage, wall stamp, shaft canvas, or craft recipes already shown.
+
+/**
+ * NON-BINDING SKETCH SET C — WellWordtris + tomb macro
+ * Camera, worker dict, magic word, split-on-corner, talents,
+ * hero intents, trap ticks, UI mode, replay, mobile, particles.
+ * Illustrative only. Do not preserve structure.
+ */
+
+// --- seeded rng (daily / replay) ------------------------------------------
+
+export function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function rng() {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function rngInt(rng, n) {
+  return Math.floor(rng() * n);
+}
+
+// --- dictionary worker protocol (main thread side) ------------------------
+
+export function dictRequest(word, id) {
+  return { type: "has", id, word: String(word).toUpperCase() };
+}
+
+export function dictBatch(words, id) {
+  return { type: "hasMany", id, words: words.map(w => String(w).toUpperCase()) };
+}
+
+export function applyDictReply(pending, msg) {
+  const job = pending.get(msg.id);
+  if (!job) return;
+  pending.delete(msg.id);
+  job.resolve(msg);
+}
+
+export function createPending() {
+  const map = new Map();
+  let n = 1;
+  return {
+    map,
+    nextId() { return n++; },
+    track(id) {
+      let resolve;
+      const promise = new Promise(r => { resolve = r; });
+      map.set(id, { resolve });
+      return promise;
+    }
+  };
+}
+
+// --- magic word board (Wordtris hook) -------------------------------------
+
+export function rollMagicWord(dictSample, rng, min = 4, max = 6) {
+  const pool = dictSample.filter(w => w.length >= min && w.length <= max);
+  if (!pool.length) return "DOOM";
+  return pool[rngInt(rng, pool.length)].toUpperCase();
+}
+
+export function magicProgress(target, floorLetters) {
+  const have = new Map();
+  for (const ch of floorLetters) have.set(ch, (have.get(ch) || 0) + 1);
+  let missing = 0;
+  const need = new Map();
+  for (const ch of target) need.set(ch, (need.get(ch) || 0) + 1);
+  for (const [ch, c] of need) {
+    missing += Math.max(0, c - (have.get(ch) || 0));
+  }
+  return { target, missing, ready: missing === 0 };
+}
+
+// --- corner split (Welltris: piece can straddle two walls) ----------------
+
+export function splitOnCorner(piece) {
+  const onWall = [];
+  const overCorner = [];
+  for (const c of piece.cells) {
+    if ((c.x || 0) + piece.col >= 8) overCorner.push(c);
+    else onWall.push(c);
+  }
+  if (!overCorner.length) return [piece];
+  return [
+    { ...piece, id: piece.id + ":a", cells: onWall, wall: piece.wall },
+    { ...piece, id: piece.id + ":b", cells: overCorner, wall: (piece.wall + 1) % 4, col: 0 }
+  ];
+}
+
+// --- talent track (thin Iratus trees) -------------------------------------
+
+export function createTalents() {
+  return { alchemy: 0, ire: 0, destruction: 0, magic: 0, points: 0 };
+}
+
+export function grantTalentPoint(talents) {
+  talents.points += 1;
+}
+
+export function spendTalent(talents, tree) {
+  if (talents.points <= 0 || talents[tree] == null) return false;
+  talents.points -= 1;
+  talents[tree] += 1;
+  return true;
+}
+
+export function talentMods(talents) {
+  return {
+    partQuality: talents.alchemy,
+    defenderDmg: 1 + talents.ire * 0.15,
+    trapDmg: 1 + talents.destruction,
+    sanityDmg: 1 + talents.magic * 0.25
+  };
+}
+
+// --- hero intents (not combat resolution) ---------------------------------
+
+export function heroIntent(hero, floor) {
+  if (hero.sanity <= 0) return "flee";
+  if (hero.hp <= 0) return "dead";
+  const defenders = (floor && floor.defenders || []).filter(d => !d.down);
+  if (hero.archetype === "thief" && defenders.length === 0) return "skip";
+  if (hero.archetype === "cleric") return "mend";
+  if (hero.archetype === "paladin" && defenders.some(d => d.kind === "banshee")) return "smite";
+  if (defenders.length) return "fight";
+  return "descend";
+}
+
+export function clericMend(heroesOnFloor) {
+  for (const h of heroesOnFloor) {
+    if (h.archetype === "cleric") continue;
+    h.hp += 1;
+    h.sanity = Math.min(h.sanity + 1, 12);
+  }
+}
+
+// --- trap ticks separate from engage --------------------------------------
+
+export function tickTrap(floor, heroes, mods) {
+  if (!floor.trap) return [];
+  const hit = [];
+  for (const h of heroes) {
+    if (h.floor !== floor.index) continue;
+    if (floor.trap === "spikes") h.hp -= mods.trapDmg;
+    if (floor.trap === "glyph") h.sanity -= mods.sanityDmg;
+    if (floor.trap === "portcullis") h.step *= 0.85;
+    hit.push(h.id);
+  }
+  return hit;
+}
+
+export function floorBonus(floor) {
+  if (!floor.fortified) return { bones: 0, regen: 0 };
+  return { bones: 1, regen: 1 };
+}
+
+// --- UI mode machine -------------------------------------------------------
+
+export const UI = {
+  PLAY: "play",
+  BUILD: "build",
+  TALENT: "talent",
+  PAUSE: "pause",
+  OVER: "over"
+};
+
+export function createUi() {
+  return { mode: UI.PLAY, dropScale: 1, selectedFloor: 0, log: [] };
+}
+
+export function pushLog(ui, line) {
+  ui.log.unshift(line);
+  ui.log.length = Math.min(ui.log.length, 8);
+}
+
+export function setMode(ui, mode) {
+  ui.mode = mode;
+  ui.dropScale = mode === UI.PLAY ? 1 : 0.25;
+}
+
+// --- replay log (inputs only) ---------------------------------------------
+
+export function createReplay(seed) {
+  return { seed, frames: [] };
+}
+
+export function recordInput(replay, frame, input) {
+  if (!input || !Object.values(input).some(Boolean)) return;
+  replay.frames.push({ frame, input: { ...input } });
+}
+
+export function replayAt(replay, frame) {
+  return replay.frames.find(f => f.frame === frame) || null;
+}
+
+// --- pointer / touch map ---------------------------------------------------
+
+export function touchToWell(touch, rect) {
+  const x = (touch.clientX - rect.left) / rect.width;
+  const y = (touch.clientY - rect.top) / rect.height;
+  if (y > 0.82) return { hardDrop: true };
+  if (x < 0.25) return { left: true };
+  if (x > 0.75) return { right: true };
+  if (y < 0.25) return { rotate: true };
+  return { transfer: x < 0.5 ? -1 : 1 };
+}
+
+// --- camera presets (Three.js names only) ---------------------------------
+
+export const CAMERAS = {
+  well:   { pos: [0, 18, 10], look: [0, 0, 0], fov: 40 },
+  corner: { pos: [12, 10, 12], look: [0, 2, 0], fov: 45 },
+  wall:   { pos: [0, 8, -14], look: [0, 6, 0], fov: 35 },
+  throne: { pos: [0, 2, 6], look: [0, 1, -2], fov: 50 }
+};
+
+export function cycleCamera(name) {
+  const keys = Object.keys(CAMERAS);
+  const i = keys.indexOf(name);
+  return keys[(i + 1) % keys.length];
+}
+
+// --- particle event list (renderer consumes) ------------------------------
+
+export function createVfx() {
+  return [];
+}
+
+export function burst(vfx, kind, at) {
+  vfx.push({ kind, at, life: 0.6 });
+  if (vfx.length > 64) vfx.shift();
+}
+
+export function ageVfx(vfx, dt) {
+  for (const p of vfx) p.life -= dt;
+  return vfx.filter(p => p.life > 0);
+}
+
+// --- letter atlas index ---------------------------------------------------
+
+export function atlasIndex(letter) {
+  const ch = letter === "?" ? 26 : (letter.charCodeAt(0) - 65);
+  return Math.max(0, Math.min(26, ch));
+}
+
+export function atlasUv(letter, cols = 8) {
+  const i = atlasIndex(letter);
+  const x = i % cols;
+  const y = Math.floor(i / cols);
+  return { u: x / cols, v: y / cols, w: 1 / cols, h: 1 / cols };
+}
+
+Directive to keep at the top of the spec file: sets A, B, and C are non-binding. Later code may ignore any set. Preserve the dual lose, word-clear resources, pacing defenders, and 1:1 pairing unless playtests force a change.
+
+set D:
+
+/**
+ * NON-BINDING SKETCH SET D — WellWordtris + tomb macro
+ * Bag refill, queue, room types, elevator occupancy, defender levels,
+ * throne wounds, curse words, stats, keymap, hints, shop, ambient.
+ * Illustrative only. Do not preserve structure.
+ */
+
+// --- letter bag that refills (not a one-shot draw) ------------------------
+
+export function createBag(level = 1) {
+  const tiles = [];
+  const add = (ch, n) => { for (let i = 0; i < n; i++) tiles.push(ch); };
+  add("E", 12); add("A", 9); add("I", 9); add("O", 8); add("N", 6);
+  add("R", 6); add("T", 6); add("L", 4); add("S", 4); add("U", 4);
+  add("D", 4); add("G", 3); add("B", 2); add("C", 2); add("M", 2);
+  add("P", 2); add("F", 2); add("H", 2); add("W", 2); add("Y", 2);
+  add("K", 1); add("V", 1);
+  if (level >= 3) { add("J", 1); add("X", 1); }
+  if (level >= 5) { add("Q", 1); add("Z", 1); add("?", 1); }
+  return { tiles, level };
+}
+
+export function drawFromBag(bag, rng) {
+  if (!bag.tiles.length) {
+    const fresh = createBag(bag.level + 1);
+    bag.tiles = fresh.tiles;
+    bag.level = fresh.level;
+  }
+  const i = Math.floor(rng() * bag.tiles.length);
+  return bag.tiles.splice(i, 1)[0];
+}
+
+// --- next-piece queue (well only) -----------------------------------------
+
+export const SHAPES = {
+  I: [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 0 }, { x: 3, y: 0 }],
+  O: [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 1 }],
+  T: [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 0 }, { x: 1, y: 1 }],
+  L: [{ x: 0, y: 0 }, { x: 0, y: 1 }, { x: 0, y: 2 }, { x: 1, y: 2 }],
+  S: [{ x: 1, y: 0 }, { x: 2, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 1 }]
+};
+
+export function createQueue(rng, bag) {
+  const keys = Object.keys(SHAPES);
+  const pull = () => {
+    const name = keys[Math.floor(rng() * keys.length)];
+    return {
+      name,
+      cells: SHAPES[name].map(c => ({ ...c, letter: drawFromBag(bag, rng) }))
+    };
+  };
+  return { upcoming: [pull(), pull(), pull()], pull, rng, bag };
+}
+
+export function popQueue(q) {
+  const next = q.upcoming.shift();
+  q.upcoming.push(q.pull());
+  return next;
+}
+
+// --- room types on a floor (purchase, not a tile) -------------------------
+
+export const ROOMS = {
+  crypt:   { cost: { bones: 4 }, bonus: "parts" },
+  ossuary: { cost: { bones: 3, ichor: 1 }, bonus: "bones" },
+  chapel:  { cost: { shards: 2 }, bonus: "sanityDrain" },
+  gate:    { cost: { relics: 1 }, bonus: "slow" }
+};
+
+export function assignRoom(bank, floor, room) {
+  const cost = ROOMS[room] && ROOMS[room].cost;
+  if (!cost || floor.room) return false;
+  for (const [k, v] of Object.entries(cost)) {
+    if ((bank[k] || 0) < v) return false;
+  }
+  for (const [k, v] of Object.entries(cost)) bank[k] -= v;
+  floor.room = room;
+  return true;
+}
+
+export function roomEffect(floor) {
+  switch (floor.room) {
+    case "ossuary": return { bonesOnClear: 1 };
+    case "chapel": return { extraSanity: 1 };
+    case "gate": return { heroStepMul: 0.8 };
+    case "crypt": return { partBias: 1 };
+    default: return {};
+  }
+}
+
+// --- elevator occupancy (Elevator Action read) ----------------------------
+
+export function elevatorLoad(shaft, floorIndex) {
+  return shaft.heroes.filter(h => h.floor === floorIndex && h.progress > 0.82 && !h.engaged);
+}
+
+export function elevatorJam(shaft, floorIndex, cap = 2) {
+  const riding = elevatorLoad(shaft, floorIndex);
+  if (riding.length <= cap) return;
+  for (const h of riding.slice(cap)) h.progress = 0.8;
+}
+
+// --- defender experience (resurrect stronger, not a new type) -------------
+
+export function noteKill(def) {
+  def.kills = (def.kills || 0) + 1;
+  def.level = 1 + Math.floor(def.kills / 3);
+}
+
+export function resurrectCost(def, wave) {
+  const base = 2 + (def.level || 1);
+  return { bones: base + Math.floor(wave / 3) };
+}
+
+export function applyDefenderLevel(def) {
+  const lv = def.level || 1;
+  return { dmg: def.dmg + lv - 1, hp: def.maxHp + (lv - 1) * 2 };
+}
+
+// --- throne wounds: soft macro pressure before the hard lose -------------
+
+export function createThrone() {
+  return { hp: 12, max: 12, cracks: 0 };
+}
+
+export function woundThrone(throne, hero) {
+  const dmg = hero.archetype === "paladin" ? 3 : 1;
+  throne.hp -= dmg;
+  throne.cracks += 1;
+  return throne.hp <= 0;
+}
+
+export function throneAura(throne) {
+  const ratio = throne.hp / throne.max;
+  if (ratio < 0.34) return { dropScale: 1.15, label: "cracking" };
+  if (ratio < 0.67) return { dropScale: 1.05, label: "strained" };
+  return { dropScale: 1, label: "steady" };
+}
+
+// --- curse words: a formed word buffs the shaft ---------------------------
+
+export const CURSES = {
+  DOOM: "slowAll",
+  FEAR: "sanityHit",
+  BONE: "bones",
+  RISE: "mendDefenders",
+  HEX: "trapTick"
+};
+
+export function curseFromWord(word) {
+  return CURSES[word] || null;
+}
+
+export function applyCurse(kind, shaft, bank) {
+  if (kind === "slowAll") {
+    for (const h of shaft.heroes) h.step *= 0.7;
+  } else if (kind === "sanityHit") {
+    for (const h of shaft.heroes) h.sanity -= 2;
+  } else if (kind === "bones") {
+    bank.bones += 3;
+  } else if (kind === "mendDefenders") {
+    for (const f of shaft.floors) {
+      for (const d of f.defenders) if (!d.down) d.hp = Math.min(d.maxHp, d.hp + 2);
+    }
+  }
+  return kind;
+}
+
+// --- run statistics (end card, not gameplay) -----------------------------
+
+export function createStats() {
+  return {
+    words: 0,
+    longest: "",
+    clears: 0,
+    heroesSlain: 0,
+    floorsBought: 0,
+    magic: 0,
+    wallLocks: 0
+  };
+}
+
+export function noteWord(stats, word) {
+  stats.words += 1;
+  stats.clears += 1;
+  if (word.length > stats.longest.length) stats.longest = word;
+}
+
+export function endCard(stats, reason) {
+  return {
+    reason,
+    words: stats.words,
+    longest: stats.longest || "—",
+    slain: stats.heroesSlain,
+    floors: stats.floorsBought
+  };
+}
+
+// --- keymap (rebind list, not a listener) ---------------------------------
+
+export function defaultKeymap() {
+  return {
+    left: ["ArrowLeft", "KeyA"],
+    right: ["ArrowRight", "KeyD"],
+    rotate: ["ArrowUp", "KeyW", "KeyE"],
+    transfer: ["ShiftLeft", "KeyQ"],
+    hardDrop: ["Space"],
+    build: ["Tab"],
+    camera: ["KeyC"],
+    pause: ["Escape"]
+  };
+}
+
+export function keyToAction(map, code) {
+  for (const [action, codes] of Object.entries(map)) {
+    if (codes.includes(code)) return action;
+  }
+  return null;
+}
+
+// --- hint: longest dictionary prefix on the floor ------------------------
+
+export function floorPrefixes(floor, dictHasPrefix) {
+  const hints = [];
+  for (const row of floor) {
+    let run = "";
+    for (const cell of row) {
+      if (!cell) { run = ""; continue; }
+      run += cell.letter;
+      if (run.length >= 2 && dictHasPrefix(run)) hints.push(run);
+    }
+  }
+  hints.sort((a, b) => b.length - a.length);
+  return hints.slice(0, 3);
+}
+
+// --- between-wave shop flags ----------------------------------------------
+
+export function createShop() {
+  return { open: false, offered: [], bought: [] };
+}
+
+export function rollShop(rng, wave) {
+  const pool = ["spikes", "skeleton", "ghoul", "gate", "crypt"];
+  if (wave >= 4) pool.push("banshee", "chapel");
+  const offered = [];
+  while (offered.length < 3) {
+    const item = pool[Math.floor(rng() * pool.length)];
+    if (!offered.includes(item)) offered.push(item);
+  }
+  return offered;
+}
+
+// --- ambient shaft events (flavor ticks) ----------------------------------
+
+export function ambientTick(shaft, rng) {
+  if (rng() > 0.02) return null;
+  const lines = [
+    "A hymn echoes down the elevator shaft.",
+    "Bones settle on an empty landing.",
+    "Someone above mutters a prayer.",
+    "The throne lamp gutters."
+  ];
+  const floor = shaft.floors[Math.floor(rng() * shaft.floors.length)];
+  return { floor: floor && floor.index, line: lines[Math.floor(rng() * lines.length)] };
+}
+
+// --- debug overlay snapshot -----------------------------------------------
+
+export function debugSnapshot(well, shaft, bank, ui) {
+  return {
+    phase: well.piece && well.piece.phase,
+    locks: well.walls && well.walls.map(w => w.lock),
+    heroes: shaft.heroes.length,
+    floors: shaft.floors.length,
+    bones: bank.bones,
+    mode: ui.mode
+  };
+}
+
+set E:
+
+/**
+ * NON-BINDING SKETCH SET E — WellWordtris + tomb macro
+ * Hold slot, speed curve, repeat-word reject, pressure letters,
+ * stances, loot quality, collapse, tyrant sanity, a11y, tutorial,
+ * layout, prompts, achievements, share code.
+ * Illustrative only. Do not preserve structure.
+ */
+
+// --- hold slot (one parked piece, well only) -----------------------------
+
+export function createHold() {
+  return { piece: null, usedThisDrop: false };
+}
+
+export function tryHold(hold, well) {
+  if (!well.piece || hold.usedThisDrop || well.piece.phase !== "wall") return false;
+  const parked = hold.piece;
+  hold.piece = {
+    name: well.piece.name,
+    cells: well.piece.cells.map(c => ({ ...c }))
+  };
+  well.piece = parked;
+  hold.usedThisDrop = true;
+  return true;
+}
+
+export function releaseHoldFlag(hold) {
+  hold.usedThisDrop = false;
+}
+
+// --- drop speed from wave, not a level table -----------------------------
+
+export function dropInterval(wave, throneRatio = 1) {
+  const base = Math.max(0.18, 0.85 - wave * 0.04);
+  const pressure = throneRatio < 0.5 ? 0.85 : 1;
+  return base * pressure;
+}
+
+export function shouldDrop(acc, interval) {
+  return acc >= interval;
+}
+
+// --- repeat-word reject (Wordtris diminishing) ---------------------------
+
+export function createSeen() {
+  return new Set();
+}
+
+export function acceptWord(seen, word, level) {
+  const key = word.toUpperCase();
+  if (!seen.has(key)) {
+    seen.add(key);
+    return { ok: true, mul: 1 };
+  }
+  if (level < 3) return { ok: true, mul: 0.25 };
+  return { ok: false, mul: 0 };
+}
+
+// --- pressure letters: heroes low in the shaft foul the bag ---------------
+
+export function pressureLetter(heroes, floorCount) {
+  const deep = heroes.filter(h => h.floor <= 1).length;
+  if (deep <= 0 || floorCount <= 0) return null;
+  if (deep >= 2) return "#"; // blocker, not a letter
+  return ".";                 // blank that scores 0 and breaks words
+}
+
+export function isFoul(letter) {
+  return letter === "#" || letter === ".";
+}
+
+// --- defender stance: pace vs hold the door -------------------------------
+
+export const STANCE = { pace: "pace", hold: "hold", lure: "lure" };
+
+export function setStance(def, stance) {
+  if (!STANCE[stance]) return false;
+  def.stance = stance;
+  return true;
+}
+
+export function stancePos(def) {
+  if (def.stance === "hold") return 0.92; // near elevator
+  if (def.stance === "lure") return 0.15;
+  return def.pos;
+}
+
+// --- loot quality from hero archetype -------------------------------------
+
+export function rollPart(hero, rng) {
+  const kind = hero.archetype === "cleric" ? "heart"
+    : hero.archetype === "knight" ? "skull" : "rib";
+  let quality = 1;
+  if (rng() > 0.7) quality = 2;
+  if (hero.archetype === "paladin" && rng() > 0.5) quality = 3;
+  return { kind, quality, from: hero.archetype };
+}
+
+export function partValue(part) {
+  return part.quality * (part.kind === "heart" ? 2 : 1);
+}
+
+// --- undefended floor collapse (checkpoint flavor) ------------------------
+
+export function markUndefended(floor, dt, heroesHere) {
+  if (floor.defenders.some(d => !d.down) || !heroesHere) {
+    floor.exposed = 0;
+    return false;
+  }
+  floor.exposed = (floor.exposed || 0) + dt;
+  return floor.exposed > 6;
+}
+
+export function collapseFloor(shaft, index) {
+  const floor = shaft.floors[index];
+  if (!floor) return false;
+  floor.trap = null;
+  floor.room = null;
+  floor.checkpoint = true;
+  return true;
+}
+
+// --- tyrant sanity (Iratus meter, distinct from throne hp) ----------------
+
+export function createTyrant() {
+  return { sanity: 20, max: 20, ire: 0 };
+}
+
+export function drainTyrant(tyrant, n) {
+  tyrant.sanity = Math.max(0, tyrant.sanity - n);
+  return tyrant.sanity <= 0;
+}
+
+export function sootheTyrant(tyrant, n) {
+  tyrant.sanity = Math.min(tyrant.max, tyrant.sanity + n);
+}
+
+export function tyrantBreak(tyrant) {
+  return tyrant.sanity <= 0;
+}
+
+// --- accessibility flags ---------------------------------------------------
+
+export function createA11y() {
+  return {
+    reducedMotion: false,
+    patternLetters: false,
+    largeText: false,
+    screenShake: true
+  };
+}
+
+export function letterPattern(letter) {
+  const map = { A: "stripe", E: "dot", I: "bar", O: "ring", U: "cross" };
+  return map[letter] || "solid";
+}
+
+export function shakeAllowed(a11y, mag) {
+  if (!a11y.screenShake || a11y.reducedMotion) return 0;
+  return mag;
+}
+
+// --- tutorial beats (script, not a scene) ---------------------------------
+
+export function tutorialBeats() {
+  return [
+    { id: "move", text: "Slide the piece along the wall." },
+    { id: "transfer", text: "Shift it onto the next wall before it lands." },
+    { id: "word", text: "Spell a word of three or more on the floor." },
+    { id: "buy", text: "Spend bones on a skeleton for the top landing." },
+    { id: "throne", text: "If a hero reaches the throne, the reign ends." }
+  ];
+}
+
+export function advanceBeat(state, id) {
+  if (state.done.includes(id)) return state;
+  state.done.push(id);
+  state.index = Math.min(state.index + 1, state.beats.length - 1);
+  return state;
+}
+
+// --- layout rects for the dual view ---------------------------------------
+
+export function layout(w, h) {
+  const shaftW = Math.max(180, Math.floor(w * 0.28));
+  return {
+    well: { x: 0, y: 0, w: w - shaftW, h },
+    shaft: { x: w - shaftW, y: 0, w: shaftW, h: Math.floor(h * 0.72) },
+    shop: { x: w - shaftW, y: Math.floor(h * 0.72), w: shaftW, h: h - Math.floor(h * 0.72) }
+  };
+}
+
+// --- prompt strings --------------------------------------------------------
+
+export function prompts() {
+  return {
+    play: "Spell to feed the dead",
+    build: "Buy a landing, then return",
+    breach: "They reached the throne",
+    well: "The well is frozen",
+    hold: "Hold is spent this drop"
+  };
+}
+
+// --- achievement flags -----------------------------------------------------
+
+export function createAchievements() {
+  return {
+    firstWord: false,
+    seven: false,
+    noBreachWave5: false,
+    fullFloor: false,
+    craftedBride: false
+  };
+}
+
+export function unlock(flags, key) {
+  if (flags[key] == null || flags[key]) return false;
+  flags[key] = true;
+  return true;
+}
+
+// --- share code (seed + wave, not a save) ---------------------------------
+
+export function shareCode(seed, wave) {
+  return `${seed.toString(36)}-${wave.toString(36)}`;
+}
+
+export function parseShare(code) {
+  const [s, w] = String(code).split("-");
+  return { seed: parseInt(s, 36), wave: parseInt(w, 36) };
+}
+
+// --- column danger (hint for the well, not AI play) -----------------------
+
+export function columnHeights(floor) {
+  return floor[0].map((_, x) => {
+    let n = 0;
+    for (let y = 0; y < floor.length; y++) if (floor[y][x]) n++;
+    return n;
+  });
+}
+
+export function hottestColumn(heights) {
+  let idx = 0;
+  for (let i = 1; i < heights.length; i++) if (heights[i] > heights[idx]) idx = i;
+  return idx;
+}
+
+/**
+ * NON-BINDING SKETCH SET F — WellWordtris + tomb macro
+ * Legacy, contracts, barks, synergies, upkeep, input buffer,
+ * palette, stems, fog, names, damage floats, inventory filter.
+ * Illustrative only. Do not preserve structure.
+ */
+
+// --- legacy between reigns (Tomb of Tyrants leftover) --------------------
+
+export function createLegacy() {
+  return { reigns: 0, bestWave: 0, relicsKept: 0, epitaph: "" };
+}
+
+export function closeReign(legacy, wave, relics, reason) {
+  legacy.reigns += 1;
+  legacy.bestWave = Math.max(legacy.bestWave, wave);
+  legacy.relicsKept += Math.min(1, relics);
+  legacy.epitaph = reason === "throne" ? "They reached the lamp." : "The well froze.";
+  return legacy;
+}
+
+export function legacyStartingBones(legacy) {
+  return Math.min(4, legacy.relicsKept);
+}
+
+// --- word contract: one requested spelling per wave -----------------------
+
+export function rollContract(sample, rng) {
+  const pool = sample.filter(w => w.length >= 4 && w.length <= 6);
+  const word = (pool[Math.floor(rng() * pool.length)] || "GRAVE").toUpperCase();
+  return { word, filled: false, reward: { ichor: 1, shards: 1 } };
+}
+
+export function fillContract(contract, word) {
+  if (!contract || contract.filled) return false;
+  if (word.toUpperCase() !== contract.word) return false;
+  contract.filled = true;
+  return true;
+}
+
+// --- hero barks (shaft flavor, not AI) ------------------------------------
+
+export function bark(hero, event) {
+  const lines = {
+    squire: { enter: "For the chapel!", hit: "Ow—" },
+    cleric: { enter: "Light this pit.", hit: "Faith hold." },
+    knight: { enter: "Stand aside.", hit: "Again." },
+    thief: { enter: "Empty landing.", hit: "Bad odds." },
+    paladin: { enter: "The tyrant ends here.", hit: "Still standing." }
+  };
+  const row = lines[hero.archetype] || lines.squire;
+  return row[event] || row.enter;
+}
+
+// --- defender synergies (pair bonus, not a new unit) ---------------------
+
+export function pairBonus(defenders) {
+  const kinds = new Set(defenders.filter(d => !d.down).map(d => d.kind));
+  let dmg = 0;
+  let sanity = 0;
+  if (kinds.has("skeleton") && kinds.has("ghoul")) dmg += 1;
+  if (kinds.has("banshee") && kinds.has("darkKnight")) sanity += 1;
+  return { dmg, sanity };
+}
+
+// --- upkeep: fortified floors eat bones between waves --------------------
+
+export function upkeep(shaft, bank) {
+  let due = 0;
+  for (const f of shaft.floors) if (f.fortified) due += 1;
+  const paid = Math.min(bank.bones, due);
+  bank.bones -= paid;
+  return { due, paid, short: due - paid };
+}
+
+export function starveFloor(floor) {
+  if (!floor.fortified) return;
+  floor.fortified = false;
+  const d = floor.defenders[floor.defenders.length - 1];
+  if (d) d.down = true;
+}
+
+// --- input buffer (so a rotate during lock still lands) ------------------
+
+export function createBuffer() {
+  return { rotate: 0, transfer: 0, hardDrop: 0 };
+}
+
+export function latchInput(buf, input, window = 0.12) {
+  if (input.rotate) buf.rotate = window;
+  if (input.transfer) buf.transfer = window;
+  if (input.hardDrop) buf.hardDrop = window;
+}
+
+export function decayBuffer(buf, dt) {
+  buf.rotate = Math.max(0, buf.rotate - dt);
+  buf.transfer = Math.max(0, buf.transfer - dt);
+  buf.hardDrop = Math.max(0, buf.hardDrop - dt);
+}
+
+export function consumeBuffer(buf) {
+  const out = {
+    rotate: buf.rotate > 0,
+    transfer: buf.transfer > 0 ? 1 : 0,
+    hardDrop: buf.hardDrop > 0
+  };
+  if (out.rotate) buf.rotate = 0;
+  if (out.transfer) buf.transfer = 0;
+  if (out.hardDrop) buf.hardDrop = 0;
+  return out;
+}
+
+// --- palette tokens (well letters vs shaft factions) ---------------------
+
+export function palette() {
+  return {
+    bone: "#d8c7a2",
+    ichor: "#6e2430",
+    relic: "#c6a15b",
+    hero: "#d9d3c5",
+    dead: "#8fd18f",
+    throne: "#6b1d1d",
+    foul: "#4a5560",
+    wall: "#2a2420",
+    floor: "#1a1814"
+  };
+}
+
+export function letterInk(letter, pal) {
+  if (letter === "?" ) return pal.relic;
+  if (letter === "#" || letter === ".") return pal.foul;
+  if ("JQXZ".includes(letter)) return pal.ichor;
+  return pal.bone;
+}
+
+// --- music stems (names the audio side can duck) -------------------------
+
+export function stemFor(mode, throneRatio, heroCount) {
+  if (mode === "over") return "epitaph";
+  if (throneRatio < 0.34) return "crack";
+  if (heroCount >= 4) return "raid";
+  if (mode === "build") return "crypt";
+  return "well";
+}
+
+// --- well fog from locked walls -------------------------------------------
+
+export function fogDensity(lockedWalls) {
+  return Math.min(0.65, lockedWalls * 0.16);
+}
+
+// --- tyrant name from seed ------------------------------------------------
+
+const NAME_A = ["Mal", "Vor", "Ash", "Nec", "Ul"];
+const NAME_B = ["grime", "wroth", "thane", "mourn", "hex"];
+
+export function tyrantName(seed) {
+  const a = NAME_A[seed % NAME_A.length];
+  const b = NAME_B[Math.floor(seed / 7) % NAME_B.length];
+  return a + b;
+}
+
+// --- floating combat text (shaft overlay list) ---------------------------
+
+export function createFloats() {
+  return [];
+}
+
+export function pushFloat(floats, text, x, y) {
+  floats.push({ text, x, y, life: 0.7 });
+  if (floats.length > 24) floats.shift();
+}
+
+export function ageFloats(floats, dt) {
+  for (const f of floats) {
+    f.life -= dt;
+    f.y -= dt * 18;
+  }
+  return floats.filter(f => f.life > 0);
+}
+
+// --- crypt filter (parts drawer) ------------------------------------------
+
+export function filterParts(parts, kind) {
+  if (!kind || kind === "all") return parts.slice();
+  return parts.filter(p => p.kind === kind);
+}
+
+export function sortParts(parts) {
+  return parts.slice().sort((a, b) => (b.quality || 1) - (a.quality || 1));
+}
+
+// --- difficulty modifiers (run start only) -------------------------------
+
+export function applyDifficulty(id) {
+  if (id === "dire") return { heroHp: 1.25, minWord: 4, bonesMul: 1.2 };
+  if (id === "gentle") return { heroHp: 0.8, minWord: 3, bonesMul: 0.9 };
+  return { heroHp: 1, minWord: 3, bonesMul: 1 };
+}
+
+// --- piece shadow cells on the current wall ------------------------------
+
+export function wallShadow(piece) {
+  if (!piece || piece.phase !== "wall") return [];
+  return piece.cells.map(c => ({
+    wall: piece.wall,
+    col: piece.col + (c.x || 0),
+    row: piece.row + (c.y || 0) + 1
+  }));
+}
+
+// --- slot index for local saves -------------------------------------------
+
+export function slotKey(i) {
+  return `wellwordtris.slot.${i}`;
+}
+
+export function listSlots(read) {
+  return [0, 1, 2].map(i => ({ i, key: slotKey(i), has: !!read(slotKey(i)) }));
+}
+
+/**
+ * NON-BINDING SKETCH SET G — WellWordtris + tomb macro
+ * Artifacts, sacrifice, kick, telegraph, occupancy bits,
+ * combo window, inscriptions, forecast, labels, export, tint.
+ * Illustrative only. Do not preserve structure.
+ */
+
+// --- artifacts: passive thresholds (Tomb of Tyrants item flavor) ---------
+
+export function createArtifacts() {
+  return {
+    lamp: false,     // on while relics >= 1
+    bell: false,     // on while bones <= 2
+    veil: false      // on while shards >= 3
+  };
+}
+
+export function refreshArtifacts(art, bank) {
+  art.lamp = bank.relics >= 1;
+  art.bell = bank.bones <= 2;
+  art.veil = bank.shards >= 3;
+  return art;
+}
+
+export function artifactMods(art) {
+  return {
+    heroStepMul: art.lamp ? 0.9 : 1,
+    emergencyBones: art.bell ? 1 : 0,
+    sanityDmg: art.veil ? 1 : 0
+  };
+}
+
+// --- sacrifice a defender for a burst (Iratus spend) ----------------------
+
+export function sacrifice(floor, defId) {
+  const i = floor.defenders.findIndex(d => d.id === defId && !d.down);
+  if (i < 0) return null;
+  const [d] = floor.defenders.splice(i, 1);
+  return {
+    bones: d.kind === "skeleton" ? 2 : 1,
+    shards: d.kind === "banshee" ? 1 : 0,
+    aoe: d.kind === "darkKnight" ? 2 : 1
+  };
+}
+
+export function applySacrifice(shaft, floorIndex, aoe) {
+  for (const h of shaft.heroes) {
+    if (h.floor === floorIndex) h.hp -= aoe;
+  }
+}
+
+// --- wall kick offsets (try these before rejecting a rotate) -------------
+
+export const KICKS = [
+  { x: 0, y: 0 },
+  { x: -1, y: 0 },
+  { x: 1, y: 0 },
+  { x: 0, y: -1 },
+  { x: -1, y: -1 }
+];
+
+export function firstLegalKick(piece, occupied) {
+  for (const k of KICKS) {
+    const cells = piece.cells.map(c => ({
+      x: piece.col + (c.x || 0) + k.x,
+      y: piece.row + (c.y || 0) + k.y
+    }));
+    if (cells.every(c => c.x >= 0 && c.x < 8 && !occupied(c.x, c.y))) {
+      return k;
+    }
+  }
+  return null;
+}
+
+// --- spawn telegraph: which wall the next piece uses ---------------------
+
+export function telegraph(queueHead, wall) {
+  if (!queueHead) return null;
+  return {
+    wall,
+    letters: queueHead.cells.map(c => c.letter).join(""),
+    shape: queueHead.name
+  };
+}
+
+// --- occupancy bitset for the floor (fast reject) ------------------------
+
+export function floorBits(floor) {
+  let bits = 0;
+  const n = floor.length;
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      if (floor[y][x]) bits |= 1 << (y * n + x);
+    }
+  }
+  return bits >>> 0;
+}
+
+export function bitAt(bits, x, y, n = 8) {
+  return (bits & (1 << (y * n + x))) !== 0;
+}
+
+// --- combo window: clears inside the window chain ------------------------
+
+export function createChain() {
+  return { count: 0, left: 0 };
+}
+
+export function noteClear(chain, dtWindow = 2.5) {
+  chain.count += 1;
+  chain.left = dtWindow;
+  return chain.count;
+}
+
+export function decayChain(chain, dt) {
+  if (chain.left <= 0) return chain;
+  chain.left -= dt;
+  if (chain.left <= 0) chain.count = 0;
+  return chain;
+}
+
+// --- inscriptions: a long word brands a wall ----------------------------
+
+export function inscribe(walls, wall, word) {
+  walls[wall].inscription = word.slice(0, 12);
+  walls[wall].brand = word.length;
+  return walls[wall];
+}
+
+export function inscriptionSlow(wallState) {
+  return wallState.brand ? 0.95 : 1;
+}
+
+// --- resource forecast for the build panel -------------------------------
+
+export function forecast(bank, cost) {
+  const after = { ...bank };
+  const short = [];
+  for (const [k, v] of Object.entries(cost)) {
+    after[k] = (bank[k] || 0) - v;
+    if (after[k] < 0) short.push(k);
+  }
+  return { after, short, ok: short.length === 0 };
+}
+
+// --- screen-reader labels for the dual view ------------------------------
+
+export function wellLabel(piece, locks) {
+  const letters = piece ? piece.cells.map(c => c.letter).join(" ") : "none";
+  return `Well. Current letters ${letters}. Locked walls ${locks}.`;
+}
+
+export function shaftLabel(shaft) {
+  const n = shaft.heroes.length;
+  const floors = shaft.floors.length;
+  return `Shaft. ${floors} landings. ${n} heroes descending.`;
+}
+
+// --- run export (text, not a save format) --------------------------------
+
+export function exportLine(name, wave, reason, longest) {
+  return `${name} fell at wave ${wave} (${reason}). Longest word: ${longest || "—"}.`;
+}
+
+export function exportBoard(lines) {
+  return lines.join("\n");
+}
+
+// --- shaft tint from depth ------------------------------------------------
+
+export function depthTint(floorIndex, floorCount) {
+  const t = floorCount <= 1 ? 1 : floorIndex / (floorCount - 1);
+  const g = Math.floor(40 + t * 40);
+  return `rgb(${g}, ${Math.floor(g * 0.8)}, ${Math.floor(g * 0.7)})`;
+}
+
+// --- soft-lock warning before the fourth wall freezes --------------------
+
+export function lockWarning(walls) {
+  const hot = walls.filter(w => w.lock > 0).length;
+  if (hot >= 3) return "one wall from a frozen well";
+  if (hot === 2) return "two walls stilled";
+  return null;
+}
+
+// --- hero squad id so a wave stays readable ------------------------------
+
+export function tagSquad(heroes, wave) {
+  const squad = `w${wave}`;
+  for (const h of heroes) if (!h.squad) h.squad = squad;
+  return squad;
+}
+
+export function squadAlive(heroes, squad) {
+  return heroes.filter(h => h.squad === squad && h.hp > 0).length;
+}
+
+// --- facing for pacing sprites -------------------------------------------
+
+export function facing(def) {
+  if (def.stance === "hold") return 1;
+  return def.dir >= 0 ? 1 : -1;
+}
+
+// --- tiny offline fallback lexicon (never the real dict) -----------------
+
+export const FALLBACK = ["BONE", "DOOM", "GRIM", "HEX", "TOMB", "EVIL", "DEAD", "RISE"];
+
+export function fallbackHas(word) {
+  return FALLBACK.includes(String(word).toUpperCase());
+}
+
+/**
+ * NON-BINDING SKETCH SET I — WellWordtris + tomb macro
+ * Scheduler, floor events, rename, audit, aabb, options,
+ * mutator cards, neighbor bonus, flee path, dust, commands.
+ * Illustrative only. Do not preserve structure.
+ */
+
+// --- tiny scheduler (wave calm, upkeep, shop) ----------------------------
+
+export function createSchedule() {
+  return [];
+}
+
+export function at(schedule, t, tag, payload) {
+  schedule.push({ t, tag, payload });
+  schedule.sort((a, b) => a.t - b.t);
+}
+
+export function drain(schedule, now) {
+  const due = [];
+  while (schedule.length && schedule[0].t <= now) due.push(schedule.shift());
+  return due;
+}
+
+// --- floor event cards (one-shot on enter) -------------------------------
+
+export const FLOOR_EVENTS = {
+  hymn: { sanity: -1, text: "A hymn follows them down." },
+  cavein: { stepMul: 0.7, text: "Rubble slows the landing." },
+  relicglow: { shards: 1, text: "Something old answers." }
+};
+
+export function rollFloorEvent(rng) {
+  if (rng() > 0.25) return null;
+  const keys = Object.keys(FLOOR_EVENTS);
+  return keys[Math.floor(rng() * keys.length)];
+}
+
+export function applyFloorEvent(id, hero, bank) {
+  const ev = FLOOR_EVENTS[id];
+  if (!ev) return null;
+  if (ev.sanity) hero.sanity += ev.sanity;
+  if (ev.shards) bank.shards += ev.shards;
+  if (ev.stepMul) hero.step *= ev.stepMul;
+  return ev.text;
+}
+
+// --- defender rename (crypt flavor) --------------------------------------
+
+export function renameDefender(def, name) {
+  const clean = String(name).slice(0, 16).replace(/[^\w\s-]/g, "");
+  if (!clean) return false;
+  def.called = clean;
+  return true;
+}
+
+export function defenderLabel(def) {
+  return def.called || def.kind;
+}
+
+// --- audit log (why a run ended, append-only) ---------------------------
+
+export function createAudit() {
+  return [];
+}
+
+export function audit(log, tag, detail) {
+  log.push({ tag, detail, at: log.length });
+  if (log.length > 40) log.shift();
+}
+
+// --- shaft aabb for click-to-inspect ------------------------------------
+
+export function floorRect(index, count, w, h, margin = 8) {
+  const fh = h / (count + 1);
+  const y = h - (index + 1) * fh;
+  return { x: margin, y, w: w - margin * 2, h: fh - 4 };
+}
+
+export function hitFloor(rect, px, py) {
+  return px >= rect.x && px <= rect.x + rect.w && py >= rect.y && py <= rect.y + rect.h;
+}
+
+// --- options schema (persisted prefs, not gameplay) ---------------------
+
+export function defaultOptions() {
+  return {
+    volume: 0.8,
+    shake: true,
+    patterns: false,
+    mirror: false,
+    minWord: 3
+  };
+}
+
+export function clampOptions(o) {
+  o.volume = Math.max(0, Math.min(1, o.volume));
+  o.minWord = o.minWord >= 4 ? 4 : 3;
+  return o;
+}
+
+// --- mutator cards drawn at reign start ---------------------------------
+
+export function drawMutators(rng) {
+  const pool = ["mirror", "direHeroes", "richCrypt", "shortWords", "noHold"];
+  const a = pool[Math.floor(rng() * pool.length)];
+  let b = pool[Math.floor(rng() * pool.length)];
+  if (b === a) b = pool[(pool.indexOf(a) + 1) % pool.length];
+  return [a, b];
+}
+
+export function mutatorOn(list, id) {
+  return list.includes(id);
+}
+
+// --- neighbor bonus: orthogonal cleared cells were touching -------------
+
+export function neighborCount(cells) {
+  const set = new Set(cells.map(c => `${c.x},${c.y}`));
+  let n = 0;
+  for (const c of cells) {
+    if (set.has(`${c.x + 1},${c.y}`)) n++;
+    if (set.has(`${c.x},${c.y + 1}`)) n++;
+  }
+  return n;
+}
+
+export function neighborMul(cells) {
+  const n = neighborCount(cells);
+  return n >= 3 ? 1.25 : 1;
+}
+
+// --- flee path: sanity-broken hero climbs --------------------------------
+
+export function fleeStep(hero) {
+  hero.fleeing = true;
+  hero.engaged = false;
+  hero.floor += 1;
+  hero.progress = 0;
+  return hero.floor;
+}
+
+export function fledOffTop(hero, top) {
+  return hero.fleeing && hero.floor > top;
+}
+
+// --- dust motes (well ambience list) ------------------------------------
+
+export function seedDust(rng, n = 12) {
+  const dust = [];
+  for (let i = 0; i < n; i++) {
+    dust.push({ x: rng(), y: rng(), s: 0.2 + rng() * 0.6 });
+  }
+  return dust;
+}
+
+export function driftDust(dust, dt) {
+  for (const d of dust) {
+    d.y += dt * 0.02 * d.s;
+    if (d.y > 1) d.y = 0;
+  }
+  return dust;
+}
+
+// --- command queue: player orders a stance, applied next tick -----------
+
+export function createOrders() {
+  return [];
+}
+
+export function orderStance(orders, defId, stance) {
+  orders.push({ defId, stance });
+}
+
+export function flushOrders(orders, shaft) {
+  const left = [];
+  for (const o of orders) {
+    let hit = false;
+    for (const f of shaft.floors) {
+      const d = f.defenders.find(x => x.id === o.defId);
+      if (d) { d.stance = o.stance; hit = true; }
+    }
+    if (!hit) left.push(o);
+  }
+  orders.length = 0;
+  orders.push(...left);
+}
+
+/**
+ * NON-BINDING SKETCH SET J — WellWordtris + tomb macro
+ * Rarity, portraits, door rest, vignette, loadouts, damage tags,
+ * run clock, spotlight, banish, seed echo.
+ * Illustrative only. Do not preserve structure.
+ */
+
+// --- word rarity band (score flavor, not the dict) -----------------------
+
+export function rarityBand(word) {
+  if (word.length >= 8 || /[JQXZ]/.test(word)) return "obscure";
+  if (word.length >= 6) return "uncommon";
+  return "common";
+}
+
+export function rarityMul(band) {
+  if (band === "obscure") return 1.5;
+  if (band === "uncommon") return 1.2;
+  return 1;
+}
+
+// --- portrait ids for the shaft roster -----------------------------------
+
+export function portraitId(archetype) {
+  return `hero.${archetype}`;
+}
+
+export function defenderPortrait(kind) {
+  return `dead.${kind}`;
+}
+
+// --- elevator rest: a door that just closed waits ------------------------
+
+export function createDoors(count) {
+  return Array.from({ length: count }, () => ({ rest: 0 }));
+}
+
+export function closeDoor(doors, index, rest = 0.6) {
+  if (doors[index]) doors[index].rest = rest;
+}
+
+export function doorReady(doors, index, dt) {
+  const d = doors[index];
+  if (!d) return true;
+  d.rest = Math.max(0, d.rest - dt);
+  return d.rest <= 0;
+}
+
+// --- vignette strength from dual pressure --------------------------------
+
+export function vignette(lockedWalls, throneRatio) {
+  return Math.min(0.7, lockedWalls * 0.12 + (1 - throneRatio) * 0.35);
+}
+
+// --- loadout presets (three crypt kits) ----------------------------------
+
+export const LOADOUTS = {
+  bonewall: ["skeleton", "skeleton", "ghoul"],
+  choir: ["banshee", "skeleton", "banshee"],
+  lance: ["darkKnight", "ghoul"]
+};
+
+export function expandLoadout(name) {
+  return (LOADOUTS[name] || []).slice();
+}
+
+// --- damage tags so floats can color themselves --------------------------
+
+export function tagHit(amount, via) {
+  return { amount, via }; // "blade" | "sanity" | "trap" | "hex"
+}
+
+export function tagColor(via) {
+  if (via === "sanity") return "#d2c4f5";
+  if (via === "trap") return "#c6a15b";
+  if (via === "hex") return "#6e2430";
+  return "#d9d3c5";
+}
+
+// --- reign clock (display, not the sim tick) -----------------------------
+
+export function createReignClock() {
+  return { seconds: 0 };
+}
+
+export function tickReign(clock, dt) {
+  clock.seconds += dt;
+  return clock.seconds;
+}
+
+export function formatReign(seconds) {
+  const s = Math.floor(seconds % 60);
+  const m = Math.floor(seconds / 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
+// --- spotlight: camera hint toward the deepest landing -------------------
+
+export function spotlightFloor(heroes) {
+  let floor = null;
+  for (const h of heroes) {
+    if (floor == null || h.floor < floor) floor = h.floor;
+  }
+  return floor;
+}
+
+// --- banish: spend shards to send a hero up one landing ------------------
+
+export function banishCost() {
+  return { shards: 1 };
+}
+
+export function banish(hero, bank) {
+  if ((bank.shards || 0) < 1) return false;
+  bank.shards -= 1;
+  hero.floor += 1;
+  hero.progress = 0;
+  hero.engaged = false;
+  return true;
+}
+
+// --- seed echo for the pause screen --------------------------------------
+
+export function seedEcho(seed) {
+  return seed.toString(16).padStart(8, "0");
+}
+
+/**
+ * NON-BINDING SKETCH SET K — WellWordtris + tomb macro
+ * Skins, combo titles, capacity, input echo, sockets, wave budget,
+ * last words, cursor, refund, crack overlay.
+ * Illustrative only. Do not preserve structure.
+ */
+
+// --- shaft skin from legacy reign count ----------------------------------
+
+export function skinFor(reigns) {
+  if (reigns >= 6) return "obsidian";
+  if (reigns >= 3) return "moss";
+  return "limestone";
+}
+
+export function skinTint(skin) {
+  if (skin === "obsidian") return "#1c1917";
+  if (skin === "moss") return "#243028";
+  return "#2a2420";
+}
+
+// --- combo titles (banner text) ------------------------------------------
+
+export function comboTitle(count) {
+  if (count >= 4) return "CATACOMB";
+  if (count >= 3) return "OSSUARY";
+  if (count >= 2) return "PAIR";
+  return null;
+}
+
+// --- floor capacity warning ----------------------------------------------
+
+export function capacityState(floor) {
+  const n = floor.defenders.filter(d => !d.down).length;
+  if (n >= floor.slots) return "full";
+  if (n === floor.slots - 1) return "one";
+  return "open";
+}
+
+// --- input echo for the HUD (last action name) --------------------------
+
+export function echoAction(name) {
+  return { name, life: 0.4 };
+}
+
+export function ageEcho(echo, dt) {
+  if (!echo) return null;
+  echo.life -= dt;
+  return echo.life > 0 ? echo : null;
+}
+
+// --- relic sockets on the throne (cosmetic + tiny mod) ------------------
+
+export function createSockets(n = 2) {
+  return Array.from({ length: n }, () => null);
+}
+
+export function socketRelic(sockets, index, relicId) {
+  if (!sockets[index] === undefined) return false;
+  if (sockets[index]) return false;
+  sockets[index] = relicId;
+  return true;
+}
+
+export function socketMods(sockets) {
+  const n = sockets.filter(Boolean).length;
+  return { startBones: n, vignette: n ? -0.05 : 0 };
+}
+
+// --- wave budget: how many heroes this wave may still spawn -------------
+
+export function waveBudget(wave) {
+  return 2 + Math.floor(wave / 2);
+}
+
+export function budgetLeft(budget, spawned) {
+  return Math.max(0, budget - spawned);
+}
+
+// --- last words (epitaph variants) ---------------------------------------
+
+export function lastWords(reason, wave) {
+  if (reason === "throne") return `Wave ${wave}. The lamp went out.`;
+  if (reason === "well") return `Wave ${wave}. Four walls stilled.`;
+  if (reason === "abandon") return `Wave ${wave}. The tyrant stepped away.`;
+  return `Wave ${wave}. Ended.`;
+}
+
+// --- grid cursor for build mode ------------------------------------------
+
+export function createCursor(floorCount) {
+  return { floor: Math.max(0, floorCount - 1), slot: 0 };
+}
+
+export function moveCursor(cur, dir, floorCount, slots) {
+  if (dir === "up") cur.floor = Math.min(floorCount - 1, cur.floor + 1);
+  if (dir === "down") cur.floor = Math.max(0, cur.floor - 1);
+  if (dir === "left") cur.slot = Math.max(0, cur.slot - 1);
+  if (dir === "right") cur.slot = Math.min(slots - 1, cur.slot + 1);
+  return cur;
+}
+
+// --- refund a just-bought defender (same wave only) ---------------------
+
+export function refundDefender(bank, def, fresh) {
+  if (!fresh) return false;
+  bank.bones += def.kind === "skeleton" ? 2 : 1;
+  return true;
+}
+
+// --- crack overlay count for the throne art -----------------------------
+
+export function crackCount(throne) {
+  if (throne.hp <= throne.max * 0.33) return 3;
+  if (throne.hp <= throne.max * 0.66) return 2;
+  if (throne.cracks) return 1;
+  return 0;
+}
+
+/**
+ * NON-BINDING SKETCH SET L — WellWordtris + tomb macro
+ * Weather, multiset, follow, bookmarks, session, pips,
+ * banned fragment, wave summary, cheats flag, letter case.
+ * Illustrative only. Do not preserve structure.
+ */
+
+// --- shaft weather (visual only) -----------------------------------------
+
+export function weatherFor(wave) {
+  if (wave >= 8) return "ash";
+  if (wave >= 4) return "damp";
+  return "still";
+}
+
+export function weatherAlpha(kind) {
+  if (kind === "ash") return 0.35;
+  if (kind === "damp") return 0.15;
+  return 0;
+}
+
+// --- multiset contain: can the floor spell this contract? ---------------
+
+export function countsOf(letters) {
+  const m = new Map();
+  for (const ch of letters) m.set(ch, (m.get(ch) || 0) + 1);
+  return m;
+}
+
+export function canSpell(haveLetters, word) {
+  const have = countsOf(haveLetters);
+  for (const ch of word) {
+    const n = have.get(ch) || 0;
+    if (n <= 0) return false;
+    have.set(ch, n - 1);
+  }
+  return true;
+}
+
+// --- cleric follows a knight on the same squad ---------------------------
+
+export function followTarget(hero, heroes) {
+  if (hero.archetype !== "cleric") return null;
+  return heroes.find(h => h.squad === hero.squad && h.archetype === "knight" && h.hp > 0) || null;
+}
+
+export function stepToward(hero, other) {
+  if (!other) return;
+  if (hero.floor > other.floor) hero.floor -= 1;
+  else if (hero.floor < other.floor) hero.floor += 1;
+}
+
+// --- camera bookmarks (names already used elsewhere stay out) -----------
+
+export function createBookmarks() {
+  return { well: null, shaft: null };
+}
+
+export function saveBookmark(marks, which, pose) {
+  marks[which] = { ...pose };
+  return marks;
+}
+
+// --- session id (logs, not a save) ---------------------------------------
+
+export function sessionId(seed, now = Date.now()) {
+  return `${seed.toString(36)}-${(now % 1e6).toString(36)}`;
+}
+
+// --- resource pips (draw counts, capped) --------------------------------
+
+export function pips(value, cap = 8) {
+  const n = Math.max(0, Math.min(cap, value));
+  return { filled: n, empty: cap - n, overflow: Math.max(0, value - cap) };
+}
+
+// --- banned fragment: never accept these as words -----------------------
+
+export const BANNED = new Set(["XXX", "ZZZ", "QQQ"]);
+
+export function bannedWord(word) {
+  return BANNED.has(String(word).toUpperCase());
+}
+
+// --- end-of-wave summary struct ------------------------------------------
+
+export function waveSummary(wave, slain, words, spent) {
+  return { wave, slain, words, spent, title: wave % 5 === 0 ? "bell" : "quiet" };
+}
+
+// --- cheats flag (build menu ignores it in release) ---------------------
+
+export function createCheats() {
+  return { on: false, bones: false, skipWave: false };
+}
+
+export function cheatBones(cheats, bank) {
+  if (!cheats.on || !cheats.bones) return bank;
+  bank.bones += 5;
+  return bank;
+}
+
+// --- force upper letters on stamp ----------------------------------------
+
+export function normalizeLetter(ch) {
+  if (ch === "?" || ch === "#" || ch === ".") return ch;
+  const up = String(ch).toUpperCase();
+  return up >= "A" && up <= "Z" ? up : ".";
+}
+
+/**
+ * NON-BINDING SKETCH SET M — ducking, captions, hitstop, glow, floor names.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export function duckStem(stem, hits) {
+  return { stem, gain: hits > 0 ? 0.45 : 1 };
+}
+
+export function caption(text, seconds = 1.6) {
+  return { text, life: seconds };
+}
+
+export function ageCaption(cap, dt) {
+  if (!cap) return null;
+  cap.life -= dt;
+  return cap.life > 0 ? cap : null;
+}
+
+export function hitstopFor(via) {
+  if (via === "hex") return 0.08;
+  if (via === "trap") return 0.04;
+  return 0.02;
+}
+
+export function glowLetter(ch) {
+  return "JQXZ?".includes(ch);
+}
+
+export function floorName(index, count) {
+  if (index === 0) return "Throne landing";
+  if (index === count - 1) return "Surface gate";
+  return `Landing ${index}`;
+}
+
+/**
+ * NON-BINDING SKETCH SET N — aggro, wall bounds, resource tape, piece fit.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export function aggroRange(def) {
+  if (def.stance === "hold") return 0.18;
+  if (def.kind === "banshee") return 0.55;
+  return 0.32;
+}
+
+export function inAggro(def, heroPos) {
+  return Math.abs(stancePosSafe(def) - heroPos) <= aggroRange(def);
+}
+
+function stancePosSafe(def) {
+  if (def.stance === "hold") return 0.92;
+  return def.pos ?? 0.5;
+}
+
+export function wallBounds(col, cells) {
+  const xs = cells.map(c => col + (c.x || 0));
+  return { min: Math.min(...xs), max: Math.max(...xs), ok: Math.min(...xs) >= 0 && Math.max(...xs) < 8 };
+}
+
+export function tapePush(tape, key, delta) {
+  tape.push({ key, delta });
+  if (tape.length > 12) tape.shift();
+  return tape;
+}
+
+export function pieceFits(floor, col, cells) {
+  return cells.every(c => {
+    const x = col + (c.x || 0);
+    const y = 7 - (c.y || 0);
+    return x >= 0 && x < 8 && y >= 0 && y < 8 && !floor[y][x];
+  });
+}
+
+/**
+ * NON-BINDING SKETCH SET O — gamepad, rumble, border pulse, skip, toasts.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export function padMap() {
+  return { left: 14, right: 15, rotate: 0, transfer: 1, drop: 2, build: 9 };
+}
+
+export function rumble(via) {
+  if (via === "breach") return { strong: 0.8, weak: 0.4, ms: 280 };
+  if (via === "word") return { strong: 0.2, weak: 0.3, ms: 80 };
+  return { strong: 0, weak: 0, ms: 0 };
+}
+
+export function borderPulse(lockedWalls) {
+  return lockedWalls >= 3 ? 1 : lockedWalls * 0.25;
+}
+
+export function skipTutorial(state) {
+  state.index = state.beats.length - 1;
+  state.done = state.beats.map(b => b.id);
+  return state;
+}
+
+export function pushToast(toasts, text) {
+  toasts.push({ text, life: 2 });
+  if (toasts.length > 4) toasts.shift();
+}
+
+export function ageToasts(toasts, dt) {
+  for (const t of toasts) t.life -= dt;
+  return toasts.filter(t => t.life > 0);
+}
+
+/**
+ * NON-BINDING SKETCH SET P — morale, loot table, daily mod, rank, tips.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export function morale(def, floorFortified) {
+  let m = 1;
+  if (def.down) return 0;
+  if (floorFortified) m += 0.1;
+  if ((def.kills || 0) >= 3) m += 0.1;
+  return m;
+}
+
+export function lootTable(archetype) {
+  if (archetype === "paladin") return [{ kind: "heart", q: 3, p: 0.4 }, { kind: "skull", q: 2, p: 0.6 }];
+  if (archetype === "cleric") return [{ kind: "heart", q: 2, p: 1 }];
+  if (archetype === "knight") return [{ kind: "skull", q: 2, p: 1 }];
+  return [{ kind: "rib", q: 1, p: 1 }];
+}
+
+export function dailyMod(seed) {
+  const mods = ["richCrypt", "shortWords", "direHeroes", "noHold", "mirror"];
+  return mods[seed % mods.length];
+}
+
+export function rankFrom(wave, reason) {
+  if (reason === "abandon") return "stepped away";
+  if (wave >= 10) return "tyrant";
+  if (wave >= 6) return "warden";
+  if (wave >= 3) return "usurper";
+  return "shade";
+}
+
+export function tipLine(i) {
+  const tips = [
+    "Transfer before the piece kisses the floor.",
+    "Unpaired heroes take the elevator.",
+    "A magic word mends the dead.",
+    "Fortify a landing for its room bonus."
+  ];
+  return tips[i % tips.length];
+}
+
+/**
+ * NON-BINDING SKETCH SET Q — version, migrate, perf, error flag, gallery.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export const SAVE_V = 3;
+
+export function migrate(raw) {
+  const s = raw && typeof raw === "object" ? { ...raw } : {};
+  s.v = SAVE_V;
+  if (!s.bank) s.bank = { bones: 0, ichor: 0, relics: 0, shards: 0, parts: [] };
+  if (!s.legacy) s.legacy = { reigns: 0, bestWave: 0, relicsKept: 0, epitaph: "" };
+  return s;
+}
+
+export function createPerf() {
+  return { frames: 0, worst: 0, dictMs: 0 };
+}
+
+export function noteFrame(perf, ms) {
+  perf.frames += 1;
+  if (ms > perf.worst) perf.worst = ms;
+}
+
+export function raiseFault(faults, code) {
+  faults.push({ code, at: faults.length });
+  return code;
+}
+
+export function galleryUnlock(gallery, key) {
+  if (gallery[key]) return false;
+  gallery[key] = true;
+  return true;
+}
+
+/**
+ * NON-BINDING SKETCH SET R — next reign, quiet flags, pip labels,
+ * well cracks, hero weight, end buttons.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export function nextReignPreview(legacy) {
+  return {
+    bones: Math.min(4, legacy.relicsKept),
+    nameHint: legacy.reigns + 1,
+    epitaph: legacy.epitaph || "No prior reign."
+  };
+}
+
+export function quietFlags() {
+  return { music: false, captions: true, toasts: true };
+}
+
+export function pipLabel(key, value) {
+  return `${key} ${value}`;
+}
+
+export function wellCrackCount(lockedWalls) {
+  return Math.min(4, lockedWalls);
+}
+
+export function heroWeight(hero) {
+  if (hero.archetype === "paladin") return 3;
+  if (hero.archetype === "knight") return 2;
+  return 1;
+}
+
+export function elevatorStrain(heroes) {
+  return heroes.reduce((n, h) => n + heroWeight(h), 0);
+}
+
+export function endButtons(reason) {
+  if (reason === "abandon") return ["reign again", "menu"];
+  return ["reign again", "epitaph", "menu"];
+}
+
+/**
+ * NON-BINDING SKETCH SET S — string keys, focus order, reduced flash.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export function stringKey(id) {
+  return `ww.${id}`;
+}
+
+export const COPY = {
+  "ww.play": "Spell to feed the dead",
+  "ww.throne": "They reached the lamp",
+  "ww.well": "The well is frozen",
+  "ww.buy": "Buy a landing"
+};
+
+export function t(id) {
+  return COPY[stringKey(id)] || id;
+}
+
+export function focusOrder() {
+  return ["well", "shaft", "bank", "build", "pause"];
+}
+
+export function nextFocus(order, current, dir) {
+  const i = Math.max(0, order.indexOf(current));
+  return order[(i + dir + order.length) % order.length];
+}
+
+export function flashAllowed(reduced, kind) {
+  if (!reduced) return true;
+  return kind !== "breach" && kind !== "magic";
+}
+
+/**
+ * NON-BINDING SKETCH SET T — curves, delays, piece idle bob.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export function easeOut(t) {
+  const x = Math.max(0, Math.min(1, t));
+  return 1 - (1 - x) * (1 - x);
+}
+
+export function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+
+export function delay(ms) {
+  return { left: ms / 1000, done: false };
+}
+
+export function ageDelay(d, dt) {
+  d.left -= dt;
+  d.done = d.left <= 0;
+  return d.done;
+}
+
+export function idleBob(time, amp = 0.04) {
+  return Math.sin(time * 2.2) * amp;
+}
+
+/**
+ * NON-BINDING SKETCH SET U — local board, checksum, nickname.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export function boardRow(name, wave, rank) {
+  return { name: String(name).slice(0, 12), wave, rank };
+}
+
+export function insertBoard(rows, row, cap = 8) {
+  const next = rows.concat(row).sort((a, b) => b.wave - a.wave);
+  return next.slice(0, cap);
+}
+
+export function checksum(seed, wave, words) {
+  let h = seed ^ (wave * 997);
+  h ^= words * 131;
+  return (h >>> 0).toString(36);
+}
+
+export function nickname(seed) {
+  const a = ["Ash", "Vor", "Nox", "Ul"];
+  const b = ["lamp", "well", "gate", "hex"];
+  return a[seed % 4] + b[(seed >> 3) % 4];
+}
+
+/**
+ * NON-BINDING SKETCH SET V — hero hesitate, door queue, landing mark.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export function hesitate(hero, defendersHere) {
+  if (!defendersHere) return 0;
+  if (hero.archetype === "thief") return 0.15;
+  if (hero.archetype === "squire") return 0.35;
+  return 0.2;
+}
+
+export function queueDoor(queue, heroId) {
+  if (!queue.includes(heroId)) queue.push(heroId);
+  return queue.length;
+}
+
+export function popDoor(queue) {
+  return queue.shift() || null;
+}
+
+export function markLanding(floor, heroId) {
+  floor.lastHero = heroId;
+  floor.passed = (floor.passed || 0) + 1;
+  return floor.passed;
+}
+
+/**
+ * NON-BINDING SKETCH SET W — letter speech, contrast pairs, large hit targets.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export function speakLetter(ch) {
+  if (ch === "?") return "wild";
+  if (ch === "#") return "block";
+  if (ch === ".") return "blank";
+  return ch;
+}
+
+export function speakWord(word) {
+  return [...word].map(speakLetter).join(" ");
+}
+
+export function contrastPair(kind) {
+  if (kind === "hero") return { fg: "#1a1410", bg: "#d9d3c5" };
+  if (kind === "dead") return { fg: "#102010", bg: "#8fd18f" };
+  return { fg: "#f4efe4", bg: "#1a1814" };
+}
+
+export function hitTarget(large) {
+  return large ? 44 : 28;
+}
+
+/**
+ * NON-BINDING SKETCH SET X — particle budget, pool, well dolly flag.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export function particleBudget(reduced) {
+  return reduced ? 16 : 64;
+}
+
+export function takeParticle(pool) {
+  return pool.pop() || { life: 0, x: 0, y: 0 };
+}
+
+export function giveParticle(pool, p, cap) {
+  if (pool.length < cap) pool.push(p);
+}
+
+export function dollyOnMagic(on) {
+  return { active: !!on, t: on ? 0.6 : 0, from: "well", to: "throne" };
+}
+
+export function ageDolly(dolly, dt) {
+  if (!dolly.active) return dolly;
+  dolly.t -= dt;
+  if (dolly.t <= 0) dolly.active = false;
+  return dolly;
+}
+
+/**
+ * NON-BINDING SKETCH SET Y — stingers, quiet landing, wave bell.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export function stingerFor(event) {
+  if (event === "magic") return "bell.low";
+  if (event === "breach") return "crack";
+  if (event === "word") return "bone";
+  if (event === "buy") return "coin";
+  return null;
+}
+
+export function landingQuiet(floor) {
+  const alive = floor.defenders.some(d => !d.down);
+  return !alive && !floor.trap;
+}
+
+export function bellEvery(wave) {
+  return wave > 0 && wave % 5 === 0;
+}
+
+/**
+ * NON-BINDING SKETCH SET Z — end rank line, menu rows, version label.
+ * Illustrative only. Do not preserve structure.
+ */
+
+export function rankLine(rank, wave) {
+  return `${rank} — wave ${wave}`;
+}
+
+export function menuRows() {
+  return [
+    { id: "reign", label: "New reign" },
+    { id: "daily", label: "Daily seed" },
+    { id: "board", label: "Local board" },
+    { id: "options", label: "Options" }
+  ];
+}
+
+export function versionLabel(v = 0) {
+  return `WellWordtris sketch ${v}`;
+}
+
+export function confirmAbandon() {
+  return { title: "Step away?", yes: "End reign", no: "Stay" };
+}

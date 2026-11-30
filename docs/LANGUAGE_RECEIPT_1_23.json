@@ -1,0 +1,27 @@
+{
+  "reference": "Riders v8.52 ROADMAP census",
+  "languages": [
+    "JavaScript",
+    "C",
+    "C++",
+    "C#",
+    "Rust",
+    "Zig",
+    "D",
+    "Grain",
+    "Odin",
+    "Malbolge",
+    "WAT",
+    "Go",
+    "AssemblyScript",
+    "GLSL",
+    "Python",
+    "PowerShell",
+    "HTML",
+    "CSS"
+  ],
+  "count": 18,
+  "extra_brag_rows": 12,
+  "note": "Seven new arithmetic kernels, one executed inscription, C# build-time hints, GLSL visual shader. Small jobs, not line-count parity.",
+  "python": "Build-time tools, excluded from remix-code rows by Polyitch"
+}

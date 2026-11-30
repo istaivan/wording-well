@@ -1,0 +1,10 @@
+{
+    "gameVersion":  "2.28",
+    "error":  "NotSupportedError: screen.orientation.lock() is not available on this device.",
+    "owner":  "itch.io parent page fullscreen wrapper",
+    "page":  "https://exedexes1.itch.io/wording-well",
+    "script":  "https://static.itch.io/bundle.min.js?1791344647",
+    "call":  "_KEYBOARD_INPUT),!0):!1,r\u0026\u0026e\u0026\u0026(n=window.screen)!=null\u0026\u0026(i=n.orientation)!=null\u0026\u0026typeof i.lock==\"function\"\u0026\u0026i.lock(e),r},is_fullscreen:function(){return!(!documen",
+    "gameChanges":  0,
+    "releaseCreated":  false
+}

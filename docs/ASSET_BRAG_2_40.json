@@ -1,0 +1,70 @@
+{
+  "bank_bytes": 1485,
+  "png_total": 3034,
+  "candidates": [
+    {
+      "name": "stair-bindings",
+      "width": 180,
+      "height": 12,
+      "png": 1019,
+      "qoi": 974,
+      "doi": 1930,
+      "tld": 7454,
+      "decoded_sha256": "55be3b8f9235a01ff13c69e68692d306bdf11c2dd07d85a60936119c404311d5"
+    },
+    {
+      "name": "stair-flashes",
+      "width": 64,
+      "height": 112,
+      "png": 2015,
+      "qoi": 1750,
+      "doi": 2759,
+      "tld": 15568,
+      "decoded_sha256": "13caf1b2aa682ea2e59f1f47a8103d02f8bb6033afd496e78e1a329101718d61"
+    }
+  ],
+  "rows": [
+    {
+      "name": "stair-bindings",
+      "format": "sld",
+      "file": "stair-ledger.sld",
+      "width": 180,
+      "height": 12,
+      "decoded_sha256": "55be3b8f9235a01ff13c69e68692d306bdf11c2dd07d85a60936119c404311d5",
+      "house_bytes": 1485,
+      "twin_bytes": 1019,
+      "comparison": "pixel-identical shared sprite bank"
+    },
+    {
+      "name": "stair-flashes",
+      "format": "sld",
+      "file": "stair-ledger.sld",
+      "width": 64,
+      "height": 112,
+      "decoded_sha256": "13caf1b2aa682ea2e59f1f47a8103d02f8bb6033afd496e78e1a329101718d61",
+      "house_bytes": 1485,
+      "twin_bytes": 2015,
+      "comparison": "pixel-identical shared sprite bank"
+    },
+    {
+      "name": "throne-flame",
+      "format": "tld",
+      "width": 64,
+      "height": 16,
+      "decoded_sha256": "3e6e00fd18926a873e16574501ca3730a55c2798f435c779df5549d6a36a13ce",
+      "house_bytes": 1424,
+      "twin_bytes": 389,
+      "comparison": "pixel-identical; larger brag file"
+    },
+    {
+      "name": "study",
+      "format": "gld",
+      "rate": 22050,
+      "channels": 1,
+      "decoded_sha256": "d24bdb131d51b465176833896165a4ab61a78acc70d652df9b6bb4fd71fcb6a5",
+      "house_bytes": 10653,
+      "twin_bytes": 10628,
+      "comparison": "PCM-identical; larger brag file"
+    }
+  ]
+}

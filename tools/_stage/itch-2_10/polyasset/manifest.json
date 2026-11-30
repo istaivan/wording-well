@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "project": "D:\\dps phaser projects\\Wording Well AI Jam October 2026",
+  "entries": [
+    {
+      "kind": "still",
+      "source": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\assets\\vessel\\fang-rise.png",
+      "source_sha": "f5461b43d9017b88feafd274881fd2a48daa22ad18e0147993a804694df76a7c",
+      "house": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\stills\\fang-rise.doi",
+      "tld": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\stills\\fang-rise.tld",
+      "qoi": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\stills\\fang-rise.qoi",
+      "twin": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\stills\\fang-rise.png",
+      "w": 512,
+      "h": 128,
+      "src_bytes": 71004,
+      "doi_bytes": 38253,
+      "tld_bytes": 176144,
+      "qoi_bytes": 76440,
+      "png_bytes": 71004,
+      "tld_stats": {
+        "tile": 8,
+        "raw_rgba": 262144,
+        "tld_bytes": 176144,
+        "ratio": 0.67193603515625,
+        "unique_tiles": 680
+      },
+      "why": "brag",
+      "verdicts": {
+        "doi": "better",
+        "tld": "brag",
+        "qoi": "brag"
+      }
+    },
+    {
+      "kind": "still",
+      "source": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\assets\\stair\\stair-cast.png",
+      "source_sha": "ce5d529e3461ffa49d28872d31d0ea7870b48571641e54383485e4c7d9875826",
+      "house": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\stills\\stair-cast.doi",
+      "tld": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\stills\\stair-cast.tld",
+      "qoi": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\stills\\stair-cast.qoi",
+      "twin": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\assets\\stair\\stair-cast.png",
+      "w": 72,
+      "h": 240,
+      "src_bytes": 2197,
+      "doi_bytes": 9164,
+      "tld_bytes": 46636,
+      "qoi_bytes": 8254,
+      "png_bytes": 2898,
+      "tld_stats": {
+        "tile": 8,
+        "raw_rgba": 69120,
+        "tld_bytes": 46636,
+        "ratio": 0.6747106481481482,
+        "unique_tiles": 180
+      },
+      "why": "brag",
+      "verdicts": {
+        "doi": "brag",
+        "tld": "brag",
+        "qoi": "brag"
+      }
+    },
+    {
+      "kind": "sound",
+      "source": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\assets\\audio\\bell.wav",
+      "source_sha": "888dd54274e9c9860a95487f67f172d4bfbb2f32b4c4e6ac5058d027ecb9ea4d",
+      "house": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\sound\\bell.doa",
+      "gld": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\sound\\bell.gld",
+      "twin": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\assets\\audio\\bell.wav",
+      "rate": 22050,
+      "ch": 1,
+      "src_bytes": 18566,
+      "doa_bytes": 4655,
+      "gld_bytes": 17709,
+      "wav_bytes": 18566,
+      "gld_stats": {
+        "grain": 440,
+        "raw_pcm": 18522,
+        "gld_bytes": 17709,
+        "ratio": 0.9561062520246194,
+        "unique_grains": 20
+      },
+      "why": "brag",
+      "verdicts": {
+        "doa": "better",
+        "gld": "brag"
+      }
+    },
+    {
+      "kind": "sound",
+      "source": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\assets\\audio\\censer.wav",
+      "source_sha": "dec40b7de32ab40945d833b388d226e9c54a2fd85ed6db1ad1925ae51c5c78cc",
+      "house": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\sound\\censer.doa",
+      "gld": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\sound\\censer.gld",
+      "twin": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\assets\\audio\\censer.wav",
+      "rate": 22050,
+      "ch": 1,
+      "src_bytes": 12392,
+      "doa_bytes": 3111,
+      "gld_bytes": 10641,
+      "wav_bytes": 12392,
+      "gld_stats": {
+        "grain": 440,
+        "raw_pcm": 12348,
+        "gld_bytes": 10641,
+        "ratio": 0.8617589893100097,
+        "unique_grains": 12
+      },
+      "why": "brag",
+      "verdicts": {
+        "doa": "better",
+        "gld": "better"
+      }
+    },
+    {
+      "kind": "sound",
+      "source": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\assets\\audio\\spike.wav",
+      "source_sha": "fc3edd247c1c9e6465a371547374c65d173e9e628886ad3f9fab62f4463769ed",
+      "house": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\sound\\spike.doa",
+      "gld": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\sound\\spike.gld",
+      "twin": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\assets\\audio\\spike.wav",
+      "rate": 22050,
+      "ch": 1,
+      "src_bytes": 5336,
+      "doa_bytes": 1347,
+      "gld_bytes": 4449,
+      "wav_bytes": 5336,
+      "gld_stats": {
+        "grain": 440,
+        "raw_pcm": 5292,
+        "gld_bytes": 4449,
+        "ratio": 0.840702947845805,
+        "unique_grains": 5
+      },
+      "why": "brag",
+      "verdicts": {
+        "doa": "better",
+        "gld": "better"
+      }
+    },
+    {
+      "kind": "sound",
+      "source": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\assets\\audio\\warden.wav",
+      "source_sha": "385e9354ea4aa2e1ec48653d5defbd6cae49dfba66e0da0cc1414e9bc7b60106",
+      "house": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\sound\\warden.doa",
+      "gld": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\polyasset\\sound\\warden.gld",
+      "twin": "D:\\dps phaser projects\\Wording Well AI Jam October 2026\\live\\assets\\audio\\warden.wav",
+      "rate": 22050,
+      "ch": 1,
+      "src_bytes": 9746,
+      "doa_bytes": 2450,
+      "gld_bytes": 9749,
+      "wav_bytes": 9746,
+      "gld_stats": {
+        "grain": 440,
+        "raw_pcm": 9702,
+        "gld_bytes": 9749,
+        "ratio": 1.0048443619872192,
+        "unique_grains": 11
+      },
+      "why": "brag",
+      "verdicts": {
+        "doa": "better",
+        "gld": "brag"
+      }
+    }
+  ],
+  "errors": [],
+  "packed": true
+}

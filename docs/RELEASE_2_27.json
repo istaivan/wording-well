@@ -1,0 +1,31 @@
+{
+  "version": "2.27",
+  "verified": [
+    {
+      "file": "wording-well-v2_27-itch.zip",
+      "bytes": 3863890,
+      "sha256": "9a2381e9b122ed79153f458f5e0413cd68c5aa4289e457cfb6e6aaf3a4780a06"
+    },
+    {
+      "file": "wording-well-v2_27_FULL.zip",
+      "bytes": 4825763,
+      "sha256": "21222c804231ab95f356fa94490b8b2d7a3287c1a825dc1dfddc3c99a16060de"
+    },
+    {
+      "file": "wording-well-v2_27_ARCHIVE_FULL.zip",
+      "bytes": 22520756,
+      "sha256": "c1762187226cf052a3323a384bba88bb47aefec00eed26d8be49861eda866396"
+    },
+    {
+      "file": "wording-well-v2_27-win-unpacked.zip",
+      "bytes": 155115648,
+      "sha256": "69cb51347e0454e98866fde8430ec96e2ae3209daa9017da83a7330ef6098320"
+    },
+    {
+      "file": "wording-well-v2_27-win64.exe",
+      "bytes": 96045627,
+      "sha256": "731345a00d529ae738c8e71b5e5adf2cb12bb790d680d2138db651525bc24b1f"
+    }
+  ],
+  "recovery": "explicit bounded-growth renderer fixture; all extracted-runtime gates rerun"
+}

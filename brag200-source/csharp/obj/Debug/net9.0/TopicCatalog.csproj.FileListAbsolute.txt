@@ -1,0 +1,14 @@
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\bin\Debug\net9.0\TopicCatalog.exe
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\bin\Debug\net9.0\TopicCatalog.deps.json
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\bin\Debug\net9.0\TopicCatalog.runtimeconfig.json
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\bin\Debug\net9.0\TopicCatalog.dll
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\bin\Debug\net9.0\TopicCatalog.pdb
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\obj\Debug\net9.0\TopicCatalog.GeneratedMSBuildEditorConfig.editorconfig
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\obj\Debug\net9.0\TopicCatalog.AssemblyInfoInputs.cache
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\obj\Debug\net9.0\TopicCatalog.AssemblyInfo.cs
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\obj\Debug\net9.0\TopicCatalog.csproj.CoreCompileInputs.cache
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\obj\Debug\net9.0\TopicCatalog.dll
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\obj\Debug\net9.0\refint\TopicCatalog.dll
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\obj\Debug\net9.0\TopicCatalog.pdb
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\obj\Debug\net9.0\TopicCatalog.genruntimeconfig.cache
+D:\Dps Phaser Projects\Wording Well AI Jam October 2026\csharp\obj\Debug\net9.0\ref\TopicCatalog.dll

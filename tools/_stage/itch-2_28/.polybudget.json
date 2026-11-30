@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "cap_files": 1000,
+  "cap_bytes": 524288000,
+  "tools": {
+    "polyasset": {
+      "files": 3,
+      "bytes": 326837,
+      "note": "bundle.pax holds fang-rise, the stair sheet, and spike, warden, censer, and bell. Decoders were not copied. The page loads the PNG and WAV twins and still plays if this folder is missing."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# Extra-language Wasm modules ride inside the itch zip.
+# live/ stays the game. Additive only.
+graft = true
+canvas_id = "#well"
+title = "Wording Well"
+wasm_opt = true
+wasm_opt_level = "Oz"
+
+[clang]
+kernel_glob = "c/*.c"
+
+[wat]
+entry = "kernels/floor_cell.wat"
+
+[zig]
+entry = "zig/letterbag.zig"

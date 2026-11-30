@@ -1,0 +1,3 @@
+module Reward
+// TECHNIQUE: pure reward algebra shares the existing iron-pay multiplier.
+provide let reward = (pay: Number) => 250 * (if (pay < 1) 1 else pay)

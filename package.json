@@ -1,0 +1,45 @@
+{
+  "name": "wording-well",
+  "version": "2.46.0",
+  "private": true,
+  "type": "module",
+  "description": "Wording Well. The playable version is live/version.js.",
+  "author": "Douglas P. Stoothoff",
+  "license": "UNLICENSED",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:steam": "electron-builder --win dir"
+  },
+  "build": {
+    "appId": "com.stoothoff.wordingwell",
+    "productName": "Wording Well",
+    "copyright": "Copyright \u00a9 2026 Douglas P. Stoothoff",
+    "files": [
+      "desktop/**",
+      "live/**"
+    ],
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "win": {
+      "target": [
+        "portable",
+        "dir"
+      ],
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "portable": {
+      "artifactName": "wording-well-v${version}-win64.exe"
+    },
+    "asarUnpack": [
+      "**/*.wav",
+      "**/*.wasm"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3"
+  }
+}
